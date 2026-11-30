@@ -61,6 +61,13 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  // Meta Business Settings → Brand safety → Domains → destechedu.co.
+  // Statik <meta> teqi kimi <head>-də render olunur (JS ilə yox) — Meta yalnız belə tapır.
+  verification: {
+    other: {
+      "facebook-domain-verification": "hyyigf52hblpmv5hycmwx48ibwtv4f",
+    },
+  },
 };
 
 export const viewport: Viewport = {
