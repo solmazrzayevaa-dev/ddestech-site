@@ -60,5 +60,15 @@ export const supabasePublishableKey =
 /** GA4 ölçmə ID-si (G-XXXXXXX). Boş olsa skript yüklənmir. */
 export const gaId = process.env.NEXT_PUBLIC_GA_ID ?? "";
 
-/** Meta (Facebook) Pixel ID. Boş olsa skript yüklənmir. */
-export const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+/**
+ * Meta (Facebook) Pixel ID — Events Manager → "DesTech Pixel".
+ * Pixel ID gizli deyil (hər ziyarətçinin brauzerində görünür), ona görə
+ * production üçün burada sabit saxlanılır: Vercel-də env unudulsa da
+ * ölçmə işləyir. Preview və lokal mühitdə yalnız env təyin olunsa yüklənir —
+ * test trafiki reklam datasını korlamasın.
+ */
+export const PRODUCTION_META_PIXEL_ID = "2421408851996371";
+
+export const metaPixelId =
+  process.env.NEXT_PUBLIC_META_PIXEL_ID ||
+  (process.env.VERCEL_ENV === "production" ? PRODUCTION_META_PIXEL_ID : "");
