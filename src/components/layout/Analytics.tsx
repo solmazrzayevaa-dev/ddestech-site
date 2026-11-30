@@ -1,5 +1,6 @@
 import Script from "next/script";
 import { gaId, metaPixelId } from "@/lib/env";
+import { ContactTracker } from "./ContactTracker";
 
 /**
  * GA4 və Meta Pixel. ID-lər env-dən gəlir — təyin olunmasa heç nə yüklənmir,
@@ -49,6 +50,8 @@ fbq('track', 'PageView');`}
           </noscript>
         </>
       )}
+
+      {(gaId || metaPixelId) && <ContactTracker />}
     </>
   );
 }
