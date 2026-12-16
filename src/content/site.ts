@@ -103,7 +103,6 @@ export interface Teacher {
   imageAlt: string;
   /** object-position — portretin kadrlanması. */
   imagePosition: string;
-  links: { label: string; ariaLabel: string; href: string }[];
 }
 
 export interface Testimonial {
@@ -1151,11 +1150,6 @@ export const teachers: Teacher[] = [
     image: "/images/teacher-solmaz.jpg",
     imageAlt: "Solmaz Rzayeva — qrafik və UX/UI dizayner",
     imagePosition: "50% 22%",
-    /** TODO: real profil linkləri gələndə "#" əvəz olunmalıdır. */
-    links: [
-      { label: "Bē", ariaLabel: "Behance", href: "#" },
-      { label: "Instagram", ariaLabel: "Instagram", href: "#" },
-    ],
   },
   {
     slug: "resad-ehmed",
@@ -1167,10 +1161,6 @@ export const teachers: Teacher[] = [
     image: "/images/teacher-reshad.jpg",
     imageAlt: "Rəşad Əhməd — motion dizayner",
     imagePosition: "50% 30%",
-    links: [
-      { label: "Bē", ariaLabel: "Behance", href: "#" },
-      { label: "Instagram", ariaLabel: "Instagram", href: "#" },
-    ],
   },
 ];
 
