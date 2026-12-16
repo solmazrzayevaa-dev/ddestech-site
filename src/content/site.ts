@@ -168,10 +168,10 @@ export interface WorkTile {
 export const site = {
   name: "DesTech",
   locale: "az",
-  title: "DesTech — Dizayn akademiyası",
-  /** Referansda meta description yoxdur — hero mətnindən qurulub (addım 8-də dəqiqləşir). */
+  title: "DesTech — Qrafik dizayn, AI və UX/UI kursları Bakıda",
+  /** Meta description, OG və JSON-LD üçün — axtarış sözləri (qrafik dizayn, AI, UX/UI, Bakı) daxildir. */
   description:
-    "Qrafik, motion və UX/UI dizayn proqramları — nəzəriyyə, vizual zövq və real layihələrlə. Bakı, Cəfərov Qardaşları 16.",
+    "Bakıda qrafik dizayn, AI Creator (süni intellekt), motion və UX/UI dizayn kursları. Sıfırdan, canlı dərslər, real layihələr. Cəfərov Qardaşları 16.",
 } as const;
 
 export const contact = {
@@ -209,7 +209,7 @@ export const hero = {
   badge: "Onlayn və oflayn",
   titleLines: ["Designer kimi", "düşünməyi öyrən."],
   subtitle:
-    "Qrafik, motion və UX/UI dizayn proqramları — nəzəriyyə, vizual zövq və real layihələrlə.",
+    "Bakıda qrafik, motion, UX/UI dizayn və AI Creator proqramları — nəzəriyyə, vizual zövq və real layihələrlə.",
   primaryCta: { label: "Müraciət et", href: "#muraciet" },
   secondaryCta: { label: "Proqramlara bax", href: "#proqramlar" },
   image: "/images/hero-banner.jpg",
@@ -1098,6 +1098,7 @@ export const faqSection = {
   helpCta: { label: "Bizə yaz", href: "#muraciet" },
 } as const;
 
+/** Dəyişəndə `public/llms.txt`-dəki suallar bölməsini də yenilə (əl ilə saxlanılır). */
 export const faq: FaqItem[] = [
   {
     number: "01",

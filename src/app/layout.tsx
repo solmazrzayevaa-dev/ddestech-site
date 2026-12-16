@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Playfair_Display, Unbounded } from "next/font/google";
 import { Analytics } from "@/components/layout/Analytics";
-import { contact, hero, site } from "@/content/site";
+import { hero, site } from "@/content/site";
 import { siteUrl } from "@/lib/env";
+import { organizationSchema, toJsonLd } from "@/lib/structuredData";
 import "./globals.css";
 
 /* Əsas şrift — başlıq və mətn (variable 200–800) */
@@ -74,29 +75,6 @@ export const viewport: Viewport = {
   themeColor: "#f4f2ee",
 };
 
-/**
- * schema.org — axtarış sistemləri üçün struktur məlumat.
- * Yalnız təsdiqlənmiş faktlar: ad, ünvan, telefon, sosial profillər.
- * Uydurma reytinq və ya məzun sayı YOXDUR (web-guidelines.md → Etmə).
- */
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  name: `${site.name} Academy`,
-  alternateName: site.name,
-  url: siteUrl,
-  description: site.description,
-  image: `${siteUrl}${hero.image}`,
-  telephone: "+994555903695",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Cəfərov Qardaşları 16",
-    addressLocality: "Bakı",
-    addressCountry: "AZ",
-  },
-  sameAs: [contact.instagram],
-};
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -112,7 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           // Məzmun statikdir və site.ts-dən gəlir — istifadəçi girişi yoxdur.
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
+            __html: toJsonLd(organizationSchema),
           }}
         />
         <Analytics />

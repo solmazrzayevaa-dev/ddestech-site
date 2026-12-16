@@ -12,6 +12,7 @@ import { Teachers } from "@/components/sections/Teachers";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Works } from "@/components/sections/Works";
 import { testimonialsSection } from "@/content/site";
+import { faqSchema, toJsonLd } from "@/lib/structuredData";
 
 /**
  * Tək səhifə (MVP1) — bütün bölmələr.
@@ -45,6 +46,12 @@ export default async function Home() {
       </main>
 
       <Footer />
+
+      <script
+        type="application/ld+json"
+        // FAQPage: məzmun statikdir və site.ts-dən gəlir — istifadəçi girişi yoxdur.
+        dangerouslySetInnerHTML={{ __html: toJsonLd(faqSchema) }}
+      />
     </div>
   );
 }

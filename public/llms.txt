@@ -1,6 +1,6 @@
-# DesTech — Dizayn akademiyası
+# DesTech — Bakıda qrafik dizayn, UX/UI, motion və AI kursları
 
-> DesTech Bakıda dizayn akademiyasıdır: qrafik dizayn, motion dizayn, UX/UI dizayn və AI Creator proqramları. Dərslər canlı keçir, həftədə 2 dəfə, hər biri 2 saat; tələbə onlayn və ya əyani (Cəfərov Qardaşları 16, Bakı) iştirakı özü seçir. Tədris dizayn düşüncəsinə (kompozisiya, tipoqrafiya, rəng, konsepsiya) əsaslanır, proqram öyrənmək bunun üzərində qurulur.
+> Akademiyanın adı DesTech-dir (rəsmi adı: DesTech Academy). DesTech Bakıda dizayn akademiyasıdır: qrafik dizayn, motion dizayn, UX/UI dizayn və AI Creator proqramları. Dərslər canlı keçir, həftədə 2 dəfə, hər biri 2 saat; tələbə onlayn və ya əyani (Cəfərov Qardaşları 16, Bakı) iştirakı özü seçir. Tədris dizayn düşüncəsinə (kompozisiya, tipoqrafiya, rəng, konsepsiya) əsaslanır, proqram öyrənmək bunun üzərində qurulur.
 
 Əsas faktlar:
 - Ünvan: Cəfərov Qardaşları 16, Bakı, Azərbaycan
@@ -24,6 +24,16 @@
 - [Tələbə işləri](https://www.destechedu.co/#isler): brend identikası, veb sayt və qablaşdırma layihələri
 - [Tez-tez verilən suallar](https://www.destechedu.co/#faq)
 - [Müraciət](https://www.destechedu.co/#muraciet)
+- [Peşən üçün AI planı](https://www.destechedu.co/ai-plan): alət — peşəni yaz, Claude ilə hansı işləri avtomatlaşdıra biləcəyini gör.
+
+## Tez-tez verilən suallar
+
+- **Dərslər onlayndır, yoxsa oflayn?** Hər ikisi mümkündür. Dərslər həftədə 2 dəfə, hər biri 2 saat keçirilir — formatı müraciət zamanı seçirsən.
+- **Dərsə qatıla bilməsəm nə olur?** Hər dərsin yazısı və PDF materialları Classroom-a yüklənir. Suallarını mentora və ya həftəlik LAB saatında verə bilərsən.
+- **Mentor və LAB nədir?** Mentor dərsdənkənar saatlarda səninlə görüşür və suallarını cavablandırır. LAB həftədə bir dəfə keçirilən əlavə saatdır: tapşırıqlar üzərində işləyir, yerində kömək alırsan.
+- **Sıfırdan başlaya bilərəmmi?** Bəli. Qrafik dizayn və UX/UI dizayn sıfırdan başlayanlar üçündür. Motion dizayn proqramı qrafik dizayn biliyi olanlar üçündür.
+- **Ödəniş necədir?** Ödəniş aylıqdır. Qrafik, motion və UX/UI dizayn proqramları 4 ay davam edir, ayda 250 ₼. AI Creator 2 aydır, ayda 120 ₼.
+- **Kurs sonunda diplom verilirmi?** Bəli. Proqramı bitirən və final layihəsini uğurla təqdim edən tələbəyə DesTech diplomu verilir.
 
 ## Optional
 
