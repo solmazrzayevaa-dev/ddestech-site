@@ -274,3 +274,14 @@
     animation: none !important;
   }
 }
+
+/*
+ * RU səhifələri: başlıqlardakı sıx hərf aralığı (-0.03…-0.055em) Plus Jakarta üçün
+ * hesablanıb. Kiril hərfləri Manrope ilə göstərilir və həmin aralıqda sözlər
+ * bir-birinə yapışır ("Курсграфического…"). Ona görə RU-da aralıq yumşaldılır.
+ * Seçici (0,1,1+) Tailwind-in tracking-[…] sinfini (0,1,0) üstələyir.
+ */
+html:lang(ru) :is(h1, h2, h3) {
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
+}
