@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Playfair_Display, Unbounded } from "next/font/google";
 import { Analytics } from "@/components/layout/Analytics";
+import { FirstTouch } from "@/components/layout/FirstTouch";
 import { hero, site } from "@/content/site";
 import { siteUrl } from "@/lib/env";
 import { organizationSchema, toJsonLd } from "@/lib/structuredData";
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <Analytics />
+        <FirstTouch />
       </body>
     </html>
   );

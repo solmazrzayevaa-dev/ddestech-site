@@ -7,4 +7,6 @@ export const guideSlugs: readonly string[] = [
   "qrafik-dizayni-sifirdan-oyrenmek",
   "qrafik-dizayn-kursu-secmek",
   "ux-ui-yoxsa-qrafik-dizayn",
+  "suni-intellekti-iste-istifade-etmek",
+  "ai-ile-sosial-media-vizuali",
 ];

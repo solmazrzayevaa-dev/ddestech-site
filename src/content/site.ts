@@ -1288,6 +1288,27 @@ export const faq: FaqItem[] = [
   },
 ];
 
+/* ───────────────────── Lead mənbəyi ("Bizi haradan tapdınız?") ───────────────────── */
+
+/**
+ * Hər iki formada (müraciət və AI Creator qeydiyyatı) eyni könüllü select.
+ * `value` bazaya yazılır (`heard_from`) — dəyişdirmə, yalnız `label`-ı dəyiş.
+ * Server tərəfdə yalnız bu siyahıdakı dəyərlər qəbul olunur.
+ */
+export const leadSource = {
+  label: "Bizi haradan tapdınız?",
+  optional: "(istəyə bağlı)",
+  placeholder: "Seç",
+  options: [
+    { value: "google", label: "Google axtarışı" },
+    { value: "ai", label: "ChatGPT və ya başqa AI (Claude, Gemini, Perplexity)" },
+    { value: "instagram", label: "Instagram" },
+    { value: "facebook", label: "Facebook / reklam" },
+    { value: "friend", label: "Dost və ya tanış" },
+    { value: "other", label: "Digər" },
+  ],
+} as const;
+
 /* ────────────────────────────── Müraciət ────────────────────────────── */
 
 export const apply = {

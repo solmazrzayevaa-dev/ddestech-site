@@ -4,9 +4,10 @@ import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import { submitLead } from "@/app/actions";
 import { Button, Container, Panel, Pill, SectionLabel } from "@/components/ui";
-import { apply, programs, type ProgramId } from "@/content/site";
+import { apply, leadSource, programs, type ProgramId } from "@/content/site";
 import { trackLead } from "@/lib/analytics";
 import { initialFormState } from "@/lib/leads";
+import { getAttribution } from "@/lib/leadSource";
 import { cn } from "@/lib/cn";
 
 /**
@@ -70,6 +71,7 @@ export function Apply({ defaultProgram }: { defaultProgram?: ProgramId } = {}) {
     programs.find((p) => p.id === defaultProgram)?.formOption ?? "";
   const [state, formAction] = useActionState(submitLead, initialFormState);
   const selectRef = useRef<HTMLSelectElement>(null);
+  const heardRef = useRef<HTMLSelectElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
 
   // Proqram drawer-indəki "Bu proqrama müraciət et" select-i avtomatik seçir.
@@ -95,11 +97,14 @@ export function Apply({ defaultProgram }: { defaultProgram?: ProgramId } = {}) {
     if (selectRef.current) {
       selectRef.current.value = state.values.program || defaultOption;
     }
+    if (heardRef.current) {
+      heardRef.current.value = state.values.heard_from;
+    }
     if (state.status !== "idle") {
       statusRef.current?.focus();
     }
     if (state.status === "success") {
-      trackLead(state.values.program);
+      trackLead(state.values.program, state.values.heard_from);
     }
   }, [state, defaultOption]);
 
@@ -236,6 +241,23 @@ export function Apply({ defaultProgram }: { defaultProgram?: ProgramId } = {}) {
             </select>
           </Field>
 
+          <Field id="f-heard" label={leadSource.label} optional>
+            <select
+              id="f-heard"
+              name="heard_from"
+              ref={heardRef}
+              defaultValue={state.values.heard_from}
+              className={fieldClass}
+            >
+              <option value="">{leadSource.placeholder}</option>
+              {leadSource.options.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+
           <Field id="f-msg" label={apply.form.messageLabel} optional>
             <textarea
               id="f-msg"
@@ -287,7 +309,8 @@ export function Apply({ defaultProgram }: { defaultProgram?: ProgramId } = {}) {
 }
 
 /**
- * UTM parametrlərini URL-dən gizli sahələrə köçürür.
+ * Atribusiya (utm_*, referrer_host, landing_path) gizli sahələrə yazılır:
+ * utm cari URL-dən, yoxdursa sessiyanın first-touch dəyərindən.
  * Dəyərlər birbaşa DOM-a yazılır — `searchParams` oxunsaydı səhifə
  * dinamik olardı, state işlədilsəydi effektdə artıq render yaranardı.
  */
@@ -295,11 +318,11 @@ function UtmFields() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
+    const attribution = getAttribution();
     containerRef.current
       ?.querySelectorAll<HTMLInputElement>("input[data-utm]")
       .forEach((input) => {
-        input.value = params.get(input.name) ?? "";
+        input.value = attribution[input.name as keyof typeof attribution] ?? "";
       });
   }, []);
 
@@ -308,6 +331,8 @@ function UtmFields() {
       <input type="hidden" name="utm_source" data-utm />
       <input type="hidden" name="utm_medium" data-utm />
       <input type="hidden" name="utm_campaign" data-utm />
+      <input type="hidden" name="referrer_host" data-utm />
+      <input type="hidden" name="landing_path" data-utm />
     </div>
   );
 }
