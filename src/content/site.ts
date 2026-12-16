@@ -1229,7 +1229,7 @@ export const faqSection = {
   helpCta: { label: "Bizə yaz", href: "#muraciet" },
 } as const;
 
-/** Dəyişəndə `public/llms.txt`-dəki suallar bölməsini də yenilə (əl ilə saxlanılır). */
+/** Dəyişəndə `src/app/llms.txt/route.ts`-dəki suallar bölməsini də yenilə (əl ilə saxlanılır). */
 export const faq: FaqItem[] = [
   {
     number: "01",
@@ -1297,6 +1297,66 @@ export const apply = {
   programOptions: programs.map((p) => ({ id: p.id, label: p.formOption })),
 } as const;
 
+/* ────────────────────────────── Bələdçi (Faza 3) ────────────────────────────── */
+
+/** /beledci və /beledci/<slug> səhifələrinin etiketləri. Yazıların özü `guides.ts`-dədir. */
+export const guidesPage = {
+  /** Breadcrumb və naviqasiyada qısa ad. */
+  breadcrumbLabel: "Bələdçi",
+  metaTitle: "Dizayn və AI bələdçisi | DesTech",
+  metaDescription:
+    "DesTech-dən qrafik dizayn, motion, UX/UI və süni intellekt üzrə qısa, praktik bələdçi yazıları: haradan başlamalı, nə öyrənməli, necə seçməli.",
+  h1: "Dizayn və AI bələdçisi",
+  intro:
+    "Dizayn və süni intellekt öyrənmək istəyənlər üçün qısa və praktik yazılar: haradan başlamalı, hansı istiqaməti seçməli, nəyi necə öyrənməli.",
+  listLabel: "Bütün yazılar",
+  emptyText: "Yazılar tezliklə əlavə olunacaq.",
+  readMore: "Oxu",
+  readingTime: (minutes: number) => `${minutes} dəq oxu`,
+  /** Meta sətirdəki müəllif/nəşriyyat adı. */
+  byline: "DesTech",
+  /** Məqalədəki bloklar. */
+  coursesSection: {
+    label: "Kurslar",
+    heading: "Bu mövzuda DesTech kursları",
+  },
+  otherGuidesSection: {
+    label: "Digər yazılar",
+    heading: "Bunlar da maraqlı ola bilər",
+  },
+  faqSection: {
+    label: "Suallar",
+    headingSoft: "Tez-tez verilən",
+    heading: "suallar",
+  },
+  cta: {
+    text: "Hansı istiqamətin sənə uyğun olduğuna əmin deyilsən? Müraciət et, birlikdə seçək.",
+    label: "Müraciət et",
+    /** Əlaqəli kurs yoxdursa ana səhifədəki forma. */
+    fallbackHref: "/#muraciet",
+  },
+  /** Kurs səhifələrindəki "Faydalı yazılar" bloku. */
+  relatedGuidesSection: {
+    label: "Faydalı yazılar",
+    heading: "Bu mövzuda oxu",
+  },
+  /** Tarix: "16 dekabr 2026". Intl locale datasından asılı deyil. */
+  months: [
+    "yanvar",
+    "fevral",
+    "mart",
+    "aprel",
+    "may",
+    "iyun",
+    "iyul",
+    "avqust",
+    "sentyabr",
+    "oktyabr",
+    "noyabr",
+    "dekabr",
+  ],
+} as const;
+
 /* ────────────────────────────── Footer ────────────────────────────── */
 
 export const footer = {
@@ -1309,6 +1369,7 @@ export const footer = {
       href: `/${p.slug}`,
     })),
     { label: aiCreator.title, href: aiCreator.pagePath },
+    { label: "Bələdçi", href: "/beledci" },
     { label: "Community", href: "/#community" },
     { label: "Müraciət", href: "/#muraciet" },
   ] satisfies NavLink[],

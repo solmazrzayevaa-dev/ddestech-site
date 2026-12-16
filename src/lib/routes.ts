@@ -1,4 +1,5 @@
 import { aiCreator, programs, type Program, type ProgramId } from "@/content/site";
+import type { Guide } from "@/content/guides";
 
 /**
  * Saytın URL-ləri bir yerdə (Faza 2: kurs səhifələri).
@@ -24,3 +25,10 @@ export const coursePaths: string[] = [
   ...programs.map(programPath),
   aiCreatorPath,
 ];
+
+/** Bələdçi (Faza 3): index və yazılar. */
+export const guidesPath = "/beledci";
+
+export function guidePath(guide: Pick<Guide, "slug">): string {
+  return `${guidesPath}/${guide.slug}`;
+}

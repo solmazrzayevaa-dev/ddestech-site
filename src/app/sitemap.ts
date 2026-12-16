@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/env";
-import { coursePaths } from "@/lib/routes";
+import { guides } from "@/content/guides";
+import { newestDateModified } from "@/lib/guides";
+import { coursePaths, guidePath, guidesPath } from "@/lib/routes";
 
 /**
  * Ana səhifənin məzmununun sonuncu dəfə yeniləndiyi tarix.
@@ -33,6 +35,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: COURSES_LAST_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.9,
+    })),
+    // Bələdçi (Faza 3): index ən yeni yazının tarixini, hər yazı öz dateModified-ni göstərir.
+    {
+      url: `${siteUrl}${guidesPath}`,
+      lastModified: newestDateModified() ?? HOME_LAST_UPDATED,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    },
+    ...guides.map((guide) => ({
+      url: `${siteUrl}${guidePath(guide)}`,
+      lastModified: guide.dateModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     {
       url: `${siteUrl}/ai-plan`,

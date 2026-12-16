@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Breadcrumb } from "@/components/course/Breadcrumb";
@@ -98,6 +99,7 @@ export function ProgramCoursePage({ id }: { id: ProgramId }) {
           heading={courseFaqSection.heading}
         />
         <OtherPrograms current={program} />
+        <RelatedGuides course={program.id} />
         <Apply defaultProgram={program.id} />
       </main>
 

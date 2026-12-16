@@ -8,8 +8,13 @@ DesTech Academy (Bakı) üçün marketing saytı: landing və kurs səhifələri
 - Proqram kartında "Ətraflı" → kursun öz səhifəsinə keçid (drawer yoxdur).
 - AI Creator banneri → `/ai-creator` səhifəsi; qeydiyyat formu həmin səhifədə `#qeydiyyat` bölməsindədir (modal yoxdur). Köhnə `/#ai-creator-qeydiyyat` linkləri `/ai-creator#qeydiyyat`-a yönləndirilir.
 - Naviqasiya linkləri mütləq yoldur (`/#proqramlar`), ki kurs səhifələrində də işləsin.
-- Hər kurs səhifəsində: öz `metadata`-sı (title, description, canonical), Course + BreadcrumbList + FAQPage JSON-LD (`src/lib/structuredData.ts`). Yeni səhifə → `sitemap.ts` (`coursePaths`) və `public/llms.txt`.
-- Blog / bələdçi yazıları — Faza 3.
+- Hər kurs səhifəsində: öz `metadata`-sı (title, description, canonical), Course + BreadcrumbList + FAQPage JSON-LD (`src/lib/structuredData.ts`). Yeni səhifə → `sitemap.ts` (`coursePaths`) və `src/app/llms.txt/route.ts`.
+
+## Bələdçi (Faza 3)
+- Yazılar `src/content/guides.ts`-dədir (`Guide` tipi; komponentə yazma). Route-lar: `/beledci` (index) və `/beledci/<slug>` (`src/app/beledci/[slug]/page.tsx`, `generateStaticParams` ilə tam statik). URL-lər `routes.ts` (`guidesPath`, `guidePath`); etiketlər `site.ts` → `guidesPage`; komponentlər `src/components/guides/*`.
+- Naməlum slug HTTP 404 qaytarmalıdır: `cacheComponents` ilə `dynamicParams = false` build-i sındırır, `notFound()` isə soft 404 (200) verir. Həll: `src/proxy.ts` `/beledci/*` üçün slug-ı `guides.ts` siyahısına baxır, tanınmayanı mövcud olmayan yola rewrite edir → Next 404 statusu ilə 404 səhifəsini göstərir. Yeni yazı əlavə etmək üçün yalnız `guides.ts`-ə yaz (proxy, sitemap, llms.txt, "Faydalı yazılar" avtomatik götürür).
+- `/llms.txt` indi route handler-dir (`src/app/llms.txt/route.ts`, statik): köhnə mətn orada saxlanılır, "## Bələdçi" bölməsi `guides.ts`-dən yığılır. `public/llms.txt` YOXDUR (konflikt etməsin). Proqram/FAQ faktları dəyişəndə həmin faylı əl ilə yenilə.
+- Hər yazıda Article + BreadcrumbList (3 pillə) + FAQPage (faq varsa) JSON-LD; kurs səhifələrində və `/ai-creator`-da `relatedCourses`-a görə "Faydalı yazılar" bloku (yazı yoxdursa görünmür).
 
 ## Stack
 - Next.js (App Router) + TypeScript + Tailwind CSS

@@ -10,7 +10,8 @@ import {
 } from "@/content/site";
 import { siteUrl } from "@/lib/env";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
-import { aiCreatorPath, programPath } from "@/lib/routes";
+import { aiCreatorPath, guidePath, programPath } from "@/lib/routes";
+import type { Guide } from "@/content/guides";
 
 /**
  * schema.org — axtarış sistemləri və AI axtarışı üçün struktur məlumat.
@@ -163,15 +164,64 @@ export function courseSchema(id: ProgramId | "ai-creator") {
   return { "@context": "https://schema.org", ...courses[index] };
 }
 
-/** BreadcrumbList: Ana səhifə → kurs. `path` "/qrafik-dizayn-kursu" kimi. */
-export function breadcrumbSchema(name: string, path: string) {
+/**
+ * BreadcrumbList. İki istifadə:
+ * - `breadcrumbSchema("Qrafik dizayn", "/qrafik-dizayn-kursu")` → Ana səhifə → kurs;
+ * - `breadcrumbSchema([{ name, path }, …])` → Ana səhifədən sonrakı pillələr (məs. Bələdçi → yazı).
+ */
+export function breadcrumbSchema(
+  nameOrTrail: string | { name: string; path: string }[],
+  path?: string,
+) {
+  const trail =
+    typeof nameOrTrail === "string"
+      ? [{ name: nameOrTrail, path: path ?? "/" }]
+      : nameOrTrail;
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: pageChrome.breadcrumbHome, item: `${siteUrl}/` },
-      { "@type": "ListItem", position: 2, name, item: `${siteUrl}${path}` },
-    ],
+      { name: pageChrome.breadcrumbHome, path: "/" },
+      ...trail,
+    ].map((crumb, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: crumb.name,
+      item: `${siteUrl}${crumb.path}`,
+    })),
+  };
+}
+
+/** Bələdçi yazısı üçün Article schema; müəllif və nəşriyyat — DesTech təşkilatı (@id). */
+export function articleSchema(guide: Guide) {
+  const url = `${siteUrl}${guidePath(guide)}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: guide.title,
+    description: guide.description,
+    datePublished: guide.datePublished,
+    dateModified: guide.dateModified,
+    inLanguage: "az",
+    author: { "@id": orgId },
+    publisher: { "@id": orgId },
+    mainEntityOfPage: url,
+    image: `${siteUrl}${hero.image}`,
+  };
+}
+
+/** /beledci indeksi: yazıların ItemList-i. */
+export function guidesItemListSchema(items: Guide[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: items.map((g, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: g.title,
+      url: `${siteUrl}${guidePath(g)}`,
+    })),
   };
 }
 

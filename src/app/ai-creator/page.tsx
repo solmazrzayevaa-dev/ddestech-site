@@ -7,6 +7,7 @@ import {
 import { AiCreatorHero } from "@/components/ai-creator-page/AiCreatorHero";
 import { OtherPrograms } from "@/components/course/OtherPrograms";
 import { AiCreatorRegistration } from "@/components/ai-creator-page/AiCreatorRegistration";
+import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { aiCreator, aiCreatorPage, hero, pageChrome } from "@/content/site";
@@ -65,6 +66,7 @@ export default function AiCreatorPage() {
         <AiCreatorHero />
         <AiCreatorContent />
         <AiCreatorFaq />
+        <RelatedGuides course={aiCreator.id} />
         <OtherPrograms current={aiCreator.id} />
         <AiCreatorRegistration />
       </main>
