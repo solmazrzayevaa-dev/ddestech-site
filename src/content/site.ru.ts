@@ -10,6 +10,10 @@
  * dəyərləri, şəkillər, telefon/link-lər.
  *
  * Qeyd: ana səhifə, /ai-plan, bələdçi və müəllim səhifələri yalnız Azərbaycan dilindədir.
+ *
+ * Terminologiya (hər yerdə eyni): "моушн-дизайн", "UX/UI-дизайн", "фирменный стиль",
+ * "кейс", "лендинг", "бриф", "вайрфреймы", "шоурил", "передача макетов в разработку",
+ * ünvan — `contact.address`. Müraciət: "вы" (kiçik hərflə).
  */
 
 import {
@@ -56,7 +60,7 @@ export const site: Widen<typeof azSite> = {
   locale: "ru",
   title: "DesTech — курсы графического дизайна, AI и UX/UI в Баку",
   description:
-    "Курсы графического дизайна, AI Creator (искусственный интеллект), моушн-дизайна и UX/UI дизайна в Баку. С нуля, живые занятия, реальные проекты.",
+    "Курсы графического дизайна, AI Creator (искусственный интеллект), моушн-дизайна и UX/UI-дизайна в Баку. С нуля, живые занятия, реальные проекты.",
 };
 
 export const contact: Widen<typeof azContact> = {
@@ -69,7 +73,7 @@ export const contact: Widen<typeof azContact> = {
 export const heroImageAlt = "Студенты DesTech вместе работают над проектом";
 
 export const pageChrome: Widen<typeof azPageChrome> = {
-  skipLink: "Перейти к основному содержимому",
+  skipLink: "Перейти к основному содержанию",
   breadcrumbAriaLabel: "Навигационная цепочка",
   breadcrumbHome: "Главная",
   perMonth: "/мес",
@@ -90,7 +94,7 @@ const programTexts: Record<
     price: "250 ₼ в месяц",
     chips: ["4 месяца", "С нуля", "Онлайн · Офлайн"],
     summary:
-      "От основ визуального языка до фирменного стиля — вы учитесь не работать в программе, а принимать дизайнерские решения. Каждый модуль завершается реальным заданием.",
+      "От основ визуального языка до фирменного стиля — вы осваиваете не программы, а умение принимать дизайнерские решения. Каждый модуль завершается реальным заданием.",
     duration: "4 месяца",
     format: "Онлайн · Офлайн",
     payment: "250 ₼ в месяц",
@@ -102,23 +106,23 @@ const programTexts: Record<
           "Опыт в дизайне не нужен — только компьютер и интерес.",
       },
       {
-        title: "Те, кто меняет профессию",
+        title: "Меняющие профессию",
         description:
-          "Те, кто хочет прийти в дизайн из маркетинга, архитектуры или другой сферы.",
+          "Для тех, кто хочет перейти в дизайн из маркетинга, архитектуры или другой сферы.",
       },
       {
         title: "SMM-специалисты и маркетологи",
         description:
-          "Те, кто хочет сам делать визуалы и грамотно составлять бриф.",
+          "Для тех, кто хочет сам создавать визуалы и грамотно составлять бриф.",
       },
     ],
     outcomes: [
       "Обосновывать решения по композиции, цвету и типографике",
-      "Строить аккуратные, читаемые макеты на сетках",
-      "Создавать логотип и полную систему визуальной идентичности",
-      "Проектировать последовательные серии постов для социальных сетей",
+      "Строить аккуратные, читаемые макеты на модульной сетке",
+      "Создавать логотип и полную систему фирменного стиля",
+      "Разрабатывать целостные серии постов для социальных сетей",
       "Использовать AI-инструменты как помощников на этапе исследования и поиска идей",
-      "Представлять портфолио в формате кейс-стади",
+      "Презентовать портфолио в формате кейсов",
     ],
     modules: [
       {
@@ -137,17 +141,17 @@ const programTexts: Record<
         number: "03",
         title: "Типографика и иерархия",
         description:
-          "Выбор и сочетание шрифтов, работа с азербайджанскими буквами, читаемость.",
+          "Выбор и сочетание шрифтов, работа с буквами азербайджанского алфавита, читаемость.",
       },
       {
         number: "04",
         title: "Композиция и модульные сетки",
         description:
-          "Швейцарский стиль, модульная сетка, плакаты и издательские макеты.",
+          "Швейцарский стиль, модульная сетка, плакаты и макеты изданий.",
       },
       {
         number: "05",
-        title: "Фото и манипуляции",
+        title: "Фото и фотоманипуляция",
         description:
           "Ретушь, коллаж, работа со светом и тенью в Photoshop; редактирование изображений с помощью AI.",
       },
@@ -161,13 +165,12 @@ const programTexts: Record<
         number: "07",
         title: "Брендинг",
         description:
-          "Исследование бренда, логотип, система идентичности и брендбук.",
+          "Исследование бренда, логотип, система фирменного стиля и брендбук.",
       },
       {
         number: "08",
         title: "Портфолио и финальный проект",
-        description:
-          "Отбор работ, написание кейс-стади, Behance и презентация.",
+        description: "Отбор работ, оформление кейсов, Behance и презентация.",
       },
     ],
     tools: [
@@ -179,7 +182,7 @@ const programTexts: Record<
       "ChatGPT / Claude",
     ],
     final:
-      "В конце курса вы разрабатываете проект фирменного стиля по реальному брифу и защищаете его. Студенту, успешно сдавшему задания и финальный проект, выдаётся диплом DesTech.",
+      "В конце курса вы разрабатываете фирменный стиль по реальному брифу и защищаете проект. Тем, кто успешно сдал задания и финальный проект, выдаётся диплом DesTech.",
   },
 
   motion: {
@@ -191,7 +194,7 @@ const programTexts: Record<
     price: "250 ₼ в месяц",
     chips: ["4 месяца", "Для дизайнеров", "Онлайн · Офлайн"],
     summary:
-      "Оживите статичный дизайн: научитесь рассказывать истории с помощью времени, ритма и переходов. Для тех, кто знаком с графическим дизайном.",
+      "Оживите статичный дизайн: научитесь рассказывать истории с помощью тайминга, ритма и переходов. Для тех, у кого есть база в графическом дизайне.",
     duration: "4 месяца",
     format: "Онлайн · Офлайн",
     payment: "250 ₼ в месяц",
@@ -200,25 +203,25 @@ const programTexts: Record<
       {
         title: "Графические дизайнеры",
         description:
-          "Те, кто хочет добавить движение в свои работы и расширить перечень услуг.",
+          "Для тех, кто хочет добавить в свои работы движение и расширить спектр услуг.",
       },
       {
         title: "SMM-дизайнеры",
         description:
-          "Те, кто делает анимированный контент для Reels, сторис и рекламы.",
+          "Для тех, кто делает анимированный контент для Reels, сторис и рекламы.",
       },
       {
         title: "Выпускники DesTech",
         description:
-          "Те, кто после программы по графическому дизайну хочет сделать следующий шаг.",
+          "Для тех, кто после программы по графическому дизайну хочет сделать следующий шаг.",
       },
     ],
     outcomes: [
       "Применять 12 принципов анимации в собственных работах",
-      "Свободно работать в After Effects с ключевыми кадрами, easing и graph editor",
+      "Уверенно работать в After Effects с ключевыми кадрами, easing и Graph Editor",
       "Создавать кинетическую типографику и анимацию логотипа",
-      "Выстраивать язык движения для бренда (motion guideline)",
-      "Делать видео для социальных сетей, синхронизированные со звуком",
+      "Разрабатывать язык движения бренда (motion guideline)",
+      "Делать видео в форматах соцсетей, синхронизированные со звуком",
       "Собирать шоурил и добавлять его в портфолио",
     ],
     modules: [
@@ -226,13 +229,13 @@ const programTexts: Record<
         number: "01",
         title: "Принципы движения",
         description:
-          "12 принципов анимации, логика времени, ритма и easing.",
+          "12 принципов анимации; тайминг, ритм и логика easing.",
       },
       {
         number: "02",
         title: "Основы After Effects",
         description:
-          "Слои, ключевые кадры, graph editor, построение композиции.",
+          "Слои, ключевые кадры, Graph Editor, построение композиции.",
       },
       {
         number: "03",
@@ -254,7 +257,7 @@ const programTexts: Record<
       },
       {
         number: "06",
-        title: "Моушн для социальных сетей",
+        title: "Моушн для соцсетей",
         description:
           "Форматы Reels, сторис и рекламы; монтаж в Premiere Pro.",
       },
@@ -278,12 +281,12 @@ const programTexts: Record<
       "AI-инструменты для видео",
     ],
     final:
-      "В конце курса вы создаёте для бренда полный моушн-пакет (анимация логотипа, видео для социальных сетей) и собираете шоурил. Тем, кто успешно защитит проект, выдаётся диплом DesTech.",
+      "В конце курса вы создаёте полный моушн-пакет для бренда (анимация логотипа, видео для соцсетей) и собираете шоурил. Тем, кто успешно защитил проект, выдаётся диплом DesTech.",
   },
 
   uxui: {
-    title: "UX/UI дизайн",
-    titleLines: ["UX/UI дизайн"],
+    title: "UX/UI-дизайн",
+    titleLines: ["UX/UI-дизайн"],
     cardDescription:
       "От понимания пользователя до прототипа — исследование, вайрфреймы и дизайн интерфейсов.",
     cardChips: ["4 месяца", "С нуля"],
@@ -299,11 +302,12 @@ const programTexts: Record<
       {
         title: "Начинающие с нуля",
         description:
-          "Навыки рисования не нужны — курс построен на дизайн-мышлении.",
+          "Умение рисовать не требуется — курс построен на дизайн-мышлении.",
       },
       {
         title: "Графические дизайнеры",
-        description: "Те, кто хочет перейти в дизайн цифровых продуктов.",
+        description:
+          "Для тех, кто хочет перейти в дизайн цифровых продуктов.",
       },
       {
         title: "Продуктовые команды",
@@ -312,19 +316,19 @@ const programTexts: Record<
       },
     ],
     outcomes: [
-      "Читать бриф, планировать и проводить исследование пользователей",
+      "Разбирать бриф, планировать и проводить пользовательские исследования",
       "Строить user flow, вайрфреймы и информационную архитектуру",
       "Профессионально работать в Figma: auto layout, компоненты и варианты",
       "Создавать полный UI-дизайн для веба и мобильных приложений",
       "Строить дизайн-систему на токенах и переменных",
-      "Собирать прототип, проводить пользовательское тестирование и передавать макеты разработчику",
+      "Собирать прототип, проводить пользовательское тестирование и передавать макеты в разработку",
     ],
     modules: [
       {
         number: "01",
         title: "UX и дизайн-мышление",
         description:
-          "Design thinking, правильное определение проблемы, чтение брифа.",
+          "Design thinking, точная постановка проблемы, разбор брифа.",
       },
       {
         number: "02",
@@ -362,14 +366,14 @@ const programTexts: Record<
       },
       {
         number: "08",
-        title: "Хэндофф, портфолио и финальный проект",
+        title: "Передача в разработку, портфолио и финальный проект",
         description:
-          "Передача макетов разработчику, кейс-стади и презентация портфолио.",
+          "Передача макетов разработчикам, кейсы и презентация портфолио.",
       },
     ],
     tools: ["Figma", "FigJam", "AI-инструменты", "Maze / юзабилити-тесты"],
     final:
-      "В конце курса вы создаёте полноценный продуктовый проект на реальной проблеме — от исследования до прототипа — и представляете его как кейс-стади. Тем, кто успешно защитит проект, выдаётся диплом DesTech.",
+      "В конце курса вы создаёте полноценный продуктовый проект на основе реальной проблемы — от исследования до прототипа — и представляете его в виде кейса. Тем, кто успешно защитил проект, выдаётся диплом DesTech.",
   },
 };
 
@@ -391,11 +395,11 @@ export const programs: Program[] = azPrograms.map((az) => ({
 }));
 
 export const programDetailLabels: Widen<typeof azProgramDetailLabels> = {
-  durationLabel: "Срок",
+  durationLabel: "Длительность",
   formatLabel: "Формат",
   paymentLabel: "Оплата",
   audience: "(a) Для кого",
-  outcomes: "(b) Что вы сможете к концу курса",
+  outcomes: "(b) Чему вы научитесь",
   curriculum: "(c) Программа обучения",
   tools: "(d) Инструменты",
   howYouStudy: "(e) Как проходит обучение",
@@ -404,17 +408,17 @@ export const programDetailLabels: Widen<typeof azProgramDetailLabels> = {
 };
 
 export const studyFormat: Widen<typeof azStudyFormat> = [
-  { value: "2×2", description: "Два живых занятия в неделю, каждое по 2 часа" },
+  { value: "2×2", description: "2 живых занятия в неделю по 2 часа" },
   {
     value: "REC",
     description: "Запись и PDF каждого занятия — в Classroom",
   },
   {
     value: "LAB",
-    description: "Дополнительный практический час каждую неделю",
+    description: "Дополнительный час практики каждую неделю",
     highlight: true,
   },
-  { value: "1:1", description: "Поддержка наставника вне занятий" },
+  { value: "1:1", description: "Поддержка ментора вне занятий" },
 ] satisfies StatCard[];
 
 /* ────────────────────────────── Kurs səhifələri ────────────────────────────── */
@@ -430,8 +434,8 @@ const courseNames: Record<ProgramId, { full: string; genitive: string }> = {
     genitive: "курса моушн-дизайна",
   },
   uxui: {
-    full: "Курс UX/UI дизайна",
-    genitive: "курса UX/UI дизайна",
+    full: "Курс UX/UI-дизайна",
+    genitive: "курса UX/UI-дизайна",
   },
 };
 
@@ -459,6 +463,12 @@ function lowerFirst(text: string): string {
   return text.charAt(0).toLocaleLowerCase("ru") + text.slice(1);
 }
 
+/** ["a", "b", "c"] → "a, b и c". */
+function joinWithAnd(items: string[]): string {
+  if (items.length < 2) return items.join("");
+  return `${items.slice(0, -1).join(", ")} и ${items[items.length - 1]}`;
+}
+
 /** "С нуля" çipi — Azərbaycan versiyasındakı "Sıfırdan" çipinin qarşılığı. */
 const BEGINNER_CHIP = "С нуля";
 
@@ -474,16 +484,16 @@ export const programPage: ProgramPageCopy = {
     return [
       `${courseName(program)} в ${site.name} длится ${program.duration} и включает ${program.moduleCount}.`,
       firstSentence(program.summary),
-      `Для кого: ${audience}. Занятия проходят ${formatInline(program.format)}, оплата — ${program.payment}, адрес: ${contact.address}.`,
+      `Для кого: ${audience}. Занятия проходят ${formatInline(program.format)}, стоимость — ${program.payment}. Адрес: ${contact.address}.`,
     ].join(" ");
   },
-  /** <title> (≤ 60 simvol): ad + müddət (+ "с нуля"); sığmasa "с нуля" düşür. */
+  /** <title> (≤ 60 simvol): ad (+ "с нуля") + şəhər + müddət; sığmasa "с нуля" düşür. */
   metaTitle(program: Program): string {
     const name = courseName(program);
     const beginner = program.cardChips.includes(BEGINNER_CHIP)
-      ? ", с нуля"
+      ? " с нуля"
       : "";
-    const full = `${name} в Баку — ${program.duration}${beginner} | ${site.name}`;
+    const full = `${name}${beginner} в Баку — ${program.duration} | ${site.name}`;
     if (full.length <= 60) return full;
     const short = `${name} в Баку — ${program.duration} | ${site.name}`;
     return short.length <= 60 ? short : `${name} в Баку | ${site.name}`;
@@ -492,12 +502,13 @@ export const programPage: ProgramPageCopy = {
   metaDescription(program: Program): string {
     const facts = `${courseName(program)} в Баку: ${program.duration}, ${formatInline(program.format)}, ${program.payment}.`;
     const summary = firstSentence(program.summary);
+    const address = `Адрес: ${contact.address}.`;
     const candidates = [
-      `${facts} ${summary} ${contact.address}.`,
+      `${facts} ${summary} ${address}`,
       `${facts} ${summary}`,
-      `${facts} ${program.cardDescription} ${contact.address}.`,
+      `${facts} ${program.cardDescription} ${address}`,
       `${facts} ${program.cardDescription}`,
-      `${facts} ${contact.address}.`,
+      `${facts} ${address}`,
     ];
     return candidates.find((c) => c.length <= 160) ?? facts;
   },
@@ -513,8 +524,8 @@ export const otherProgramsSection: Omit<
 
 export const courseFaqSection: Widen<typeof azCourseFaqSection> = {
   label: "Вопросы",
-  headingSoft: "О курсе:",
-  heading: "частые вопросы",
+  headingSoft: "Частые вопросы",
+  heading: "о курсе",
 };
 
 /** Ümumi FAQ-dan yalnız "format" sualı (01) kurs FAQ-ına düşür. */
@@ -522,7 +533,7 @@ const faqFormat: FaqItem = {
   number: "01",
   question: "Занятия проходят онлайн или офлайн?",
   answer:
-    "Возможны оба варианта. Занятия проходят два раза в неделю, каждое по 2 часа — формат вы выбираете при подаче заявки.",
+    "Возможны оба варианта. Занятия проходят 2 раза в неделю по 2 часа, а формат вы выбираете при подаче заявки.",
 };
 
 function beginnersAnswer(program: Program): string {
@@ -530,8 +541,8 @@ function beginnersAnswer(program: Program): string {
     const first = program.audience[0];
     return `Да. ${courseName(program)} рассчитан на тех, кто начинает с нуля. ${first.description}`;
   }
-  const audience = program.audience.map((a) => lowerFirst(a.title)).join(", ");
-  return `Нет. ${courseName(program)} не рассчитан на тех, кто начинает с нуля. Кому подходит: ${audience}.`;
+  const audience = joinWithAnd(program.audience.map((a) => lowerFirst(a.title)));
+  return `Нет. ${courseName(program)} не рассчитан на тех, кто начинает с нуля. Его аудитория: ${audience}.`;
 }
 
 /** Azərbaycan versiyasındakı kimi 5 sual-cavab: müddət, qiymət, format, sıfırdan başlamaq, final. */
@@ -541,11 +552,11 @@ export function courseFaq(program: Program): FaqItem[] {
   const items: Omit<FaqItem, "number">[] = [
     {
       question: `Сколько длится ${nominative}?`,
-      answer: `Курс длится ${program.duration} и включает ${program.moduleCount}. Занятия проходят два раза в неделю, каждое по 2 часа.`,
+      answer: `Курс длится ${program.duration} и включает ${program.moduleCount}. Занятия проходят 2 раза в неделю по 2 часа.`,
     },
     {
       question: `Сколько стоит ${nominative}?`,
-      answer: `Оплата помесячная: ${program.payment}. Курс длится ${program.duration}.`,
+      answer: `Стоимость — ${program.payment}, оплата помесячная. Курс длится ${program.duration}.`,
     },
     { question: faqFormat.question, answer: faqFormat.answer },
     {
@@ -606,6 +617,8 @@ export type AiCreatorCopy = Pick<
   | "success"
 >;
 
+const PHONE_DISPLAY = "+994 55 590 36 95";
+
 export const aiCreator: AiCreatorCopy = {
   id: "ai-creator",
   pagePath: aiCreatorPagePath,
@@ -615,62 +628,58 @@ export const aiCreator: AiCreatorCopy = {
   title: "AI Creator",
   mottoSoft: "Целая команда",
   motto: "в одном лице.",
-  meta: ["16 занятий · 2 занятия в неделю + LAB", "Онлайн / Офлайн"],
+  meta: ["16 занятий · 2 в неделю + LAB", "Онлайн / Офлайн"],
   intro: {
-    leadSoft: "Мы не учим одному инструменту —",
-    lead: "мы учим методу работы с любым AI.",
-    text: "От исследования до рекламного ролика, от pitch deck до landing page: научитесь выполнять работу целой команды в одиночку. Знать Photoshop, Illustrator, Figma или After Effects не нужно.",
+    leadSoft: "Мы учим не одному инструменту —",
+    lead: "а методу работы с любым AI.",
+    text: "От исследования до рекламного ролика, от питч-дека до лендинга: научитесь в одиночку выполнять работу целой команды. Знать Photoshop, Illustrator, Figma или After Effects не нужно.",
   },
   form: {
     heading: "Регистрация",
     text: "Заполните форму — наша команда свяжется с вами и расскажет о дальнейших шагах.",
     nameLabel: "Имя и фамилия",
-    namePlaceholder: "Напр.: Айсель Мамедова",
-    phoneLabel: "Контактный номер",
+    namePlaceholder: "Например: Айсель Мамедова",
+    phoneLabel: "Номер телефона",
     phonePrefix: "+994",
     phonePlaceholder: "50 123 45 67",
     finLabel: "FIN-код",
-    finPlaceholder: "Напр.: 5ABC12D",
-    finHelp: "7-значный код с удостоверения личности",
+    finPlaceholder: "Например: 5ABC12D",
+    finHelp: "Код из 7 символов в удостоверении личности",
     emailLabel: "E-mail",
     emailPlaceholder: "name@mail.com",
     consent:
-      "Я согласен(на) на обработку моих данных исключительно в целях регистрации.",
+      "Даю согласие на обработку моих данных только в целях регистрации.",
     submitLabel: "Зарегистрироваться",
     submittingLabel: "Отправка…",
   },
   errors: {
     name: "Укажите имя и фамилию полностью.",
-    phone: "Введите номер из 9 цифр: 50 123 45 67.",
-    fin: "FIN-код состоит из 7 символов: букв и цифр.",
-    email: "Введите корректный адрес e-mail.",
-    consent: "Чтобы продолжить, дайте согласие.",
-    notConnected: "Форма ещё не подключена (данные Supabase пусты).",
-    badKey:
-      "Форма временно не работает (ключ не принят). Напишите на номер +994 55 590 36 95, и мы оформим регистрацию вручную.",
-    duplicateFin:
-      "Регистрация с этим FIN-кодом уже есть. Если есть вопросы, напишите на номер +994 55 590 36 95.",
+    phone: "Введите номер из 9 цифр, например: 50 123 45 67.",
+    fin: "FIN-код состоит из 7 символов (буквы и цифры).",
+    email: "Введите корректный e-mail.",
+    consent: "Чтобы продолжить, отметьте согласие.",
+    notConnected: "Форма ещё не подключена (данные Supabase не заданы).",
+    badKey: `Форма временно не работает (ключ не принят). Напишите нам по номеру ${PHONE_DISPLAY} — мы зарегистрируем вас вручную.`,
+    duplicateFin: `Регистрация с этим FIN-кодом уже есть. Если у вас есть вопросы, напишите нам по номеру ${PHONE_DISPLAY}.`,
     closed: "Срок регистрации истёк или форма временно недоступна.",
-    generic: "Не удалось отправить. Попробуйте ещё раз чуть позже.",
-    network:
-      "Не удалось подключиться к серверу. Проверьте интернет и попробуйте снова или напишите на номер +994 55 590 36 95.",
-    genericWithPhone:
-      "Не удалось отправить. Попробуйте ещё раз чуть позже или напишите на номер +994 55 590 36 95.",
+    generic: "Не удалось отправить форму. Попробуйте ещё раз чуть позже.",
+    network: `Не удалось подключиться к серверу. Проверьте интернет и попробуйте снова или напишите нам по номеру ${PHONE_DISPLAY}.`,
+    genericWithPhone: `Не удалось отправить форму. Попробуйте ещё раз чуть позже или напишите нам по номеру ${PHONE_DISPLAY}.`,
   },
   summary: {
     label: "(Ваш выбор)",
     title: "AI Creator",
     subtitle: "2 месяца · 16 занятий + 8 LAB · Онлайн / Офлайн",
     monthlyRow: "Ежемесячный платёж",
-    durationRow: "Срок",
+    durationRow: "Длительность",
     durationValue: "2 месяца",
     paymentRow: "Оплата",
-    paymentValue: "Каждый месяц отдельно",
+    paymentValue: "Помесячно",
     questionLabel: "Есть вопросы?",
   },
   success: {
-    heading: "Ваша регистрация принята",
-    text: "Спасибо, {name}! Наша команда свяжется с вами по номеру {phone} и расскажет о следующих шагах.",
+    heading: "Регистрация принята",
+    text: "Спасибо, {name}! Наша команда свяжется с вами по номеру {phone} и расскажет о дальнейших шагах.",
     priceLabel: "Зафиксированная цена:",
     perMonth: "/ мес",
   },
@@ -679,10 +688,10 @@ export const aiCreator: AiCreatorCopy = {
 export const aiCreatorDetails: Widen<typeof azAiCreatorDetails> = {
   introLead: "Учим с нуля.",
   introText:
-    "Опыт в программировании, дизайне или AI не нужен. С помощью Claude и AI-инструментов вы научитесь самостоятельно создавать нужные для работы изображения, видео, звук, постеры, сайты и автоматизацию.",
+    "Опыт в программировании, дизайне или AI не нужен. С помощью Claude и AI-инструментов вы научитесь сами создавать нужные для работы изображения, видео, звук, постеры, сайты и автоматизации.",
   audienceLabel: "Для кого",
   audienceText:
-    "Маркетологи, бизнес-аналитики, предприниматели, преподаватели, HR-специалисты, бухгалтеры, дизайнеры — все, кто хочет ускорить свою работу с помощью AI. Claude уже стал новым навыком, нужным в любой профессии.",
+    "Маркетологи, бизнес-аналитики, предприниматели, преподаватели, HR-специалисты, бухгалтеры, дизайнеры — все, кто хочет ускорить свою работу с помощью AI. Умение работать с Claude — новый навык, который уже нужен в любой профессии.",
   programLabel: "Программа",
   modules: [
     {
@@ -690,7 +699,7 @@ export const aiCreatorDetails: Widen<typeof azAiCreatorDetails> = {
       role: "Старт",
       title: "Знакомство с AI с нуля",
       description:
-        "Работа с Claude, правильная формулировка задач (промптов), исследование и подготовка брифа в NotebookLM",
+        "Работа с Claude, умение правильно ставить задачи (промпты), исследование и подготовка брифа в NotebookLM",
     },
     {
       number: "02",
@@ -704,14 +713,14 @@ export const aiCreatorDetails: Widen<typeof azAiCreatorDetails> = {
       role: "Дизайнер постеров",
       title: "Постеры и визуалы для соцсетей",
       description:
-        "Сборка афиш, баннеров и каруселей из созданных визуалов, сохранение фирменных цветов",
+        "Афиши, баннеры и карусели из созданных вами визуалов, сохранение фирменных цветов",
     },
     {
       number: "04",
       role: "Видеооператор",
       title: "Создание видео",
       description:
-        "Image-to-video, сценарий и storyboard, движение камеры, согласованность между клипами",
+        "Image-to-video, сценарий и раскадровка, движение камеры, согласованность между клипами",
     },
     {
       number: "05",
@@ -725,21 +734,21 @@ export const aiCreatorDetails: Widen<typeof azAiCreatorDetails> = {
       role: "Монтажёр",
       title: "Монтаж с помощью AI",
       description:
-        "Нарезка, ритм, субтитры, кинетическая типографика, рекламный ролик на 15 и 30 секунд",
+        "Нарезка, ритм, субтитры, кинетическая типографика, рекламные ролики на 15 и 30 секунд",
     },
     {
       number: "07",
       role: "Разработчик",
-      title: "Собственное приложение и лендинг",
+      title: "Своё приложение и лендинг",
       description:
-        "Создание лендинга и простого приложения с помощью Claude без знания кода и публикация в интернете",
+        "Лендинг и простое приложение с помощью Claude без знания кода, публикация в интернете",
     },
     {
       number: "08",
       role: "Автоматизатор",
       title: "Автоматизация с Claude",
       description:
-        "Передача повторяющихся задач Claude: отчёты, переписка, документы и обработка данных",
+        "Как поручить Claude повторяющиеся задачи: отчёты, переписку, документы и обработку данных",
     },
   ],
   footerNote: "Подписка на Claude — от нас в подарок",
@@ -755,13 +764,13 @@ export type AiCreatorPageCopy = Omit<Widen<typeof azAiCreatorPage>, "aiPlan">;
 export const aiCreatorPage: AiCreatorPageCopy = {
   metaTitle: "AI Creator — курс по ИИ в Баку, 2 месяца | DesTech",
   metaDescription:
-    "AI Creator: 2 месяца, 16 занятий + 8 LAB, онлайн и офлайн. Опыт в коде, дизайне и AI не нужен. {price} ₼ в месяц. Баку, ул. Братьев Джафаровых, 16.",
+    "AI Creator: 2 месяца, 16 занятий + 8 LAB, онлайн и офлайн. Опыт в коде, дизайне и AI не нужен. {price} ₼ в месяц. Адрес: {address}.",
   h1: "AI Creator — курс по искусственному интеллекту",
   heroCta: "Перейти к регистрации",
   metaLabel: "Информация о курсе",
-  answerLabel: "Краткий ответ",
+  answerLabel: "Коротко о курсе",
   answerText:
-    "AI Creator — двухмесячный курс по искусственному интеллекту в Баку: 16 занятий и 8 LAB в формате онлайн или офлайн (адрес: {address}). На курсе вы учитесь создавать изображения, видео, звук, постеры, сайты и автоматизацию с помощью Claude и AI-инструментов; курс подходит всем, опыт в программировании, дизайне или AI не нужен. Стоимость — {price} ₼ в месяц, оплата вносится отдельно каждый месяц.",
+    "AI Creator — двухмесячный курс по искусственному интеллекту в Баку: 16 занятий и 8 LAB в формате онлайн или офлайн (адрес: {address}). Вы научитесь создавать изображения, видео, звук, постеры, сайты и автоматизации с помощью Claude и AI-инструментов. Курс подходит всем: опыт в программировании, дизайне или AI не нужен. Стоимость — {price} ₼ в месяц, оплата вносится за каждый месяц отдельно.",
   modulesHeading: "8 модулей, 8 ролей",
   priceLabel: "Стоимость в месяц",
   faqHeading: "Вопросы об AI Creator",
@@ -769,16 +778,16 @@ export const aiCreatorPage: AiCreatorPageCopy = {
     {
       question: "Сколько длится курс AI Creator?",
       answer:
-        "Курс длится 2 месяца (8 недель): 16 занятий и 8 LAB. Занятия проходят два раза в неделю, а LAB — раз в неделю.",
+        "Курс длится 2 месяца (8 недель): 16 занятий и 8 LAB. Занятия проходят 2 раза в неделю, LAB — раз в неделю.",
     },
     {
       question: "Сколько стоит курс AI Creator?",
       answer:
-        "Стоимость — {price} ₼ в месяц. Оплата вносится отдельно каждый месяц.",
+        "Стоимость — {price} ₼ в месяц. Оплата вносится за каждый месяц отдельно.",
     },
     {
       question: "Занятия AI Creator проходят онлайн или офлайн?",
-      answer: "В формате онлайн и офлайн. Адрес офлайн-занятий: {address}.",
+      answer: "Доступны оба формата: онлайн и офлайн. Адрес офлайн-занятий: {address}.",
     },
     {
       question:
@@ -788,11 +797,11 @@ export const aiCreatorPage: AiCreatorPageCopy = {
     },
     {
       question: "Входит ли в курс AI Creator подписка на Claude?",
-      answer: "Подписка на Claude — наш подарок.",
+      answer: "Подписка на Claude — от нас в подарок.",
     },
   ],
   registerLabel: "Регистрация",
-  homeLink: "Вернуться на главную (AZ)",
+  homeLink: "На главную (на азербайджанском)",
 };
 
 /* ────────────────────────────── Formlar ────────────────────────────── */
@@ -801,11 +810,11 @@ const heardFromLabels: Record<
   (typeof azLeadSource.options)[number]["value"],
   string
 > = {
-  google: "Поиск Google",
+  google: "Поиск в Google",
   ai: "ChatGPT или другой AI (Claude, Gemini, Perplexity)",
   instagram: "Instagram",
   facebook: "Facebook / реклама",
-  friend: "Друг или знакомый",
+  friend: "Друзья или знакомые",
   other: "Другое",
 };
 
@@ -813,7 +822,7 @@ const heardFromLabels: Record<
 export const leadSource: Widen<typeof azLeadSource> = {
   label: "Как вы о нас узнали?",
   optional: "(необязательно)",
-  placeholder: "Выберите",
+  placeholder: "Выберите вариант",
   options: azLeadSource.options.map((o) => ({
     value: o.value,
     label: heardFromLabels[o.value],
@@ -823,8 +832,8 @@ export const leadSource: Widen<typeof azLeadSource> = {
 export const apply: Widen<typeof azApply> = {
   id: "muraciet",
   label: "(09) Заявка",
-  headingSoft: "В следующей группе",
-  heading: "займите своё место",
+  headingSoft: "Займите место",
+  heading: "в следующей группе",
   statusPill: undefined,
   text: "Заполните форму — мы свяжемся с вами и расскажем о программе, расписании и формате.",
   whatsappCta: { label: "WhatsApp", href: contact.whatsapp },
@@ -833,7 +842,7 @@ export const apply: Widen<typeof azApply> = {
     nameLabel: "Имя и фамилия",
     phoneLabel: "Телефон",
     phonePlaceholder: "+994 __ ___ __ __",
-    emailLabel: "Email",
+    emailLabel: "E-mail",
     emailOptional: "(необязательно)",
     programLabel: "Программа",
     programPlaceholder: "Выберите программу",
@@ -856,15 +865,15 @@ export const applyUi: Widen<typeof azApplyUi> = {
 
 export const leadMessages: Widen<typeof azLeadMessages> = {
   nameRequired: "Укажите имя и фамилию.",
-  nameTooLong: "Слишком длинное имя.",
-  phoneRequired: "Укажите телефон.",
-  phoneFormat: "Укажите телефон в формате +994 55 590 36 95.",
-  emailInvalid: "Email выглядит некорректно.",
-  honeypotSuccess: "Ваша заявка принята.",
-  formError: "Проверьте форму — некоторые поля заполнены неверно.",
+  nameTooLong: "Имя слишком длинное.",
+  phoneRequired: "Укажите номер телефона.",
+  phoneFormat: "Введите номер в формате +994 55 590 36 95.",
+  emailInvalid: "Похоже, e-mail указан с ошибкой.",
+  honeypotSuccess: "Заявка принята.",
+  formError: "Проверьте форму: некоторые поля заполнены неверно.",
   sendError:
     "Не удалось отправить заявку. Попробуйте ещё раз чуть позже или напишите нам в WhatsApp.",
-  success: "Ваша заявка принята. Скоро мы свяжемся с вами.",
+  success: "Заявка принята. Мы скоро свяжемся с вами.",
 };
 
 export const faqSection: Widen<typeof azFaqSection> = {
@@ -885,7 +894,7 @@ export const teachersSection: Widen<typeof azTeachersSection> = {
   headingSoft: "Учитесь у практикующих",
   heading: "дизайнеров",
   intro:
-    "Наши преподаватели работают над реальными проектами — решения, которые вы разбираете на занятиях, взяты из опыта индустрии.",
+    "Наши преподаватели работают над реальными проектами — решения, которые вы разбираете на занятиях, основаны на опыте индустрии.",
   prevLabel: "Предыдущий преподаватель",
   nextLabel: "Следующий преподаватель",
 };
@@ -895,14 +904,14 @@ const teacherTexts: Record<
   Pick<Teacher, "bio" | "name" | "role" | "badge" | "imageAlt">
 > = {
   "solmaz-rzayeva": {
-    bio: "Солмаз Рзаева — основательница DesTech, 10 лет работает в сфере графического и UX/UI дизайна. Её философия: «Мы выращиваем не человека, который знает программы Adobe, а дизайнера, который умеет обосновывать композицию, типографику и цвет, читать бриф и решать проблему.»",
+    bio: "Солмаз Рзаева — основательница DesTech, 10 лет работает в графическом и UX/UI-дизайне. Её философия: «Мы воспитываем не человека, который знает программы Adobe, а дизайнера, который умеет обосновать композицию, типографику и цвет, читает бриф и решает проблему».",
     name: "Солмаз Рзаева",
-    role: "Графический и UX/UI дизайнер",
-    badge: "Основатель",
-    imageAlt: "Солмаз Рзаева — графический и UX/UI дизайнер",
+    role: "Графический и UX/UI-дизайнер",
+    badge: "Основательница",
+    imageAlt: "Солмаз Рзаева — графический и UX/UI-дизайнер",
   },
   "resad-ehmed": {
-    bio: "Рашад Ахмед — моушн-дизайнер с 10-летним опытом. Преподаёт в программе по моушн-дизайну в DesTech.",
+    bio: "Рашад Ахмед — моушн-дизайнер с 10-летним опытом. Преподаёт моушн-дизайн в DesTech.",
     name: "Рашад Ахмед",
     role: "Моушн-дизайнер · 10 лет",
     badge: "Моушн-дизайн",
@@ -919,14 +928,14 @@ export const teachers: Teacher[] = azTeachers.map((t) => {
 /* ────────────────────────────── Footer ────────────────────────────── */
 
 export const footer: Widen<typeof azFooter> = {
-  tagline: "Дизайн-академия, которая выращивает дизайнеров и объединяет их.",
+  tagline: "Дизайн-академия, которая готовит дизайнеров и объединяет их.",
   navAriaLabel: "Страницы",
   pageLabel: "(Страницы)",
   pageLinks: [
     ...programs.map((p) => ({ label: courseName(p), href: programHref(p) })),
     { label: aiCreator.title, href: aiCreatorPagePath },
     // Ana səhifə yalnız Azərbaycan dilindədir.
-    { label: "Главная (AZ)", href: "/" },
+    { label: "Главная (на азербайджанском)", href: "/" },
   ],
   contactLabel: "(Контакты)",
   contactLinks: [

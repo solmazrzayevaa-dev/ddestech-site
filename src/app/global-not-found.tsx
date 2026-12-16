@@ -33,7 +33,7 @@ export default function GlobalNotFound() {
           Страница не найдена ·{" "}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/" className="text-ink underline underline-offset-4">
-            На главную (AZ)
+            На главную (на азербайджанском)
           </a>
         </p>
       </body>
