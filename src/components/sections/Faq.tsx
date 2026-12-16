@@ -23,6 +23,9 @@ type FaqProps = {
   id?: string;
   /** "Bizə yaz" düyməsinin ünvanı (verilməsə ana səhifənin `#muraciet`-i). */
   helpHref?: string;
+  /** "Cavab tapmadın?" mətni və düymə etiketi (default: Azərbaycan dili). */
+  helpText?: string;
+  helpLabel?: string;
 };
 
 export function Faq({
@@ -33,6 +36,8 @@ export function Faq({
   label = "Suallar",
   id = faqSection.id,
   helpHref = faqSection.helpCta.href,
+  helpText = faqSection.helpText,
+  helpLabel = faqSection.helpCta.label,
 }: FaqProps = {}) {
   const [open, setOpen] = useState<number | null>(0);
   const baseId = useId();
@@ -52,7 +57,7 @@ export function Faq({
 
           <div className="bg-web-surface shadow-card mt-3 flex items-center gap-3.5 self-start rounded-[22px] py-3.5 pr-3.5 pl-[18px]">
             <span className="text-[15px] font-semibold">
-              {faqSection.helpText}
+              {helpText}
             </span>
             <Button
               href={helpHref}
@@ -60,7 +65,7 @@ export function Faq({
               size="sm"
               className="h-10"
             >
-              {faqSection.helpCta.label}
+              {helpLabel}
             </Button>
           </div>
         </div>

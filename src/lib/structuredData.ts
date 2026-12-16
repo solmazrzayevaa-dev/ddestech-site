@@ -10,7 +10,10 @@ import {
   type ProgramId,
   type Teacher,
 } from "@/content/site";
+import * as ru from "@/content/site.ru";
+import type { Locale } from "@/content/localeTypes";
 import { siteUrl } from "@/lib/env";
+import { ruCoursePath } from "@/lib/localeRoutes";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
 import { aiCreatorPath, guidePath, programById, programPath, teacherPath } from "@/lib/routes";
 import type { Guide } from "@/content/guides";
@@ -35,9 +38,9 @@ const postalAddress = {
   addressCountry: "AZ",
 };
 
-/** "4 ay" → "P4M", "2 ay" → "P2M" (ISO 8601). Tanınmasa undefined. */
+/** "4 ay" / "4 месяца" → "P4M", "2 ay" / "2 месяца" → "P2M" (ISO 8601). Tanınmasa undefined. */
 function monthsToIso(duration: string): string | undefined {
-  const match = duration.match(/^(\d+)\s*ay\b/i);
+  const match = duration.match(/^(\d+)\s*(?:ay\b|мес\p{L}*)/iu);
   return match ? `P${match[1]}M` : undefined;
 }
 
@@ -56,9 +59,20 @@ interface CourseInput {
   duration: string;
   /** Bu kursda dərs deyən müəllimlər (site.ts → teachers[].programs). */
   instructors?: Teacher[];
+  /** `inLanguage` (default "az"). */
+  lang?: Locale;
 }
 
-function course({ id, name, description, url, price, duration, instructors = [] }: CourseInput) {
+function course({
+  id,
+  name,
+  description,
+  url,
+  price,
+  duration,
+  instructors = [],
+  lang = "az",
+}: CourseInput) {
   const timeRequired = monthsToIso(duration);
   return {
     "@type": "Course",
@@ -67,7 +81,7 @@ function course({ id, name, description, url, price, duration, instructors = [] 
     name,
     description,
     provider: { "@id": orgId },
-    inLanguage: "az",
+    inLanguage: lang,
     url,
     ...(price && {
       offers: {
@@ -130,6 +144,34 @@ const courses = [
   }),
 ];
 
+/**
+ * Rus kurs obyektləri (4 səhifə): eyni təşkilat (`provider`), eyni müəllimlər (URL-lər
+ * AZ müəllim səhifələridir), eyni qiymət/müddət; ad/təsvir rusca, `url` və `@id` RU səhifəsinin.
+ */
+const ruCourses = [
+  ...ru.programs.map((p) =>
+    course({
+      id: p.id,
+      name: ru.courseName(p),
+      description: p.cardDescription,
+      url: `${siteUrl}${ruCoursePath(p.id)}`,
+      price: priceFromLabel(p.payment),
+      duration: p.duration,
+      instructors: ru.teachers.filter((t) => t.programs.includes(p.id)),
+      lang: "ru",
+    }),
+  ),
+  course({
+    id: "ai-creator",
+    name: ru.aiCreator.title,
+    description: ru.aiCreator.intro.text,
+    url: `${siteUrl}${ruCoursePath("ai-creator")}`,
+    price: String(AI_CREATOR_PRICE_AZN),
+    duration: ru.aiCreator.summary.durationValue,
+    lang: "ru",
+  }),
+];
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
@@ -170,10 +212,11 @@ export const faqSchema = faqPageSchema(faq);
  * Kurs səhifəsi üçün Course schema (ana səhifədəki OfferCatalog ilə eyni @id).
  * `id`: proqram id-si ("qrafik", "motion", "uxui") və ya "ai-creator".
  */
-export function courseSchema(id: ProgramId | "ai-creator") {
+export function courseSchema(id: ProgramId | "ai-creator", locale: Locale = "az") {
   const index = [...programs.map((p) => p.id as string), "ai-creator"].indexOf(id);
   if (index === -1) throw new Error(`Kurs tapılmadı: ${id}`);
-  return { "@context": "https://schema.org", ...courses[index] };
+  const source = locale === "ru" ? ruCourses : courses;
+  return { "@context": "https://schema.org", ...source[index] };
 }
 
 /**
@@ -184,6 +227,7 @@ export function courseSchema(id: ProgramId | "ai-creator") {
 export function breadcrumbSchema(
   nameOrTrail: string | { name: string; path: string }[],
   path?: string,
+  locale: Locale = "az",
 ) {
   const trail =
     typeof nameOrTrail === "string"
@@ -193,7 +237,10 @@ export function breadcrumbSchema(
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { name: pageChrome.breadcrumbHome, path: "/" },
+      {
+        name: locale === "ru" ? ru.pageChrome.breadcrumbHome : pageChrome.breadcrumbHome,
+        path: "/",
+      },
       ...trail,
     ].map((crumb, i) => ({
       "@type": "ListItem",

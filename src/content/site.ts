@@ -52,7 +52,7 @@ export interface ProgramModule {
 export interface Program {
   id: ProgramId;
   /**
-   * Kurs səhifəsinin URL-i: `/${slug}` (Faza 2). `src/app/<slug>/` qovluğunun adı ilə eyni olmalıdır.
+   * Kurs səhifəsinin URL-i: `/${slug}` (Faza 2). `src/app/(az)/<slug>/` qovluğunun adı ilə eyni olmalıdır.
    * Dəyişsə qovluğu da dəyiş və köhnə URL üçün redirect qoy.
    */
   slug: string;
@@ -493,6 +493,8 @@ export const aiCreator = {
     /** `{name}` və `{phone}` göndərilən məlumatla əvəz olunur. */
     text: "Təşəkkürlər, {name}! Komandamız {phone} nömrəsi ilə əlaqə saxlayıb növbəti addımları deyəcək.",
     priceLabel: "Qeydə alınan qiymət:",
+    /** Qiymətin yanındakı vahid: "120 ₼ / ay". */
+    perMonth: "/ ay",
   },
 } as const;
 
@@ -1114,6 +1116,8 @@ export const works = {
 export const teachersSection = {
   id: "muellimler",
   label: "(04) Müəllimlər",
+  /** SectionLabel mətni (nömrəsiz). */
+  sectionName: "Müəllimlər",
   headingSoft: "Sahədə işləyən",
   heading: "dizaynerlərdən öyrən",
   intro:
@@ -1337,6 +1341,32 @@ export const apply = {
   programOptions: programs.map((p) => ({ id: p.id, label: p.formOption })),
 } as const;
 
+/** Müraciət bölməsinin qalan kiçik mətnləri (əvvəl komponentdə yazılmışdı). */
+export const applyUi = {
+  sectionLabel: "Müraciət",
+  submitting: "Göndərilir…",
+  /** Honeypot sahəsinin gizli etiketi (istifadəçi görmür). */
+  honeypotLabel: "Veb sayt",
+} as const;
+
+/**
+ * Müraciət formunun server mesajları (`validateLead` və `submitLead`).
+ * Rus versiyası `site.ru.ts`-dədir — forma `locale` gizli sahəsinə görə seçir.
+ */
+export const leadMessages = {
+  nameRequired: "Ad və soyad tələb olunur.",
+  nameTooLong: "Ad çox uzundur.",
+  phoneRequired: "Telefon tələb olunur.",
+  phoneFormat: "Telefonu +994 55 590 36 95 formatında yaz.",
+  emailInvalid: "Email düzgün görünmür.",
+  /** Honeypot: bot-a uğur kimi cavab veririk. */
+  honeypotSuccess: "Müraciətin qəbul olundu.",
+  formError: "Formu yoxla — bəzi sahələr düzgün deyil.",
+  sendError:
+    "Müraciəti göndərə bilmədik. Bir az sonra yenidən yoxla və ya WhatsApp-dan yaz.",
+  success: "Müraciətin qəbul olundu. Tezliklə səninlə əlaqə saxlayacağıq.",
+} as const;
+
 /* ────────────────────────────── Bələdçi (Faza 3) ────────────────────────────── */
 
 /** /beledci və /beledci/<slug> səhifələrinin etiketləri. Yazıların özü `guides.ts`-dədir. */
@@ -1401,6 +1431,7 @@ export const guidesPage = {
 
 export const footer = {
   tagline: "Designer yetişdirən, designerləri birləşdirən dizayn akademiyası.",
+  navAriaLabel: "Səhifə",
   pageLabel: "(Səhifə)",
   pageLinks: [
     { label: "Proqramlar", href: "/#proqramlar" },

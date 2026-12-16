@@ -4,7 +4,14 @@ import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import { submitLead } from "@/app/actions";
 import { Button, Container, Panel, Pill, SectionLabel } from "@/components/ui";
-import { apply, leadSource, programs, type ProgramId } from "@/content/site";
+import type { Copy, Locale } from "@/content/localeTypes";
+import {
+  apply as azApply,
+  applyUi as azApplyUi,
+  leadSource as azLeadSource,
+  programs,
+  type ProgramId,
+} from "@/content/site";
 import { trackLead } from "@/lib/analytics";
 import { initialFormState } from "@/lib/leads";
 import { getAttribution } from "@/lib/leadSource";
@@ -19,6 +26,31 @@ import { cn } from "@/lib/cn";
  * səhifə statik qalır (searchParams oxunsaydı dinamik olardı).
  */
 
+/**
+ * Mətnlər. Verilməsə Azərbaycan dili (`site.ts`); RU səhifələri serverdən rus
+ * mətnini ötürür (iki dil klient bundle-ına birlikdə düşməsin).
+ * Select-in `value`-su HƏR İKİ dildə Azərbaycan `formOption`-dur (baza ardıcıllığı).
+ */
+export interface ApplyCopy {
+  apply: Copy<typeof azApply>;
+  leadSource: Copy<typeof azLeadSource>;
+  ui: Copy<typeof azApplyUi>;
+}
+
+const azCopy: ApplyCopy = {
+  apply: azApply,
+  leadSource: azLeadSource,
+  ui: azApplyUi,
+};
+
+/**
+ * Select-in `value`-su: proqramın Azərbaycan `formOption`-u (hər iki dildə). Azərbaycan
+ * siyahısında `label` özü `formOption`-dur, ona görə orada nəticə dəyişmir.
+ */
+function formOptionFor(option: { id: string; label: string }): string {
+  return programs.find((p) => p.id === option.id)?.formOption ?? option.label;
+}
+
 const fieldClass =
   "h-13 w-full rounded-sm border-[1.5px] border-web-border-strong bg-paper px-4 text-base font-medium text-ink";
 
@@ -26,12 +58,14 @@ function Field({
   id,
   label,
   optional,
+  optionalLabel,
   error,
   children,
 }: {
   id: string;
   label: string;
   optional?: boolean;
+  optionalLabel?: string;
   error?: string;
   children: React.ReactNode;
 }) {
@@ -42,7 +76,7 @@ function Field({
         {optional && (
           <span className="text-web-text-muted font-medium">
             {" "}
-            {apply.form.messageOptional}
+            {optionalLabel}
           </span>
         )}
       </label>
@@ -56,16 +90,31 @@ function Field({
   );
 }
 
-function SubmitButton() {
+function SubmitButton({
+  label,
+  pendingLabel,
+}: {
+  label: string;
+  pendingLabel: string;
+}) {
   const { pending } = useFormStatus();
   return (
     <Button type="submit" arrow spread disabled={pending} size="lg">
-      {pending ? "Göndərilir…" : apply.form.submitLabel}
+      {pending ? pendingLabel : label}
     </Button>
   );
 }
 
-export function Apply({ defaultProgram }: { defaultProgram?: ProgramId } = {}) {
+export function Apply({
+  defaultProgram,
+  locale = "az",
+  copy = azCopy,
+}: {
+  defaultProgram?: ProgramId;
+  locale?: Locale;
+  copy?: ApplyCopy;
+} = {}) {
+  const { apply, leadSource, ui } = copy;
   // Kurs səhifəsində həmin proqram əvvəlcədən seçilir; ana səhifədə boş qalır.
   const defaultOption =
     programs.find((p) => p.id === defaultProgram)?.formOption ?? "";
@@ -118,7 +167,7 @@ export function Apply({ defaultProgram }: { defaultProgram?: ProgramId } = {}) {
         {/* Sol sütun */}
         <div className="flex flex-[1_1_360px] flex-col gap-[22px]">
           <SectionLabel number="09" tone="lime">
-            Müraciət
+            {ui.sectionLabel}
           </SectionLabel>
 
           <h2 className="text-web-h2-m lg:text-web-h2 text-paper m-0">
@@ -208,6 +257,7 @@ export function Apply({ defaultProgram }: { defaultProgram?: ProgramId } = {}) {
             id="f-email"
             label={apply.form.emailLabel}
             optional
+            optionalLabel={apply.form.messageOptional}
             error={state.errors?.email}
           >
             <input
@@ -234,14 +284,19 @@ export function Apply({ defaultProgram }: { defaultProgram?: ProgramId } = {}) {
             >
               <option value="">{apply.form.programPlaceholder}</option>
               {apply.programOptions.map((option) => (
-                <option key={option.id} value={option.label}>
+                <option key={option.id} value={formOptionFor(option)}>
                   {option.label}
                 </option>
               ))}
             </select>
           </Field>
 
-          <Field id="f-heard" label={leadSource.label} optional>
+          <Field
+            id="f-heard"
+            label={leadSource.label}
+            optional
+            optionalLabel={apply.form.messageOptional}
+          >
             <select
               id="f-heard"
               name="heard_from"
@@ -258,7 +313,12 @@ export function Apply({ defaultProgram }: { defaultProgram?: ProgramId } = {}) {
             </select>
           </Field>
 
-          <Field id="f-msg" label={apply.form.messageLabel} optional>
+          <Field
+            id="f-msg"
+            label={apply.form.messageLabel}
+            optional
+            optionalLabel={apply.form.messageOptional}
+          >
             <textarea
               id="f-msg"
               name="message"
@@ -269,15 +329,18 @@ export function Apply({ defaultProgram }: { defaultProgram?: ProgramId } = {}) {
             />
           </Field>
 
+          {/* Server Action mesajlarının dili (yalnız "ru" qəbul olunur, qalanı "az"). */}
+          <input type="hidden" name="locale" value={locale} />
+
           <UtmFields />
 
           {/* Honeypot — real istifadəçi görmür və fokuslana bilmir */}
           <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
-            <label htmlFor="f-website">Veb sayt</label>
+            <label htmlFor="f-website">{ui.honeypotLabel}</label>
             <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <SubmitButton />
+          <SubmitButton label={apply.form.submitLabel} pendingLabel={ui.submitting} />
 
           {/* Uğur və xəta vizual olaraq fərqlənməlidir: uğurda lime nöqtə +
               ink mətn, xətada pink-deep. Əvvəl hər ikisi eyni rəngdə idi və

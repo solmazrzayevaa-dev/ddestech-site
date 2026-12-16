@@ -23,7 +23,7 @@ import { breadcrumbSchema, personSchema, toJsonLd } from "@/lib/structuredData";
 
 /**
  * Müəllim səhifəsi (Faza 3). Hər müəllimin öz statik route qovluğu var:
- * src/app/muellimler/solmaz-rzayeva, resad-ehmed (kurs səhifələri kimi; proxy lazım deyil,
+ * src/app/(az)/muellimler/solmaz-rzayeva, resad-ehmed (kurs səhifələri kimi; proxy lazım deyil,
  * naməlum slug Next-in 404-ünü alır). Index yoxdur — siyahı ana səhifədə #muellimler.
  */
 

@@ -7,6 +7,7 @@ import {
   type LeadInput,
   type LeadValues,
 } from "@/lib/leads";
+import { getContent, parseLocale } from "@/content/locale";
 import {
   isMissingColumnError,
   withoutLeadSourceFields,
@@ -112,17 +113,22 @@ export async function submitLead(
   _previous: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  // Dil: gizli `locale` sahəsi; yalnız "ru" qəbul olunur, qalan hər şey "az".
+  const { leadMessages: messages } = getContent(
+    parseLocale(formData.get("locale")),
+  );
+
   // Honeypot: bot-lar gizli sahəni doldurur. Uğur kimi cavab veririk ki,
   // bot nəyin səhv getdiyini anlamasın.
   if (String(formData.get("website") ?? "").trim() !== "") {
     return {
       status: "success",
-      message: "Müraciətin qəbul olundu.",
+      message: messages.honeypotSuccess,
       values: emptyValues,
     };
   }
 
-  const { errors, lead } = validateLead(formData);
+  const { errors, lead } = validateLead(formData, messages);
 
   // Xəta halında yazılanları geri qaytarırıq ki, form boşalmasın.
   const values: LeadValues = {
@@ -137,7 +143,7 @@ export async function submitLead(
   if (Object.keys(errors).length > 0) {
     return {
       status: "error",
-      message: "Formu yoxla — bəzi sahələr düzgün deyil.",
+      message: messages.formError,
       errors,
       values,
     };
@@ -149,8 +155,7 @@ export async function submitLead(
     console.error("[submitLead] Supabase insert uğursuz oldu:", error);
     return {
       status: "error",
-      message:
-        "Müraciəti göndərə bilmədik. Bir az sonra yenidən yoxla və ya WhatsApp-dan yaz.",
+      message: messages.sendError,
       values,
     };
   }
@@ -165,7 +170,7 @@ export async function submitLead(
 
   return {
     status: "success",
-    message: "Müraciətin qəbul olundu. Tezliklə səninlə əlaqə saxlayacağıq.",
+    message: messages.success,
     values: emptyValues,
   };
 }

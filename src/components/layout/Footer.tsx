@@ -1,11 +1,13 @@
 import { Panel, SectionLabel } from "@/components/ui";
-import { footer } from "@/content/site";
+import { getContent, type Locale } from "@/content/locale";
 
 /**
  * Footer — nəhəng wordmark ilə.
  * Referans: design/landing-reference.html → `<!-- FOOTER: giant wordmark -->`.
  */
-export function Footer() {
+export function Footer({ locale = "az" }: { locale?: Locale } = {}) {
+  const { footer } = getContent(locale);
+
   return (
     <Panel
       as="footer"
@@ -19,7 +21,7 @@ export function Footer() {
 
         <div className="flex flex-wrap gap-14">
           <nav
-            aria-label="Səhifə"
+            aria-label={footer.navAriaLabel}
             className="flex flex-col gap-2.5 text-[15px] font-semibold"
           >
             <SectionLabel>{footer.pageLabel}</SectionLabel>

@@ -24,16 +24,24 @@ export function StatusPill({ children }: { children: string }) {
 }
 
 /** Əyilmiş lime "Yeni proqram" nişanı. */
-export function NewChip() {
+export function NewChip({ label = aiCreator.chip }: { label?: string } = {}) {
   return (
     <span className="rounded-pill bg-lime text-ink inline-block -rotate-3 px-3.5 py-2 text-sm font-bold">
-      {aiCreator.chip}
+      {label}
     </span>
   );
 }
 
 /** "Tək nəfərlik böyük komanda." — sakit hissə ağ/72, vurğu lime. */
-export function Motto({ className }: { className?: string }) {
+export function Motto({
+  className,
+  soft = aiCreator.mottoSoft,
+  text = aiCreator.motto,
+}: {
+  className?: string;
+  soft?: string;
+  text?: string;
+}) {
   return (
     <p
       className={cn(
@@ -41,8 +49,8 @@ export function Motto({ className }: { className?: string }) {
         className,
       )}
     >
-      <span className="text-white/70">{aiCreator.mottoSoft}</span>{" "}
-      <span className="text-lime">{aiCreator.motto}</span>
+      <span className="text-white/70">{soft}</span>{" "}
+      <span className="text-lime">{text}</span>
     </p>
   );
 }
@@ -53,6 +61,8 @@ type PriceProps = {
   size: "lg" | "md" | "sm";
   /** Tünd fon (banner) və ya ağ fon (modal) üçün rəng dəsti. */
   tone: "on-dark" | "on-light";
+  /** Qiymətin yanındakı vahid (default: Azərbaycan dili — "/ay"). */
+  perMonth?: string;
 };
 
 const priceSizes = {
@@ -68,7 +78,12 @@ const suffixSizes = {
 } as const;
 
 /** "120 ₼ /ay" */
-export function PriceRow({ price, size, tone }: PriceProps) {
+export function PriceRow({
+  price,
+  size,
+  tone,
+  perMonth = pageChrome.perMonth,
+}: PriceProps) {
   const dark = tone === "on-dark";
 
   return (
@@ -88,7 +103,7 @@ export function PriceRow({ price, size, tone }: PriceProps) {
           dark ? "text-white/80" : "text-web-text-muted",
         )}
       >
-        {pageChrome.perMonth}
+        {perMonth}
       </small>
     </div>
   );

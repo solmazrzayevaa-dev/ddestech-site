@@ -3,7 +3,8 @@ import { siteUrl } from "@/lib/env";
 import { guides } from "@/content/guides";
 import { newestDateModified } from "@/lib/guides";
 import { teachers } from "@/content/site";
-import { coursePaths, guidePath, guidesPath, teacherPath } from "@/lib/routes";
+import { courseTwins } from "@/lib/localeRoutes";
+import { guidePath, guidesPath, teacherPath } from "@/lib/routes";
 
 /**
  * Ana səhifənin məzmununun sonuncu dəfə yeniləndiyi tarix.
@@ -31,12 +32,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     // Kurs səhifələri (Faza 2) — ana səhifədən sonra ən vacib URL-lər.
-    ...coursePaths.map((path) => ({
-      url: `${siteUrl}${path}`,
-      lastModified: COURSES_LAST_UPDATED,
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-    })),
+    // Hər kursun AZ və RU əkizi: hər iki giriş eyni hreflang dəstini (öz-özünə daxil) göstərir.
+    ...courseTwins.flatMap(({ az, ru }) => {
+      const languages = {
+        az: `${siteUrl}${az}`,
+        ru: `${siteUrl}${ru}`,
+        "x-default": `${siteUrl}${az}`,
+      };
+      return [az, ru].map((path) => ({
+        url: `${siteUrl}${path}`,
+        lastModified: COURSES_LAST_UPDATED,
+        changeFrequency: "monthly" as const,
+        priority: 0.9,
+        alternates: { languages },
+      }));
+    }),
     // Müəllim səhifələri (Faza 3).
     ...teachers.map((teacher) => ({
       url: `${siteUrl}${teacherPath(teacher)}`,

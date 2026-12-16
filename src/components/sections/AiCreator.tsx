@@ -16,7 +16,7 @@ import { PriceRow, StatusPill } from "./AiCreatorParts";
  * qeydiyyat formu həmin səhifədə `#qeydiyyat` bölməsindədir.
  * Peşə input-u Enter/göndər ilə `/ai-plan?q=…` səhifəsinə keçir.
  *
- * `price` serverdə hesablanır (bax `src/app/page.tsx`).
+ * `price` serverdə hesablanır (bax `src/app/(az)/page.tsx`).
  */
 
 /** Dizayndakı üzən peşə pilləri: [mövqe, fırlanma, gecikmə (s)] */
