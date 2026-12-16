@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button, CircleButton, Icons } from "@/components/ui";
 import { nav, navLinks, site } from "@/content/site";
@@ -13,7 +14,15 @@ import { cn } from "@/lib/cn";
  * Menyu Esc ilə bağlanır, fokus panel içində qalır, açıq olanda səhifə
  * scroll olunmur (CLAUDE.md → Əlçatanlıq).
  */
-export function Header() {
+interface HeaderProps {
+  /**
+   * "Müraciət et" düyməsinin ünvanı. Ana səhifədə `#muraciet`; kurs səhifəsində
+   * həmin səhifənin öz formuna (`#muraciet`) və ya AI Creator-da `#qeydiyyat`-a.
+   */
+  ctaHref?: string;
+}
+
+export function Header({ ctaHref = nav.cta.href }: HeaderProps = {}) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -86,8 +95,8 @@ export function Header() {
           className="glass rounded-pill flex h-15 w-full max-w-[1180px] items-center justify-between gap-3 px-2"
         >
           {/* Loqo */}
-          <a
-            href="#top"
+          <Link
+            href="/#top"
             className="text-ink inline-flex items-center gap-2.5 no-underline"
           >
             <span
@@ -99,7 +108,7 @@ export function Header() {
             <span className="font-display text-[17px] font-semibold tracking-[-0.02em]">
               {site.name}
             </span>
-          </a>
+          </Link>
 
           {/* Desktop link qrupu — ≤900px-də gizlənir */}
           <div className="rounded-pill hidden items-center gap-0.5 bg-ink/6 p-1 min-[900px]:flex">
@@ -115,7 +124,7 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-1.5">
-            <Button href={nav.cta.href} size="sm" arrow className="text-sm">
+            <Button href={ctaHref} size="sm" arrow className="text-sm">
               {nav.cta.label}
             </Button>
             <CircleButton
@@ -183,7 +192,7 @@ export function Header() {
 
         <div className="px-2 pb-4">
           <Button
-            href={nav.cta.href}
+            href={ctaHref}
             arrow
             spread
             onClick={() => setOpen(false)}

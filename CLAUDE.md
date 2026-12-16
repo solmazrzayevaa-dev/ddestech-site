@@ -1,12 +1,15 @@
-# DesTech — landing (MVP1)
+# DesTech — sayt
 
-DesTech Academy (Bakı) üçün tək səhifəlik marketing saytı. Məqsəd: proqramları göstərmək və müraciət toplamaq.
+DesTech Academy (Bakı) üçün marketing saytı: landing və kurs səhifələri. Məqsəd: proqramları göstərmək və müraciət toplamaq.
 
-## Əhatə (MVP1)
-- YALNIZ bir səhifə: `/`. Başqa route, blog, proqram səhifəsi YOXDUR (2-ci faza).
-- Bölmələr (ardıcıllıqla, anchor-larla): Hero `#top` → Bəyanat + loqolar → AI Creator banneri `#ai-creator` → Proqramlar `#proqramlar` → Necə oxuyursan `#haqqimizda` → Tələbə işləri `#isler` → Müəllimlər `#muellimler` → Rəylər `#reyler` → Community `#community` → FAQ `#faq` → Müraciət `#muraciet` → Footer.
-- Proqram kartında "Ətraflı" → eyni səhifədə sağdan açılan panel (drawer). URL dəyişmir.
-- AI Creator banner-ində "Ətraflı və qeydiyyat" → eyni səhifədə modal (native `<dialog>`, iki tab: proqram + qeydiyyat). URL dəyişmir, amma `#ai-creator` və `#ai-creator-qeydiyyat` hash-ləri ilə birbaşa açıla bilir.
+## Əhatə (Faza 2: kurs səhifələri)
+- Səhifələr: `/` (landing), `/qrafik-dizayn-kursu`, `/motion-dizayn-kursu`, `/ux-ui-dizayn-kursu`, `/ai-creator`, `/ai-plan`. URL-lər `src/lib/routes.ts`-dən; slug-lar `site.ts`-də (`programs[].slug`, `aiCreator.pagePath`). Slug dəyişsə köhnə URL üçün redirect qoy.
+- Ana səhifə bölmələri (ardıcıllıqla, anchor-larla): Hero `#top` → Bəyanat + loqolar → AI Creator banneri `#ai-creator` → Proqramlar `#proqramlar` → Necə oxuyursan `#haqqimizda` → Tələbə işləri `#isler` → Müəllimlər `#muellimler` → Rəylər `#reyler` → Community `#community` → FAQ `#faq` → Müraciət `#muraciet` → Footer.
+- Proqram kartında "Ətraflı" → kursun öz səhifəsinə keçid (drawer yoxdur).
+- AI Creator banneri → `/ai-creator` səhifəsi; qeydiyyat formu həmin səhifədə `#qeydiyyat` bölməsindədir (modal yoxdur). Köhnə `/#ai-creator-qeydiyyat` linkləri `/ai-creator#qeydiyyat`-a yönləndirilir.
+- Naviqasiya linkləri mütləq yoldur (`/#proqramlar`), ki kurs səhifələrində də işləsin.
+- Hər kurs səhifəsində: öz `metadata`-sı (title, description, canonical), Course + BreadcrumbList + FAQPage JSON-LD (`src/lib/structuredData.ts`). Yeni səhifə → `sitemap.ts` (`coursePaths`) və `public/llms.txt`.
+- Blog / bələdçi yazıları — Faza 3.
 
 ## Stack
 - Next.js (App Router) + TypeScript + Tailwind CSS

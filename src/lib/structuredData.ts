@@ -1,6 +1,7 @@
 import { aiCreator, contact, faq, hero, programs, site } from "@/content/site";
 import { siteUrl } from "@/lib/env";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
+import { aiCreatorPath, programPath } from "@/lib/routes";
 
 /**
  * schema.org — axtarış sistemləri və AI axtarışı üçün struktur məlumat.
@@ -36,7 +37,8 @@ function course({ id, name, description, url, price, duration }: CourseInput) {
   const timeRequired = monthsToIso(duration);
   return {
     "@type": "Course",
-    "@id": `${siteUrl}/#course-${id}`,
+    // @id kurs səhifəsinin URL-inə bağlıdır — ana səhifə və kurs səhifəsi eyni kursu göstərir.
+    "@id": `${url}#course-${id}`,
     name,
     description,
     provider: { "@id": orgId },
@@ -61,6 +63,21 @@ function course({ id, name, description, url, price, duration }: CourseInput) {
       },
     }),
     ...(timeRequired && { timeRequired }),
+    // Format site.ts-dən: bütün proqramlar onlayn və əyani keçir.
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: ["online", "onsite"],
+      location: {
+        "@type": "Place",
+        name: site.name,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Cəfərov Qardaşları 16",
+          addressLocality: "Bakı",
+          addressCountry: "AZ",
+        },
+      },
+    },
   };
 }
 
@@ -70,7 +87,7 @@ const courses = [
       id: p.id,
       name: p.title,
       description: p.cardDescription,
-      url: `${siteUrl}/#proqramlar`,
+      url: `${siteUrl}${programPath(p)}`,
       price: priceFromLabel(p.payment),
       duration: p.duration,
     }),
@@ -79,7 +96,7 @@ const courses = [
     id: "ai-creator",
     name: aiCreator.title,
     description: aiCreator.intro.text,
-    url: `${siteUrl}/${aiCreator.hashProgram}`,
+    url: `${siteUrl}${aiCreatorPath}`,
     price: String(AI_CREATOR_PRICE_AZN),
     duration: aiCreator.summary.durationValue,
   }),
@@ -111,15 +128,42 @@ export const organizationSchema = {
   },
 };
 
-export const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faq.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: { "@type": "Answer", text: item.answer },
-  })),
-};
+/** FAQPage — istənilən sual-cavab siyahısından (ana səhifə və kurs səhifələri). */
+export function faqPageSchema(items: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
+export const faqSchema = faqPageSchema(faq);
+
+/**
+ * Kurs səhifəsi üçün Course schema (ana səhifədəki OfferCatalog ilə eyni @id).
+ * `id`: proqram id-si ("qrafik", "motion", "uxui") və ya "ai-creator".
+ */
+export function courseSchema(id: string) {
+  const index = [...programs.map((p) => p.id as string), "ai-creator"].indexOf(id);
+  if (index === -1) throw new Error(`Kurs tapılmadı: ${id}`);
+  return { "@context": "https://schema.org", ...courses[index] };
+}
+
+/** BreadcrumbList: Ana səhifə → kurs. `path` "/qrafik-dizayn-kursu" kimi. */
+export function breadcrumbSchema(name: string, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Ana səhifə", item: `${siteUrl}/` },
+      { "@type": "ListItem", position: 2, name, item: `${siteUrl}${path}` },
+    ],
+  };
+}
 
 /**
  * JSON-LD-ni <script> içinə təhlükəsiz yazmaq üçün: hər `<` simvolu unicode escape-ə (u003c) çevrilir,

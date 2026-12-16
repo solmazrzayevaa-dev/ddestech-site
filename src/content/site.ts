@@ -57,6 +57,8 @@ export interface ProgramModule {
 
 export interface Program {
   id: ProgramId;
+  /** Kurs səhifəsinin URL-i: `/${slug}` (Faza 2). Dəyişsə köhnə URL üçün redirect lazımdır. */
+  slug: string;
   /** Kart və drawer başlığı. */
   title: string;
   /** Kartda başlıq sətirlərə bölünür (referansda <br>). */
@@ -189,11 +191,11 @@ export const contact = {
 /* ────────────────────────────── Naviqasiya ────────────────────────────── */
 
 export const navLinks: NavLink[] = [
-  { label: "Proqramlar", href: "#proqramlar" },
-  { label: "Tələbə işləri", href: "#isler" },
-  { label: "Müəllimlər", href: "#muellimler" },
-  { label: "Community", href: "#community" },
-  { label: "Suallar", href: "#faq" },
+  { label: "Proqramlar", href: "/#proqramlar" },
+  { label: "Tələbə işləri", href: "/#isler" },
+  { label: "Müəllimlər", href: "/#muellimler" },
+  { label: "Community", href: "/#community" },
+  { label: "Suallar", href: "/#faq" },
 ];
 
 export const nav = {
@@ -257,6 +259,8 @@ export const statement = {
  */
 export const aiCreator = {
   id: "ai-creator",
+  /** AI Creator-un ayrıca səhifəsi (Faza 2). Qeydiyyat formu bu səhifədədir. */
+  pagePath: "/ai-creator",
   /** Modal URL dəyişdirmir, amma bu hash-lərlə birbaşa açıla bilir. */
   hashProgram: "#ai-creator",
   hashRegister: "#ai-creator-qeydiyyat",
@@ -522,6 +526,7 @@ export const studyFormat: StatCard[] = [
 export const programs: Program[] = [
   {
     id: "qrafik",
+    slug: "qrafik-dizayn-kursu",
     title: "Qrafik dizayn",
     titleLines: ["Qrafik", "dizayn"],
     cardDescription:
@@ -630,6 +635,7 @@ export const programs: Program[] = [
 
   {
     id: "motion",
+    slug: "motion-dizayn-kursu",
     title: "Motion dizayn",
     titleLines: ["Motion", "dizayn"],
     cardDescription:
@@ -734,6 +740,7 @@ export const programs: Program[] = [
 
   {
     id: "uxui",
+    slug: "ux-ui-dizayn-kursu",
     title: "UX/UI dizayn",
     titleLines: ["UX/UI dizayn"],
     cardDescription:
@@ -1167,9 +1174,9 @@ export const footer = {
   tagline: "Designer yetişdirən, designerləri birləşdirən dizayn akademiyası.",
   pageLabel: "(Səhifə)",
   pageLinks: [
-    { label: "Proqramlar", href: "#proqramlar" },
-    { label: "Community", href: "#community" },
-    { label: "Müraciət", href: "#muraciet" },
+    { label: "Proqramlar", href: "/#proqramlar" },
+    { label: "Community", href: "/#community" },
+    { label: "Müraciət", href: "/#muraciet" },
   ] satisfies NavLink[],
   contactLabel: "(Əlaqə)",
   contactLinks: [
