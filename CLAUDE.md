@@ -54,7 +54,7 @@ DesTech Academy (Bakı) üçün marketing saytı: landing və kurs səhifələri
 - WhatsApp community: [LINK GƏLƏCƏK]
 
 ## Açıq qalanlar
-- Tələbə işləri şəkilləri (gələcək) — hələlik plitələr placeholder.
-- Rəylər nümunədir ("Nümunə mətn" nişanı) — launch-dan əvvəl real rəylərlə əvəz olunmalıdır.
-- Şirkət loqoları (SVG) — hələlik mətn.
+- Tələbə işləri: 7 real iş `public/images/works/`-dədir (`site.ts` → `workTiles`).
+- Rəylər bölməsi qalır, amma gizlidir (`testimonialsSection.enabled: false`): mətnlər nümunədir. Real rəylər gələndə `testimonials`-ı əvəz et və `enabled: true` et.
+- Məzunların işlədiyi şirkətlər (`statement.logos`) saytda qalır; hələlik adlar mətn kimi göstərilir, SVG loqolar gələndə əvəz olunur.
 - Başlama və qeydiyyat tarixləri `site.ts`-də könüllü sahələrdir (`hero.nextGroup.startDate`, `programs[].next`, `apply.statusPill`); yalnız doldurulanda saytda görünür.
