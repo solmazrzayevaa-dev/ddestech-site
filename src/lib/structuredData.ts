@@ -1,4 +1,13 @@
-import { aiCreator, contact, faq, hero, programs, site } from "@/content/site";
+import {
+  aiCreator,
+  contact,
+  faq,
+  hero,
+  pageChrome,
+  programs,
+  site,
+  type ProgramId,
+} from "@/content/site";
 import { siteUrl } from "@/lib/env";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
 import { aiCreatorPath, programPath } from "@/lib/routes";
@@ -11,6 +20,17 @@ import { aiCreatorPath, programPath } from "@/lib/routes";
  */
 
 const orgId = `${siteUrl}/#organization`;
+
+/** `contact.address` ("Cəfərov Qardaşları 16, Bakı") → schema.org PostalAddress; tək mənbə. */
+const [streetAddress, addressLocality] = contact.address
+  .split(",")
+  .map((part) => part.trim());
+const postalAddress = {
+  "@type": "PostalAddress",
+  streetAddress,
+  addressLocality,
+  addressCountry: "AZ",
+};
 
 /** "4 ay" → "P4M", "2 ay" → "P2M" (ISO 8601). Tanınmasa undefined. */
 function monthsToIso(duration: string): string | undefined {
@@ -70,12 +90,7 @@ function course({ id, name, description, url, price, duration }: CourseInput) {
       location: {
         "@type": "Place",
         name: site.name,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "Cəfərov Qardaşları 16",
-          addressLocality: "Bakı",
-          addressCountry: "AZ",
-        },
+        address: postalAddress,
       },
     },
   };
@@ -112,12 +127,7 @@ export const organizationSchema = {
   description: site.description,
   image: `${siteUrl}${hero.image}`,
   telephone: contact.phoneHref.replace("tel:", ""),
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Cəfərov Qardaşları 16",
-    addressLocality: "Bakı",
-    addressCountry: "AZ",
-  },
+  address: postalAddress,
   sameAs: [contact.instagram],
   areaServed: contact.city,
   knowsAbout: [...programs.map((p) => p.title), aiCreator.title, "Süni intellekt"],
@@ -147,7 +157,7 @@ export const faqSchema = faqPageSchema(faq);
  * Kurs səhifəsi üçün Course schema (ana səhifədəki OfferCatalog ilə eyni @id).
  * `id`: proqram id-si ("qrafik", "motion", "uxui") və ya "ai-creator".
  */
-export function courseSchema(id: string) {
+export function courseSchema(id: ProgramId | "ai-creator") {
   const index = [...programs.map((p) => p.id as string), "ai-creator"].indexOf(id);
   if (index === -1) throw new Error(`Kurs tapılmadı: ${id}`);
   return { "@context": "https://schema.org", ...courses[index] };
@@ -159,7 +169,7 @@ export function breadcrumbSchema(name: string, path: string) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Ana səhifə", item: `${siteUrl}/` },
+      { "@type": "ListItem", position: 1, name: pageChrome.breadcrumbHome, item: `${siteUrl}/` },
       { "@type": "ListItem", position: 2, name, item: `${siteUrl}${path}` },
     ],
   };

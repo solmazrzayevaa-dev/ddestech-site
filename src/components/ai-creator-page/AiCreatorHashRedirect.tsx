@@ -12,7 +12,9 @@ export function AiCreatorHashRedirect() {
   useEffect(() => {
     const redirect = () => {
       if (window.location.hash === aiCreator.hashRegister) {
-        window.location.replace(aiCreator.registerHref);
+        window.location.replace(
+          `${aiCreator.pagePath}${window.location.search}#${aiCreator.registerId}`,
+        );
       }
     };
     redirect();

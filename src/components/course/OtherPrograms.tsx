@@ -6,9 +6,15 @@ import { aiCreatorPath, programPath } from "@/lib/routes";
 const linkClass =
   "bg-paper shadow-card hover:shadow-float rounded-mosaic text-ink flex items-center justify-between gap-3 p-4 text-[17px] font-semibold no-underline transition-shadow";
 
-/** "Digər proqramlar": qalan iki kurs + AI Creator səhifəsi. */
-export function OtherPrograms({ current }: { current: Program }) {
-  const others = programs.filter((p) => p.id !== current.id);
+/**
+ * "Digər proqramlar": kurs səhifəsində qalan iki kurs + AI Creator;
+ * `current="ai-creator"` olanda üç proqram səhifəsi (AI Creator özü siyahıda yoxdur).
+ */
+export function OtherPrograms({ current }: { current: Program | typeof aiCreator.id }) {
+  const isAiCreator = current === aiCreator.id;
+  const others = programs.filter(
+    (p) => isAiCreator || p.id !== (current as Program).id,
+  );
 
   return (
     <Panel tone="alt" className="py-[clamp(40px,5vw,72px)]">
@@ -28,12 +34,14 @@ export function OtherPrograms({ current }: { current: Program }) {
               </Link>
             </li>
           ))}
-          <li>
-            <Link href={aiCreatorPath} className={linkClass}>
-              <span>{aiCreator.title}</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </li>
+          {!isAiCreator && (
+            <li>
+              <Link href={aiCreatorPath} className={linkClass}>
+                <span>{aiCreator.title}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </li>
+          )}
         </ul>
       </Container>
     </Panel>

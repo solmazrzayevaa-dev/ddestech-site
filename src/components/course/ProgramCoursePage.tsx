@@ -12,6 +12,7 @@ import {
   courseFaq,
   courseFaqSection,
   hero,
+  pageChrome,
   type ProgramId,
   programPage,
   site,
@@ -77,7 +78,7 @@ export function ProgramCoursePage({ id }: { id: ProgramId }) {
         href="#main"
         className="bg-ink text-paper rounded-pill sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-4 focus-visible:left-4 focus-visible:z-50 focus-visible:px-5 focus-visible:py-3 focus-visible:text-sm focus-visible:font-semibold"
       >
-        Əsas məzmuna keç
+        {pageChrome.skipLink}
       </a>
 
       <Header ctaHref="#muraciet" />

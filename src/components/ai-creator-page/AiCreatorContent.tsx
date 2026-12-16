@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { Button, Container, Panel, SectionLabel } from "@/components/ui";
-import { aiCreator, aiCreatorDetails, aiCreatorPage, contact } from "@/content/site";
+import {
+  aiCreator,
+  aiCreatorDetails,
+  aiCreatorPage,
+  contact,
+  pageChrome,
+} from "@/content/site";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
 import { fillAiCreatorTemplate } from "@/lib/aiCreatorText";
 
@@ -86,7 +92,7 @@ export function AiCreatorContent() {
                 {AI_CREATOR_PRICE_AZN} ₼
               </strong>
               <small className="text-web-text-muted text-[15px] font-semibold">
-                /ay
+                {pageChrome.perMonth}
               </small>
             </p>
             <p className="text-web-text-muted m-0 mt-2 text-sm">

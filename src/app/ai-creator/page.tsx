@@ -5,10 +5,11 @@ import {
   aiCreatorFaqItems,
 } from "@/components/ai-creator-page/AiCreatorFaq";
 import { AiCreatorHero } from "@/components/ai-creator-page/AiCreatorHero";
+import { OtherPrograms } from "@/components/course/OtherPrograms";
 import { AiCreatorRegistration } from "@/components/ai-creator-page/AiCreatorRegistration";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { aiCreator, aiCreatorPage, hero } from "@/content/site";
+import { aiCreator, aiCreatorPage, hero, pageChrome } from "@/content/site";
 import { fillAiCreatorTemplate } from "@/lib/aiCreatorText";
 import { aiCreatorPath } from "@/lib/routes";
 import {
@@ -55,7 +56,7 @@ export default function AiCreatorPage() {
         href="#main"
         className="bg-ink text-paper rounded-pill sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-4 focus-visible:left-4 focus-visible:z-50 focus-visible:px-5 focus-visible:py-3 focus-visible:text-sm focus-visible:font-semibold"
       >
-        Əsas məzmuna keç
+        {pageChrome.skipLink}
       </a>
 
       <Header ctaHref={`#${aiCreator.registerId}`} />
@@ -64,6 +65,7 @@ export default function AiCreatorPage() {
         <AiCreatorHero />
         <AiCreatorContent />
         <AiCreatorFaq />
+        <OtherPrograms current={aiCreator.id} />
         <AiCreatorRegistration />
       </main>
 

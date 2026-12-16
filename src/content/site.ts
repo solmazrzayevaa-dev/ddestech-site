@@ -185,6 +185,15 @@ export const contact = {
   whatsappCommunity: "[WHATSAPP_COMMUNITY_LINK]",
 } as const;
 
+/** Bütün səhifələrdə təkrarlanan kiçik mətnlər. */
+export const pageChrome = {
+  skipLink: "Əsas məzmuna keç",
+  breadcrumbAriaLabel: "Səhifə yolu",
+  breadcrumbHome: "Ana səhifə",
+  /** Qiymətin yanındakı vahid: "120 ₼ /ay". */
+  perMonth: "/ay",
+} as const;
+
 /* ────────────────────────────── Naviqasiya ────────────────────────────── */
 
 export const navLinks: NavLink[] = [
@@ -259,11 +268,6 @@ export const aiCreator = {
   /** AI Creator-un ayrıca səhifəsi (Faza 2). Qeydiyyat formu bu səhifədədir. */
   pagePath: "/ai-creator",
   /**
-   * `#ai-creator` — ana səhifədəki banner anchor-udur (yönləndirmə YOXDUR).
-   * Modal ləğv olunub; bu hash artıq heç nə açmır.
-   */
-  hashProgram: "#ai-creator",
-  /**
    * KÖHNƏ qeydiyyat hash-i (reklam və Instagram bio linkləri:
    * `/#ai-creator-qeydiyyat`). Ana səhifədə bu hash görünəndə
    * `registerHref`-ə yönləndirilir (`AiCreatorHashRedirect`). Silmə.
@@ -281,7 +285,6 @@ export const aiCreator = {
   mottoSoft: "Tək nəfərlik",
   motto: "böyük komanda.",
   meta: ["16 dərs · həftədə 2 dərs + LAB", "Online / Offline"],
-  openCta: "Ətraflı və qeydiyyat",
 
   /**
    * Banner-dəki orbit: mərkəzdə "Sən", ətrafında 8 rol.
@@ -302,12 +305,6 @@ export const aiCreator = {
     { label: "Əməliyyat meneceri", x: -110, y: -117, rotate: -4 },
   ],
 
-  tabs: {
-    label: "Bölmələr",
-    program: "Proqram haqqında",
-    register: "Qeydiyyat",
-  },
-  close: "Bağla",
   gotoRegister: "Qeydiyyata keç",
 
   intro: {
@@ -516,8 +513,6 @@ export const programDetailLabels = {
   howYouStudy: "(e) Necə oxuyursan",
   final: "(f) Final layihə və diplom",
   nextGroup: "Növbəti qrup",
-  apply: "Bu proqrama müraciət et",
-  close: "Bağla",
 } as const;
 
 /** "(e) Necə oxuyursan" — drawer içindəki dörd kiçik kart. */
@@ -864,13 +859,11 @@ function formatInline(format: string): string {
   return format.toLocaleLowerCase("az").replace(/\s*·\s*/g, " və ");
 }
 
-/** İlk hərfi kiçildir, ikinci hərf də böyükdürsə (abreviatura) toxunmur. */
+/** İlk hərfi kiçildir; ilk sözün içində böyük hərf varsa (brend, abreviatura) toxunmur. */
 function lowerFirst(text: string): string {
-  if (
-    text.length > 1 &&
-    text[1] === text[1].toLocaleUpperCase("az") &&
-    text[1] !== text[1].toLocaleLowerCase("az")
-  ) {
+  const firstWord = text.split(/\s+/)[0] ?? "";
+  // Brend adı ("DesTech") və abreviatura ("SMM") toxunulmaz qalır.
+  if (/\p{Lu}/u.test(firstWord.slice(1))) {
     return text;
   }
   return text.charAt(0).toLocaleLowerCase("az") + text.slice(1);
@@ -878,8 +871,6 @@ function lowerFirst(text: string): string {
 
 /** Kurs səhifələrinin ümumi mətnləri və mətn şablonları (yalnız mövcud sahələrdən). */
 export const programPage = {
-  breadcrumbAriaLabel: "Səhifə yolu",
-  breadcrumbHome: "Ana səhifə",
   /** H1 / breadcrumb: "<Başlıq> kursu". */
   titleSuffix: "kursu",
   heroCta: "Müraciət et",
@@ -905,9 +896,11 @@ export const programPage = {
   /** meta description (≤ 160 simvol): fakt sətri + xülasənin ilk cümləsi + ünvan; sığmasa sadələşir. */
   metaDescription(program: Program): string {
     const facts = `${program.title} kursu Bakıda: ${program.duration}, ${formatInline(program.format)}, ${program.payment}.`;
+    const summary = firstSentence(program.summary);
     const candidates = [
-      `${facts} ${firstSentence(program.summary)} ${contact.address}.`,
-      `${facts} ${firstSentence(program.summary)}`,
+      `${facts} ${summary} ${contact.address}.`,
+      `${facts} ${summary}`,
+      `${facts} ${program.cardDescription}`,
       `${facts} ${contact.address}.`,
     ];
     return candidates.find((c) => c.length <= 160) ?? facts;
@@ -929,13 +922,24 @@ export const courseFaqSection = {
 } as const;
 
 /**
- * 5 sual-cavab: müddət, qiymət, format (global FAQ 01), sıfırdan başlamaq (global FAQ 04),
+ * 5 sual-cavab: müddət, qiymət, format (global FAQ 01), sıfırdan başlamaq (proqramın çipinə görə),
  * final layihə və diplom (proqramın `final` sahəsi). Həm görünən FAQ, həm FAQPage schema üçün.
  */
+const beginnersQuestion = "Sıfırdan başlaya bilərəmmi?";
+
+/** "Sıfırdan" çipi olan proqram üçün "bəli", digərləri üçün kimlər üçün olduğunu deyən cavab. */
+function beginnersAnswer(program: Program): string {
+  if (program.cardChips.includes("Sıfırdan")) {
+    const first = program.audience[0];
+    return `Bəli. ${program.title} kursu sıfırdan başlayanlar üçündür. ${first.description}`;
+  }
+  const audience = program.audience.map((a) => lowerFirst(a.title)).join(", ");
+  return `Xeyr. ${program.title} kursu sıfırdan başlayanlar üçün deyil: ${audience} üçündür.`;
+}
+
 export function courseFaq(program: Program): FaqItem[] {
   const byNumber = (n: string) => faq.find((item) => item.number === n);
   const format = byNumber("01");
-  const beginners = byNumber("04");
   const items: Omit<FaqItem, "number">[] = [
     {
       question: `${program.title} kursu nə qədər davam edir?`,
@@ -943,12 +947,10 @@ export function courseFaq(program: Program): FaqItem[] {
     },
     {
       question: `${program.title} kursunun qiyməti nə qədərdir?`,
-      answer: `Ödəniş aylıqdır: ${program.payment}. Kurs ${program.duration} davam edir.`,
+      answer: `Ödəniş aylıqdır: ayda ${program.payment.replace(/\s*\/\s*ay\s*$/, "")}. Kurs ${program.duration} davam edir.`,
     },
     ...(format ? [{ question: format.question, answer: format.answer }] : []),
-    ...(beginners
-      ? [{ question: beginners.question, answer: beginners.answer }]
-      : []),
+    { question: beginnersQuestion, answer: beginnersAnswer(program) },
     {
       question: `${program.title} kursunun sonunda nə verilir?`,
       answer: program.final,
@@ -1302,6 +1304,11 @@ export const footer = {
   pageLabel: "(Səhifə)",
   pageLinks: [
     { label: "Proqramlar", href: "/#proqramlar" },
+    ...programs.map((p) => ({
+      label: `${p.title} ${programPage.titleSuffix}`,
+      href: `/${p.slug}`,
+    })),
+    { label: aiCreator.title, href: aiCreator.pagePath },
     { label: "Community", href: "/#community" },
     { label: "Müraciət", href: "/#muraciet" },
   ] satisfies NavLink[],
@@ -1400,8 +1407,6 @@ export const aiCreatorPage = {
   metaTitle: "AI Creator — süni intellekt kursu Bakıda, 2 ay | DesTech",
   metaDescription:
     "AI Creator: 2 ay, 16 dərs + 8 LAB, online və offline. Kod, dizayn və AI təcrübəsi lazım deyil. Ayda {price} ₼. Bakı, Cəfərov Qardaşları 16.",
-  breadcrumbLabel: "Naviqasiya yolu",
-  breadcrumbHome: "Ana səhifə",
   h1: "AI Creator — süni intellekt kursu",
   heroCta: "Qeydiyyata keç",
   /** Hero meta sətri: `aiCreator.summary.durationValue` + `aiCreator.meta`. */
@@ -1409,7 +1414,7 @@ export const aiCreatorPage = {
   answerLabel: "Qısa cavab",
   /** Hərfi faktlar: müddət, format, kimlər üçün, qiymət, ünvan. */
   answerText:
-    "AI Creator — {address} ünvanında keçirilən 2 aylıq süni intellekt kursudur: 16 dərs və 8 LAB, online və ya offline formatda. Kursda Claude və AI alətləri ilə şəkil, video, səs, poster, sayt və avtomatlaşdırma yaratmağı öyrənirsən; kurs hər kəs üçündür, kod, dizayn və ya AI təcrübəsi lazım deyil. Qiymət ayda {price} ₼-dır, ödəniş hər ay ayrıca edilir.",
+    "AI Creator — Bakıda keçirilən 2 aylıq süni intellekt kursudur: 16 dərs və 8 LAB, online və ya offline formatda (ünvan: {address}). Kursda Claude və AI alətləri ilə şəkil, video, səs, poster, sayt və avtomatlaşdırma yaratmağı öyrənirsən; kurs hər kəs üçündür, kod, dizayn və ya AI təcrübəsi lazım deyil. Qiymət ayda {price} ₼-dır, ödəniş hər ay ayrıca edilir.",
   modulesHeading: "8 modul, 8 rol",
   priceLabel: "Aylıq qiymət",
   aiPlan: {
@@ -1440,7 +1445,7 @@ export const aiCreatorPage = {
         "Xeyr. Kurs 0-dan öyrədir: kod, dizayn və ya AI təcrübəsi lazım deyil. Marketoloqlar, sahibkarlar, müəllimlər, mühasiblər, dizaynerlər — işini AI ilə sürətləndirmək istəyən hər kəs qatıla bilər.",
     },
     {
-      question: "AI Creator kursunda Claude abunəliyi necədir?",
+      question: "AI Creator kursuna Claude abunəliyi daxildirmi?",
       answer: "Claude abunəliyi bizdən hədiyyədir.",
     },
   ],

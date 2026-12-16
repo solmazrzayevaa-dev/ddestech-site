@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { NewChip, Motto, PriceRow } from "@/components/sections/AiCreatorParts";
 import { Button, Container, Panel } from "@/components/ui";
-import { aiCreator, aiCreatorDetails, aiCreatorPage } from "@/content/site";
+import {
+  aiCreator,
+  aiCreatorDetails,
+  aiCreatorPage,
+  pageChrome,
+} from "@/content/site";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
 import { homePath } from "@/lib/routes";
 
@@ -20,14 +25,14 @@ export function AiCreatorHero() {
       className="-mt-18 bg-[linear-gradient(180deg,#1d1b20_0%,#3a1a38_30%,#7d1f55_62%,#b8226f_100%)]"
     >
       <Container className="relative pt-[104px] pb-[clamp(40px,6vw,80px)]">
-        <nav aria-label={aiCreatorPage.breadcrumbLabel}>
+        <nav aria-label={pageChrome.breadcrumbAriaLabel}>
           <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-sm font-semibold text-white/80">
             <li>
               <Link
                 href={homePath}
                 className="text-white/80 underline-offset-4 hover:text-white hover:underline"
               >
-                {aiCreatorPage.breadcrumbHome}
+                {pageChrome.breadcrumbHome}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -52,6 +57,7 @@ export function AiCreatorHero() {
           <Motto className="!mt-0 text-[clamp(20px,2.4vw,30px)]" />
 
           <p className="m-0 max-w-[640px] text-[clamp(17px,1.5vw,20px)] leading-[1.5] font-medium text-white">
+            <span className="text-white/70">{aiCreator.intro.leadSoft}</span>{" "}
             <strong className="font-bold">{aiCreator.intro.lead}</strong>{" "}
             {aiCreator.intro.text}
           </p>

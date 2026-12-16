@@ -17,10 +17,6 @@ export function programById(id: ProgramId): Program {
   return program;
 }
 
-export function programBySlug(slug: string): Program | undefined {
-  return programs.find((p) => p.slug === slug);
-}
-
 export const aiCreatorPath = aiCreator.pagePath;
 
 /** Sitemap və llms.txt üçün bütün kurs səhifələri. */

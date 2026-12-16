@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { aiCreator } from "@/content/site";
+import { aiCreatorPath } from "@/lib/routes";
 import { WORK_MAX_LENGTH, cleanWork, type AiPlan, type AiPlanResponse } from "@/lib/aiPlan";
 
 /**
@@ -156,7 +158,7 @@ export function AiPlanChat() {
         </Link>
         <span className="font-accent text-base italic text-[#ff9fd3]">AI Creator</span>
         <Link
-          href="/#ai-creator"
+          href={aiCreator.registerHref}
           className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-4 text-sm font-semibold hover:bg-white/10"
         >
           Ətraflı və qeydiyyat
@@ -329,7 +331,7 @@ function PlanView({ plan }: { plan: AiPlan }) {
       )}
 
       <Link
-        href="/#ai-creator"
+        href={aiCreatorPath}
         className="inline-flex h-12 w-fit items-center gap-2.5 rounded-full bg-white px-6 text-base font-bold text-[#b8226f] hover:bg-[#ffd3e8]"
       >
         Bunları 0-dan öyrən — ətraflı
