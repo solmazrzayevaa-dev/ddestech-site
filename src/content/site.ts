@@ -89,6 +89,12 @@ export interface Program {
 }
 
 export interface Teacher {
+  /** URL slug: /muellimler/<slug>. Qovluq adı da eyni olmalıdır (src/app/muellimler/<slug>). */
+  slug: string;
+  /** Dərs dediyi proqramlar (müəllim → kurs əlaqəsinin tək mənbəyi). AI Creator-da müəllim göstərilmir. */
+  programs: ProgramId[];
+  /** Müəllim səhifəsi üçün qısa bio — yalnız saytda təsdiqlənmiş faktlar. */
+  bio: string;
   name: string;
   role: string;
   /** Fotonun üstündəki chip. */
@@ -97,7 +103,6 @@ export interface Teacher {
   imageAlt: string;
   /** object-position — portretin kadrlanması. */
   imagePosition: string;
-  links: { label: string; ariaLabel: string; href: string }[];
 }
 
 export interface Testimonial {
@@ -1117,31 +1122,45 @@ export const teachersSection = {
   nextLabel: "Növbəti müəllim",
 } as const;
 
+/** Müəllim səhifələri (/muellimler/<slug>) üçün mətnlər. */
+export const teacherPage = {
+  breadcrumbLabel: "Müəllimlər",
+  coursesHeading: "Dərs dediyi kurslar",
+  ctaLabel: "Müraciət et",
+  detailsLabel: "Ətraflı",
+  /** <title>: "<Ad Soyad> — <rol> | DesTech" (≤ 60 simvol; sığmasa şəkilçi düşür). */
+  metaTitle(teacher: Teacher): string {
+    const full = `${teacher.name} — ${teacher.role} | ${site.name}`;
+    return full.length <= 60 ? full : `${teacher.name} — ${teacher.role}`;
+  },
+  /** meta description (≤ 160 simvol): site.ts-dəki rol və proqramlar. */
+  metaDescription(teacher: Teacher, courseTitles: string[]): string {
+    return `${teacher.name} — ${teacher.role}. ${site.name} müəllimi, dərs dediyi kurslar: ${courseTitles.join(", ")}. Bakı, Cəfərov Qardaşları 16.`;
+  },
+} as const;
+
 export const teachers: Teacher[] = [
   {
+    slug: "solmaz-rzayeva",
+    programs: ["qrafik", "uxui"],
+    bio: "Solmaz Rzayeva DesTech-in qurucusudur, 10 ildir qrafik və UX/UI dizayn sahəsində işləyir. Fəlsəfəsi: «Adobe proqramlarını bilən insan yox — kompozisiyanı, tipoqrafiyanı və rəngi əsaslandıra bilən, brief-i oxuyan, problemi həll edən designer yetişdiririk.»",
     name: "Solmaz Rzayeva",
     role: "Qrafik və UX/UI dizayner",
     badge: "Qurucu",
     image: "/images/teacher-solmaz.jpg",
     imageAlt: "Solmaz Rzayeva — qrafik və UX/UI dizayner",
     imagePosition: "50% 22%",
-    /** TODO: real profil linkləri gələndə "#" əvəz olunmalıdır. */
-    links: [
-      { label: "Bē", ariaLabel: "Behance", href: "#" },
-      { label: "Instagram", ariaLabel: "Instagram", href: "#" },
-    ],
   },
   {
+    slug: "resad-ehmed",
+    programs: ["motion"],
+    bio: "Rəşad Əhməd motion dizaynerdir, 10 illik təcrübəsi var. DesTech-də motion dizayn proqramında dərs deyir.",
     name: "Rəşad Əhməd",
     role: "Motion dizayner · 10 il",
     badge: "Motion dizayn",
     image: "/images/teacher-reshad.jpg",
     imageAlt: "Rəşad Əhməd — motion dizayner",
     imagePosition: "50% 30%",
-    links: [
-      { label: "Bē", ariaLabel: "Behance", href: "#" },
-      { label: "Instagram", ariaLabel: "Instagram", href: "#" },
-    ],
   },
 ];
 
@@ -1229,7 +1248,7 @@ export const faqSection = {
   helpCta: { label: "Bizə yaz", href: "#muraciet" },
 } as const;
 
-/** Dəyişəndə `public/llms.txt`-dəki suallar bölməsini də yenilə (əl ilə saxlanılır). */
+/** Dəyişəndə `src/app/llms.txt/route.ts`-dəki suallar bölməsini də yenilə (əl ilə saxlanılır). */
 export const faq: FaqItem[] = [
   {
     number: "01",
@@ -1297,6 +1316,66 @@ export const apply = {
   programOptions: programs.map((p) => ({ id: p.id, label: p.formOption })),
 } as const;
 
+/* ────────────────────────────── Bələdçi (Faza 3) ────────────────────────────── */
+
+/** /beledci və /beledci/<slug> səhifələrinin etiketləri. Yazıların özü `guides.ts`-dədir. */
+export const guidesPage = {
+  /** Breadcrumb və naviqasiyada qısa ad. */
+  breadcrumbLabel: "Bələdçi",
+  metaTitle: "Dizayn və AI bələdçisi | DesTech",
+  metaDescription:
+    "Qrafik dizayn və UX/UI üzrə qısa, praktik bələdçi yazıları: sıfırdan haradan başlamalı, kursu necə seçməli, hansı istiqaməti seçməli. DesTech-dən.",
+  h1: "Dizayn və AI bələdçisi",
+  intro:
+    "Dizayn və süni intellekt öyrənmək istəyənlər üçün qısa və praktik yazılar: haradan başlamalı, hansı istiqaməti seçməli, nəyi necə öyrənməli.",
+  listLabel: "Bütün yazılar",
+  emptyText: "Yazılar tezliklə əlavə olunacaq.",
+  readMore: "Oxu",
+  readingTime: (minutes: number) => `${minutes} dəq oxu`,
+  /** Meta sətirdəki müəllif/nəşriyyat adı. */
+  byline: "DesTech",
+  /** Məqalədəki bloklar. */
+  coursesSection: {
+    label: "Kurslar",
+    heading: "Bu mövzuda DesTech kursları",
+  },
+  otherGuidesSection: {
+    label: "Digər yazılar",
+    heading: "Bunlar da maraqlı ola bilər",
+  },
+  faqSection: {
+    label: "Suallar",
+    headingSoft: "Tez-tez verilən",
+    heading: "suallar",
+  },
+  cta: {
+    text: "Hansı istiqamətin sənə uyğun olduğuna əmin deyilsən? Müraciət et, birlikdə seçək.",
+    label: "Müraciət et",
+    /** Əlaqəli kurs yoxdursa ana səhifədəki forma. */
+    fallbackHref: "/#muraciet",
+  },
+  /** Kurs səhifələrindəki "Faydalı yazılar" bloku. */
+  relatedGuidesSection: {
+    label: "Faydalı yazılar",
+    heading: "Bu mövzuda oxu",
+  },
+  /** Tarix: "16 dekabr 2026". Intl locale datasından asılı deyil. */
+  months: [
+    "yanvar",
+    "fevral",
+    "mart",
+    "aprel",
+    "may",
+    "iyun",
+    "iyul",
+    "avqust",
+    "sentyabr",
+    "oktyabr",
+    "noyabr",
+    "dekabr",
+  ],
+} as const;
+
 /* ────────────────────────────── Footer ────────────────────────────── */
 
 export const footer = {
@@ -1309,6 +1388,8 @@ export const footer = {
       href: `/${p.slug}`,
     })),
     { label: aiCreator.title, href: aiCreator.pagePath },
+    // href routes.ts-dəki `guidesPath` ilə eynidir (routes.ts site.ts-i import edir → dövrəvi asılılıq olmasın deyə literal).
+    { label: guidesPage.breadcrumbLabel, href: "/beledci" },
     { label: "Community", href: "/#community" },
     { label: "Müraciət", href: "/#muraciet" },
   ] satisfies NavLink[],

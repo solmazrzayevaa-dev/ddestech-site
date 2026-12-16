@@ -6,11 +6,14 @@ import {
   pageChrome,
   programs,
   site,
+  teachers,
   type ProgramId,
+  type Teacher,
 } from "@/content/site";
 import { siteUrl } from "@/lib/env";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
-import { aiCreatorPath, programPath } from "@/lib/routes";
+import { aiCreatorPath, guidePath, programById, programPath, teacherPath } from "@/lib/routes";
+import type { Guide } from "@/content/guides";
 
 /**
  * schema.org — axtarış sistemləri və AI axtarışı üçün struktur məlumat.
@@ -51,9 +54,11 @@ interface CourseInput {
   url: string;
   price: string | undefined;
   duration: string;
+  /** Bu kursda dərs deyən müəllimlər (site.ts → teachers[].programs). */
+  instructors?: Teacher[];
 }
 
-function course({ id, name, description, url, price, duration }: CourseInput) {
+function course({ id, name, description, url, price, duration, instructors = [] }: CourseInput) {
   const timeRequired = monthsToIso(duration);
   return {
     "@type": "Course",
@@ -87,6 +92,13 @@ function course({ id, name, description, url, price, duration }: CourseInput) {
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: ["online", "onsite"],
+      ...(instructors.length > 0 && {
+        instructor: instructors.map((t) => ({
+          "@type": "Person",
+          name: t.name,
+          url: `${siteUrl}${teacherPath(t)}`,
+        })),
+      }),
       location: {
         "@type": "Place",
         name: site.name,
@@ -105,6 +117,7 @@ const courses = [
       url: `${siteUrl}${programPath(p)}`,
       price: priceFromLabel(p.payment),
       duration: p.duration,
+      instructors: teachers.filter((t) => t.programs.includes(p.id)),
     }),
   ),
   course({
@@ -163,15 +176,81 @@ export function courseSchema(id: ProgramId | "ai-creator") {
   return { "@context": "https://schema.org", ...courses[index] };
 }
 
-/** BreadcrumbList: Ana səhifə → kurs. `path` "/qrafik-dizayn-kursu" kimi. */
-export function breadcrumbSchema(name: string, path: string) {
+/**
+ * BreadcrumbList. İki istifadə:
+ * - `breadcrumbSchema("Qrafik dizayn", "/qrafik-dizayn-kursu")` → Ana səhifə → kurs;
+ * - `breadcrumbSchema([{ name, path }, …])` → Ana səhifədən sonrakı pillələr (məs. Bələdçi → yazı).
+ */
+export function breadcrumbSchema(
+  nameOrTrail: string | { name: string; path: string }[],
+  path?: string,
+) {
+  const trail =
+    typeof nameOrTrail === "string"
+      ? [{ name: nameOrTrail, path: path ?? "/" }]
+      : nameOrTrail;
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: pageChrome.breadcrumbHome, item: `${siteUrl}/` },
-      { "@type": "ListItem", position: 2, name, item: `${siteUrl}${path}` },
-    ],
+      { name: pageChrome.breadcrumbHome, path: "/" },
+      ...trail,
+    ].map((crumb, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: crumb.name,
+      item: `${siteUrl}${crumb.path}`,
+    })),
+  };
+}
+
+/** Müəllim səhifəsi üçün Person schema; yalnız site.ts faktları, "#" sosial linklər sameAs-a düşmür. */
+export function personSchema(teacher: Teacher) {
+  const url = `${siteUrl}${teacherPath(teacher)}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${url}#person`,
+    name: teacher.name,
+    jobTitle: teacher.role,
+    description: teacher.bio,
+    image: `${siteUrl}${teacher.image}`,
+    url,
+    worksFor: { "@id": orgId },
+    knowsAbout: teacher.programs.map((id) => programById(id).title),
+  };
+}
+
+/** Bələdçi yazısı üçün Article schema; müəllif və nəşriyyat — DesTech təşkilatı (@id). */
+export function articleSchema(guide: Guide) {
+  const url = `${siteUrl}${guidePath(guide)}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: guide.title,
+    description: guide.description,
+    datePublished: guide.datePublished,
+    dateModified: guide.dateModified,
+    inLanguage: "az",
+    author: { "@id": orgId },
+    publisher: { "@id": orgId },
+    mainEntityOfPage: url,
+    image: `${siteUrl}${hero.image}`,
+  };
+}
+
+/** /beledci indeksi: yazıların ItemList-i. */
+export function guidesItemListSchema(items: Guide[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: items.map((g, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: g.title,
+      url: `${siteUrl}${guidePath(g)}`,
+    })),
   };
 }
 
