@@ -5,7 +5,14 @@ import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui";
 import { Check } from "@/components/ui/icons";
 import { PriceRow } from "@/components/sections/AiCreatorParts";
-import { aiCreator, aiCreatorPage, contact, leadSource } from "@/content/site";
+import type { Copy } from "@/content/localeTypes";
+import {
+  aiCreator,
+  aiCreatorPage,
+  contact,
+  leadSource,
+  pageChrome,
+} from "@/content/site";
 import { trackLead } from "@/lib/analytics";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
 import { cn } from "@/lib/cn";
@@ -28,6 +35,38 @@ import { homePath } from "@/lib/routes";
 const TABLE = "ai_creator_registrations";
 
 /**
+ * Mətnlər. Verilməsə Azərbaycan dili (`site.ts`); /ru/ai-creator serverdən rus mətnini
+ * ötürür (iki dil klient bundle-ına birlikdə düşməsin). Bazaya yazılan sahələr dildən asılı deyil.
+ */
+export interface RegistrationCopy {
+  registerId: string;
+  title: string;
+  form: Copy<typeof aiCreator.form>;
+  errors: Copy<typeof aiCreator.errors>;
+  summary: Copy<typeof aiCreator.summary>;
+  success: Copy<typeof aiCreator.success>;
+  leadSource: Copy<typeof leadSource>;
+  homeLink: string;
+  phoneLabel: string;
+  phoneHref: string;
+  perMonth: string;
+}
+
+const azCopy: RegistrationCopy = {
+  registerId: aiCreator.registerId,
+  title: aiCreator.title,
+  form: aiCreator.form,
+  errors: aiCreator.errors,
+  summary: aiCreator.summary,
+  success: aiCreator.success,
+  leadSource,
+  homeLink: aiCreatorPage.homeLink,
+  phoneLabel: contact.phoneLabel,
+  phoneHref: contact.phoneHref,
+  perMonth: pageChrome.perMonth,
+};
+
+/**
  * İstifadəçiyə göstərməyə hazır, Azərbaycan dilində mesajı olan xəta.
  * Yalnız bunun mesajı ekrana çıxır; qalan hər şey (şəbəkə qırılması,
  * brauzerin `Load failed` TypeError-u) ümumi şəbəkə mesajına çevrilir.
@@ -46,7 +85,11 @@ const emptyForm = {
   heardFrom: "",
 };
 
-export function AiCreatorRegistration() {
+export function AiCreatorRegistration({
+  copy = azCopy,
+}: { copy?: RegistrationCopy } = {}) {
+  const { errors: E, form: F, summary: S } = copy;
+  const leadSource = copy.leadSource;
   const successRef = useRef<HTMLHeadingElement>(null);
 
 
@@ -76,7 +119,6 @@ export function AiCreatorRegistration() {
 
   function validate(): Errors {
     const next: Errors = {};
-    const E = aiCreator.errors;
 
     if (form.name.trim().split(/\s+/).filter(Boolean).length < 2)
       next.name = E.name;
@@ -104,7 +146,7 @@ export function AiCreatorRegistration() {
     }
 
     if (!supabaseUrl || !supabasePublishableKey) {
-      setFormError(aiCreator.errors.notConnected);
+      setFormError(E.notConnected);
       return;
     }
 
@@ -160,7 +202,6 @@ export function AiCreatorRegistration() {
       }
 
       if (!response.ok) {
-        const E = aiCreator.errors;
         if (response.status === 409) throw new FormError(E.duplicateFin);
         // 401 və 403 fərqli səbəblərdir və onları eyni mesajla göstərmək
         // nasazlığı tapmağı çətinləşdirir: 401 = açar qəbul edilmir
@@ -171,27 +212,23 @@ export function AiCreatorRegistration() {
       }
 
       setDone({ name: payload.full_name, phone: payload.phone });
-      trackLead(aiCreator.title, normalizeHeardFrom(form.heardFrom));
+      trackLead(copy.title, normalizeHeardFrom(form.heardFrom));
     } catch (error) {
       // `fetch` şəbəkə səviyyəsində sınanda `TypeError: Load failed` (Safari)
       // və ya `Failed to fetch` (Chrome) atır. Əvvəl bu mesaj olduğu kimi
       // ekrana çıxırdı — istifadəçi nə baş verdiyini bilmirdi. İndi yalnız
       // özümüzün yazdığımız mesajlar göstərilir.
       setFormError(
-        error instanceof FormError ? error.message : aiCreator.errors.network,
+        error instanceof FormError ? error.message : E.network,
       );
     } finally {
       setSubmitting(false);
     }
   }
 
-
-  const F = aiCreator.form;
-  const S = aiCreator.summary;
-
   return (
     <section
-      id={aiCreator.registerId}
+      id={copy.registerId}
       aria-labelledby="aiCreatorRegisterTitle"
       className="bg-web-bg-alt rounded-xl-m md:rounded-xl scroll-mt-[90px] py-[clamp(48px,7vw,96px)]"
     >
@@ -211,21 +248,21 @@ export function AiCreatorRegistration() {
                 tabIndex={-1}
                 className="mt-2 mb-0 text-[34px] leading-[1.15] font-semibold tracking-[-0.04em]"
               >
-                {aiCreator.success.heading}
+                {copy.success.heading}
               </h2>
               <p className="text-web-text-muted m-0 max-w-[480px] text-base leading-[1.6]">
-                {aiCreator.success.text
+                {copy.success.text
                   .replace("{name}", done.name.split(/\s+/)[0])
                   .replace("{phone}", done.phone)}
               </p>
               <p className="text-ink m-0 font-semibold">
-                {aiCreator.success.priceLabel} {AI_CREATOR_PRICE_AZN} ₼ / ay
+                {copy.success.priceLabel} {AI_CREATOR_PRICE_AZN} ₼ {copy.success.perMonth}
               </p>
               <Link
                 href={homePath}
                 className="rounded-pill border-web-border-strong text-ink inline-flex h-12 items-center border-[1.5px] bg-white px-[22px] text-[15px] font-semibold no-underline"
               >
-                {aiCreatorPage.homeLink}
+                {copy.homeLink}
               </Link>
             </div>
           ) : (
@@ -409,7 +446,12 @@ export function AiCreatorRegistration() {
                 </div>
                 <hr className="border-web-border m-0 h-px border-0 bg-current opacity-20" />
                 <div>
-                  <PriceRow price={AI_CREATOR_PRICE_AZN} size="md" tone="on-light" />
+                  <PriceRow
+                    price={AI_CREATOR_PRICE_AZN}
+                    size="md"
+                    tone="on-light"
+                    perMonth={copy.perMonth}
+                  />
                 </div>
                 <div className="flex flex-col gap-2">
                   <SummaryRow label={S.monthlyRow} value={`${AI_CREATOR_PRICE_AZN} ₼`} />
@@ -421,10 +463,10 @@ export function AiCreatorRegistration() {
                   <span>
                     {S.questionLabel}{" "}
                     <a
-                      href={contact.phoneHref}
+                      href={copy.phoneHref}
                       className="text-ink font-semibold"
                     >
-                      {contact.phoneLabel}
+                      {copy.phoneLabel}
                     </a>
                   </span>
                 </div>

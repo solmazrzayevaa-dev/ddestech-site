@@ -1,4 +1,5 @@
-import { programs } from "@/content/site";
+import { leadMessages, programs } from "@/content/site";
+import type { Copy } from "@/content/localeTypes";
 import {
   normalizeHeardFrom,
   normalizeLandingPath,
@@ -83,7 +84,13 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const VALID_PROGRAMS = new Set(programs.map((p) => p.formOption));
 
-export function validateLead(formData: FormData): {
+/** Server mesajları: default Azərbaycan dili; rus üçün `site.ru.ts → leadMessages` ötürülür. */
+export type LeadMessages = Copy<typeof leadMessages>;
+
+export function validateLead(
+  formData: FormData,
+  messages: LeadMessages = leadMessages,
+): {
   errors: FieldErrors;
   lead: LeadInput;
 } {
@@ -98,19 +105,19 @@ export function validateLead(formData: FormData): {
   const errors: FieldErrors = {};
 
   if (!name) {
-    errors.name = "Ad və soyad tələb olunur.";
+    errors.name = messages.nameRequired;
   } else if (name.length > 120) {
-    errors.name = "Ad çox uzundur.";
+    errors.name = messages.nameTooLong;
   }
 
   if (!read("phone")) {
-    errors.phone = "Telefon tələb olunur.";
+    errors.phone = messages.phoneRequired;
   } else if (!PHONE_PATTERN.test(phone)) {
-    errors.phone = "Telefonu +994 55 590 36 95 formatında yaz.";
+    errors.phone = messages.phoneFormat;
   }
 
   if (email && !EMAIL_PATTERN.test(email)) {
-    errors.email = "Email düzgün görünmür.";
+    errors.email = messages.emailInvalid;
   }
 
   return {

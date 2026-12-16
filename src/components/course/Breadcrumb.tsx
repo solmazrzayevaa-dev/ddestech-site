@@ -1,10 +1,21 @@
 import Link from "next/link";
 import { Container } from "@/components/ui";
-import { pageChrome, programPage } from "@/content/site";
+import { getContent, type Locale } from "@/content/locale";
 import { homePath } from "@/lib/routes";
 
-/** Görünən breadcrumb — BreadcrumbList schema ilə eyni iki pillə. */
-export function Breadcrumb({ title }: { title: string }) {
+/**
+ * Görünən breadcrumb — BreadcrumbList schema ilə eyni iki pillə.
+ * `heading`: səhifənin tam adı ("Qrafik dizayn kursu" / "Курс графического дизайна").
+ */
+export function Breadcrumb({
+  heading,
+  locale = "az",
+}: {
+  heading: string;
+  locale?: Locale;
+}) {
+  const { pageChrome } = getContent(locale);
+
   return (
     <nav aria-label={pageChrome.breadcrumbAriaLabel}>
       <Container>
@@ -15,9 +26,7 @@ export function Breadcrumb({ title }: { title: string }) {
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page">
-            {title} {programPage.titleSuffix}
-          </li>
+          <li aria-current="page">{heading}</li>
         </ol>
       </Container>
     </nav>

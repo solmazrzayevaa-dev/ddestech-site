@@ -1,14 +1,20 @@
 import { Container, Panel } from "@/components/ui";
-import { aiCreatorPage } from "@/content/site";
+import { getContent, type Locale } from "@/content/locale";
 import { fillAiCreatorTemplate } from "@/lib/aiCreatorText";
 
-/** Kursa aid suallar — sətirlər schema-ya da eyni `aiCreatorFaqItems`-dən gedir. */
-export const aiCreatorFaqItems = aiCreatorPage.faq.map((item) => ({
-  question: item.question,
-  answer: fillAiCreatorTemplate(item.answer),
-}));
+/** Kursa aid suallar — sətirlər schema-ya da eyni siyahıdan gedir (`getAiCreatorFaqItems`). */
+export function getAiCreatorFaqItems(locale: Locale = "az") {
+  const { aiCreatorPage, contact } = getContent(locale);
+  return aiCreatorPage.faq.map((item) => ({
+    question: item.question,
+    answer: fillAiCreatorTemplate(item.answer, contact.address),
+  }));
+}
 
-export function AiCreatorFaq() {
+export function AiCreatorFaq({ locale = "az" }: { locale?: Locale } = {}) {
+  const { aiCreatorPage } = getContent(locale);
+  const aiCreatorFaqItems = getAiCreatorFaqItems(locale);
+
   return (
     <Panel tone="bg" aria-labelledby="aiCreatorFaqTitle">
       <Container className="py-[clamp(48px,7vw,96px)]">

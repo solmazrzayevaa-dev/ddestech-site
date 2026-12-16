@@ -1,10 +1,6 @@
 import { Icons, Pill } from "@/components/ui";
-import {
-  programDetailLabels as L,
-  programPage,
-  studyFormat,
-  type Program,
-} from "@/content/site";
+import { getContent, type Locale } from "@/content/locale";
+import type { Program } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { textClass } from "@/components/sections/programColors";
 
@@ -14,7 +10,15 @@ function Heading({ children }: { children: string }) {
 }
 
 /** Hero-dan sonrakı qısa fakt bloku (AI köməkçilərin sitat gətirməsi üçün). */
-export function AnswerBlock({ program }: { program: Program }) {
+export function AnswerBlock({
+  program,
+  locale = "az",
+}: {
+  program: Program;
+  locale?: Locale;
+}) {
+  const { programPage } = getContent(locale);
+
   return (
     <p className="text-web-body mx-auto m-0 max-w-[820px] px-[clamp(16px,3vw,40px)] text-[clamp(17px,1.5vw,20px)] leading-[1.6] font-medium">
       {programPage.answerBlock(program)}
@@ -23,7 +27,14 @@ export function AnswerBlock({ program }: { program: Program }) {
 }
 
 /** Drawer-dəki (a)–(f) məzmun bölmələri, kurs səhifəsi üçün. */
-export function CourseDetails({ program }: { program: Program }) {
+export function CourseDetails({
+  program,
+  locale = "az",
+}: {
+  program: Program;
+  locale?: Locale;
+}) {
+  const { programDetailLabels: L, studyFormat } = getContent(locale);
   const { theme } = program;
 
   return (

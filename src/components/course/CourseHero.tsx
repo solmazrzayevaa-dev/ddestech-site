@@ -1,10 +1,19 @@
 import { Button, GlassCard, Pill } from "@/components/ui";
-import { programDetailLabels as L, programPage, type Program } from "@/content/site";
+import { getContent, type Locale } from "@/content/locale";
+import type { Program } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { bgClass, orbGradient, textClass } from "@/components/sections/programColors";
 
 /** Kurs səhifəsinin hero paneli — proqramın tema rəngində (əvvəlki drawer başlığı). */
-export function CourseHero({ program }: { program: Program }) {
+export function CourseHero({
+  program,
+  locale = "az",
+}: {
+  program: Program;
+  locale?: Locale;
+}) {
+  const { programDetailLabels: L, programPage, courseHeading } =
+    getContent(locale);
   const { theme } = program;
   const facts = [
     [L.durationLabel, program.duration],
@@ -36,7 +45,7 @@ export function CourseHero({ program }: { program: Program }) {
         </div>
 
         <h1 className="m-0 text-[clamp(40px,6vw,80px)] leading-[0.95] font-semibold tracking-[-0.05em]">
-          {program.title} {programPage.titleSuffix}
+          {courseHeading(program)}
         </h1>
 
         <p className="m-0 max-w-[560px] text-[17px] leading-[1.5] font-medium">

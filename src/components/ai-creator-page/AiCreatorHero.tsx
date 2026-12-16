@@ -1,12 +1,7 @@
 import Link from "next/link";
 import { NewChip, Motto, PriceRow } from "@/components/sections/AiCreatorParts";
 import { Button, Container, Panel } from "@/components/ui";
-import {
-  aiCreator,
-  aiCreatorDetails,
-  aiCreatorPage,
-  pageChrome,
-} from "@/content/site";
+import { getContent, type Locale } from "@/content/locale";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
 import { homePath } from "@/lib/routes";
 
@@ -15,7 +10,9 @@ import { homePath } from "@/lib/routes";
  * (tünd → çəhrayı qradiyent), içində görünən breadcrumb.
  * `-mt-18`: üzən nav pill-in hündürlüyünü kompensasiya edir (Hero ilə eyni).
  */
-export function AiCreatorHero() {
+export function AiCreatorHero({ locale = "az" }: { locale?: Locale } = {}) {
+  const { aiCreator, aiCreatorDetails, aiCreatorPage, pageChrome } =
+    getContent(locale);
   const facts = [aiCreator.summary.durationValue, ...aiCreator.meta];
 
   return (
@@ -44,7 +41,7 @@ export function AiCreatorHero() {
 
         <div className="mt-8 flex max-w-[860px] flex-col items-start gap-5">
           <div className="flex flex-wrap items-center gap-3">
-            <NewChip />
+            <NewChip label={aiCreator.chip} />
           </div>
 
           <h1
@@ -54,7 +51,11 @@ export function AiCreatorHero() {
             {aiCreatorPage.h1}
           </h1>
 
-          <Motto className="!mt-0 text-[clamp(20px,2.4vw,30px)]" />
+          <Motto
+            className="!mt-0 text-[clamp(20px,2.4vw,30px)]"
+            soft={aiCreator.mottoSoft}
+            text={aiCreator.motto}
+          />
 
           <p className="m-0 max-w-[640px] text-[clamp(17px,1.5vw,20px)] leading-[1.5] font-medium text-white">
             <span className="text-white/70">{aiCreator.intro.leadSoft}</span>{" "}
@@ -77,7 +78,12 @@ export function AiCreatorHero() {
           </ul>
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
-            <PriceRow price={AI_CREATOR_PRICE_AZN} size="lg" tone="on-dark" />
+            <PriceRow
+              price={AI_CREATOR_PRICE_AZN}
+              size="lg"
+              tone="on-dark"
+              perMonth={pageChrome.perMonth}
+            />
             <Button
               href={`#${aiCreator.registerId}`}
               size="lg"

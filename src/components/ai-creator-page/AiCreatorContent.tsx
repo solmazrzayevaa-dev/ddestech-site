@@ -1,12 +1,6 @@
 import Link from "next/link";
 import { Button, Container, Panel, SectionLabel } from "@/components/ui";
-import {
-  aiCreator,
-  aiCreatorDetails,
-  aiCreatorPage,
-  contact,
-  pageChrome,
-} from "@/content/site";
+import { getContent, type Locale } from "@/content/locale";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
 import { fillAiCreatorTemplate } from "@/lib/aiCreatorText";
 
@@ -14,14 +8,23 @@ import { fillAiCreatorTemplate } from "@/lib/aiCreatorText";
  * Qısa cavab + kursun tam məzmunu (əvvəlki modal/drawer "Proqram" tabı):
  * giriş, kimlər üçündür, 8 modul, qiymət və Claude abunəliyi qeydi.
  */
-export function AiCreatorContent() {
+export function AiCreatorContent({ locale = "az" }: { locale?: Locale } = {}) {
+  const {
+    aiCreator,
+    aiCreatorDetails,
+    aiCreatorPage,
+    contact,
+    pageChrome,
+  } = getContent(locale);
+  const { aiPlan } = aiCreatorPage;
+
   return (
     <Panel tone="bg" aria-labelledby="aiCreatorContentTitle">
       <Container className="flex flex-col gap-[clamp(40px,6vw,72px)] py-[clamp(48px,7vw,96px)]">
         <div className="flex max-w-[860px] flex-col gap-4">
           <SectionLabel>{aiCreatorPage.answerLabel}</SectionLabel>
           <p className="text-web-statement m-0 text-[clamp(20px,2.4vw,28px)]">
-            {fillAiCreatorTemplate(aiCreatorPage.answerText)}
+            {fillAiCreatorTemplate(aiCreatorPage.answerText, contact.address)}
           </p>
         </div>
 
@@ -107,28 +110,31 @@ export function AiCreatorContent() {
           </Button>
         </div>
 
-        <aside
-          aria-labelledby="aiCreatorPlanTitle"
-          className="bg-web-bg-alt flex flex-wrap items-center justify-between gap-6 rounded-[28px] p-6 md:p-8"
-        >
-          <div className="max-w-[640px]">
-            <h2
-              id="aiCreatorPlanTitle"
-              className="m-0 text-[24px] leading-[1.15] font-semibold tracking-[-0.03em]"
-            >
-              {aiCreatorPage.aiPlan.heading}
-            </h2>
-            <p className="text-web-text-muted mt-2 mb-0 text-base leading-[1.55]">
-              {aiCreatorPage.aiPlan.text}
-            </p>
-          </div>
-          <Link
-            href={aiCreatorPage.aiPlan.href}
-            className="rounded-pill bg-ink text-paper hover:bg-ink/90 inline-flex h-[52px] items-center px-[22px] text-[15px] font-bold no-underline transition-colors"
+        {/* /ai-plan yalnız Azərbaycan dilindədir — rus səhifəsində bu blok yoxdur. */}
+        {aiPlan && (
+          <aside
+            aria-labelledby="aiCreatorPlanTitle"
+            className="bg-web-bg-alt flex flex-wrap items-center justify-between gap-6 rounded-[28px] p-6 md:p-8"
           >
-            {aiCreatorPage.aiPlan.cta}
-          </Link>
-        </aside>
+            <div className="max-w-[640px]">
+              <h2
+                id="aiCreatorPlanTitle"
+                className="m-0 text-[24px] leading-[1.15] font-semibold tracking-[-0.03em]"
+              >
+                {aiPlan.heading}
+              </h2>
+              <p className="text-web-text-muted mt-2 mb-0 text-base leading-[1.55]">
+                {aiPlan.text}
+              </p>
+            </div>
+            <Link
+              href={aiPlan.href}
+              className="rounded-pill bg-ink text-paper hover:bg-ink/90 inline-flex h-[52px] items-center px-[22px] text-[15px] font-bold no-underline transition-colors"
+            >
+              {aiPlan.cta}
+            </Link>
+          </aside>
+        )}
       </Container>
     </Panel>
   );
