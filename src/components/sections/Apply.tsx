@@ -64,7 +64,10 @@ function SubmitButton() {
   );
 }
 
-export function Apply() {
+export function Apply({ defaultProgram }: { defaultProgram?: ProgramId } = {}) {
+  // Kurs səhifəsində həmin proqram əvvəlcədən seçilir; ana səhifədə boş qalır.
+  const defaultOption =
+    programs.find((p) => p.id === defaultProgram)?.formOption ?? "";
   const [state, formAction] = useActionState(submitLead, initialFormState);
   const selectRef = useRef<HTMLSelectElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
@@ -90,7 +93,7 @@ export function Apply() {
   // ona görə seçilmiş proqramı reset-dən sonra DOM-a özümüz yazırıq.
   useEffect(() => {
     if (selectRef.current) {
-      selectRef.current.value = state.values.program;
+      selectRef.current.value = state.values.program || defaultOption;
     }
     if (state.status !== "idle") {
       statusRef.current?.focus();
@@ -98,7 +101,7 @@ export function Apply() {
     if (state.status === "success") {
       trackLead(state.values.program);
     }
-  }, [state]);
+  }, [state, defaultOption]);
 
   return (
     <Panel
@@ -221,7 +224,7 @@ export function Apply() {
               id="f-program"
               name="program"
               ref={selectRef}
-              defaultValue={state.values.program}
+              defaultValue={state.values.program || defaultOption}
               className={fieldClass}
             >
               <option value="">{apply.form.programPlaceholder}</option>

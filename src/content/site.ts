@@ -11,13 +11,7 @@
 
 /** Tailwind theme-dəki rəng token adları (src/app/globals.css → @theme). */
 export type ColorToken =
-  | "pink"
-  | "yellow"
-  | "indigo"
-  | "cobalt"
-  | "lime"
-  | "ink"
-  | "paper";
+  "pink" | "yellow" | "indigo" | "cobalt" | "lime" | "ink" | "paper";
 
 export type ProgramId = "qrafik" | "motion" | "uxui";
 
@@ -271,10 +265,7 @@ export const aiCreator = {
   title: "AI Creator",
   mottoSoft: "Tək nəfərlik",
   motto: "böyük komanda.",
-  meta: [
-    "16 dərs · həftədə 2 dərs + LAB",
-    "Online / Offline",
-  ],
+  meta: ["16 dərs · həftədə 2 dərs + LAB", "Online / Offline"],
   openCta: "Ətraflı və qeydiyyat",
 
   /**
@@ -427,7 +418,6 @@ export const aiCreator = {
     accent: "məqsəd → referans → istehsal → crit → təkmilləşdirmə → sistem",
   },
 
-
   form: {
     heading: "Qeydiyyat",
     text: "Formu doldur, komandamız səninlə əlaqə saxlayıb növbəti addımları desin.",
@@ -519,7 +509,11 @@ export const programDetailLabels = {
 export const studyFormat: StatCard[] = [
   { value: "2×2", description: "Həftədə 2 canlı dərs, hər biri 2 saat" },
   { value: "REC", description: "Hər dərsin yazısı və PDF-i Classroom-da" },
-  { value: "LAB", description: "Həftəlik əlavə praktika saatı", highlight: true },
+  {
+    value: "LAB",
+    description: "Həftəlik əlavə praktika saatı",
+    highlight: true,
+  },
   { value: "1:1", description: "Dərsdənkənar mentor dəstəyi" },
 ];
 
@@ -552,7 +546,8 @@ export const programs: Program[] = [
     audience: [
       {
         title: "Sıfırdan başlayanlar",
-        description: "Dizayn təcrübəsi tələb olunmur — yalnız kompüter və maraq.",
+        description:
+          "Dizayn təcrübəsi tələb olunmur — yalnız kompüter və maraq.",
       },
       {
         title: "Karyera dəyişənlər",
@@ -712,7 +707,8 @@ export const programs: Program[] = [
       {
         number: "06",
         title: "Sosial media üçün motion",
-        description: "Reels, story və reklam formatları; Premiere Pro-da montaj.",
+        description:
+          "Reels, story və reklam formatları; Premiere Pro-da montaj.",
       },
       {
         number: "07",
@@ -766,7 +762,8 @@ export const programs: Program[] = [
     audience: [
       {
         title: "Sıfırdan başlayanlar",
-        description: "Rəsm bacarığı tələb olunmur — kurs dizayn düşüncəsi üzərindədir.",
+        description:
+          "Rəsm bacarığı tələb olunmur — kurs dizayn düşüncəsi üzərindədir.",
       },
       {
         title: "Qrafik dizaynerlər",
@@ -796,7 +793,8 @@ export const programs: Program[] = [
       {
         number: "02",
         title: "İstifadəçi araşdırması",
-        description: "Müsahibə, persona, araşdırma planı; AI ilə nəticələrin təhlili.",
+        description:
+          "Müsahibə, persona, araşdırma planı; AI ilə nəticələrin təhlili.",
       },
       {
         number: "03",
@@ -812,7 +810,8 @@ export const programs: Program[] = [
       {
         number: "05",
         title: "UI dizayn",
-        description: "İnterfeysdə tipoqrafiya, rəng, grid; veb və mobil ekranlar.",
+        description:
+          "İnterfeysdə tipoqrafiya, rəng, grid; veb və mobil ekranlar.",
       },
       {
         number: "06",
@@ -836,6 +835,115 @@ export const programs: Program[] = [
     formOption: "UX/UI dizayn — 4 ay",
   },
 ];
+
+/* ────────────────────────────── Kurs səhifələri (Faza 2) ────────────────────────────── */
+
+/** Mətnin ilk cümləsi (nöqtəyə qədər). Nöqtə yoxdursa mətn olduğu kimi qaytarılır. */
+function firstSentence(text: string): string {
+  const match = text.match(/^.*?\.(?=\s|$)/);
+  return match ? match[0] : text;
+}
+
+/** "Onlayn · Oflayn" → "onlayn və oflayn". */
+function formatInline(format: string): string {
+  return format.toLocaleLowerCase("az").replace(/\s*·\s*/g, " və ");
+}
+
+/** İlk hərfi kiçildir, ikinci hərf də böyükdürsə (abreviatura) toxunmur. */
+function lowerFirst(text: string): string {
+  if (
+    text.length > 1 &&
+    text[1] === text[1].toLocaleUpperCase("az") &&
+    text[1] !== text[1].toLocaleLowerCase("az")
+  ) {
+    return text;
+  }
+  return text.charAt(0).toLocaleLowerCase("az") + text.slice(1);
+}
+
+/** Kurs səhifələrinin ümumi mətnləri və mətn şablonları (yalnız mövcud sahələrdən). */
+export const programPage = {
+  breadcrumbAriaLabel: "Səhifə yolu",
+  breadcrumbHome: "Ana səhifə",
+  /** H1 / breadcrumb: "<Başlıq> kursu". */
+  titleSuffix: "kursu",
+  heroCta: "Müraciət et",
+  modulesLabel: "Tədris planı",
+  /** Hero-dan dərhal sonra: AI köməkçilərin sitat gətirə biləcəyi qısa fakt bloku. */
+  answerBlock(program: Program): string {
+    // Cümlə ortasında kiçik hərflə ("Sıfırdan başlayanlar" → "sıfırdan başlayanlar"),
+    // abreviaturalar ("SMM") toxunulmaz qalır.
+    const audience = program.audience
+      .map((a) => lowerFirst(a.title))
+      .join(", ");
+    return [
+      `${program.title} kursu ${site.name}-də ${program.duration} davam edir və ${program.moduleCount} əhatə edir.`,
+      firstSentence(program.summary),
+      `Kimlər üçündür: ${audience}. Dərslər ${formatInline(program.format)} keçirilir, ödəniş ${program.payment}, ünvan: ${contact.address}.`,
+    ].join(" ");
+  },
+  /** <title>: "Qrafik dizayn kursu Bakıda — 4 ay, sıfırdan | DesTech" (≤ 60 simvol). */
+  metaTitle(program: Program): string {
+    const beginner = program.cardChips.includes("Sıfırdan") ? ", sıfırdan" : "";
+    return `${program.title} kursu Bakıda — ${program.duration}${beginner} | ${site.name}`;
+  },
+  /** meta description (≤ 160 simvol): fakt sətri + xülasənin ilk cümləsi + ünvan; sığmasa sadələşir. */
+  metaDescription(program: Program): string {
+    const facts = `${program.title} kursu Bakıda: ${program.duration}, ${formatInline(program.format)}, ${program.payment}.`;
+    const candidates = [
+      `${facts} ${firstSentence(program.summary)} ${contact.address}.`,
+      `${facts} ${firstSentence(program.summary)}`,
+      `${facts} ${contact.address}.`,
+    ];
+    return candidates.find((c) => c.length <= 160) ?? facts;
+  },
+};
+
+/** Kurs səhifəsindəki "Digər proqramlar" bölməsi. */
+export const otherProgramsSection = {
+  label: "Digər proqramlar",
+  heading: "Digər istiqamətlərə də bax",
+  linkSuffix: "kursu",
+} as const;
+
+/** Kurs FAQ-ının bölmə başlığı. */
+export const courseFaqSection = {
+  label: "Suallar",
+  headingSoft: "Kurs haqqında",
+  heading: "tez-tez verilən suallar",
+} as const;
+
+/**
+ * 5 sual-cavab: müddət, qiymət, format (global FAQ 01), sıfırdan başlamaq (global FAQ 04),
+ * final layihə və diplom (proqramın `final` sahəsi). Həm görünən FAQ, həm FAQPage schema üçün.
+ */
+export function courseFaq(program: Program): FaqItem[] {
+  const byNumber = (n: string) => faq.find((item) => item.number === n);
+  const format = byNumber("01");
+  const beginners = byNumber("04");
+  const items: Omit<FaqItem, "number">[] = [
+    {
+      question: `${program.title} kursu nə qədər davam edir?`,
+      answer: `Kurs ${program.duration} davam edir və ${program.moduleCount} əhatə edir. Dərslər həftədə 2 dəfə, hər biri 2 saat keçirilir.`,
+    },
+    {
+      question: `${program.title} kursunun qiyməti nə qədərdir?`,
+      answer: `Ödəniş aylıqdır: ${program.payment}. Kurs ${program.duration} davam edir.`,
+    },
+    ...(format ? [{ question: format.question, answer: format.answer }] : []),
+    ...(beginners
+      ? [{ question: beginners.question, answer: beginners.answer }]
+      : []),
+    {
+      question: `${program.title} kursunun sonunda nə verilir?`,
+      answer: program.final,
+    },
+  ];
+  return items.map((item, i) => ({
+    number: String(i + 1).padStart(2, "0"),
+    ...item,
+  }));
+}
 
 /* ────────────────────────────── Necə oxuyursan (bento) ────────────────────────────── */
 
@@ -908,7 +1016,8 @@ export const workTiles: WorkTile[] = [
     span: 7,
     size: "lg",
     captionGlass: "dark",
-    image: "/images/works/DesTech_bento_images/span7-lg_1626x864/capital-828.jpg",
+    image:
+      "/images/works/DesTech_bento_images/span7-lg_1626x864/capital-828.jpg",
   },
   {
     caption: "Kampus.az — veb sayt dizaynı",
@@ -926,7 +1035,8 @@ export const workTiles: WorkTile[] = [
     span: 6,
     size: "sm",
     captionGlass: "dark",
-    image: "/images/works/DesTech_bento_images/span6-sm_1400x579/redesign-luxury.jpg",
+    image:
+      "/images/works/DesTech_bento_images/span6-sm_1400x579/redesign-luxury.jpg",
   },
   {
     caption: "Televago — brend identika",
@@ -944,7 +1054,8 @@ export const workTiles: WorkTile[] = [
     span: 3,
     size: "sm",
     captionGlass: "light",
-    image: "/images/works/DesTech_bento_images/span3-sm_800x670/zenith-wellness.jpg",
+    image:
+      "/images/works/DesTech_bento_images/span3-sm_800x670/zenith-wellness.jpg",
   },
   {
     caption: "Lazy Basket — qablaşdırma dizaynı",
@@ -952,7 +1063,8 @@ export const workTiles: WorkTile[] = [
     span: 3,
     size: "sm",
     captionGlass: "light",
-    image: "/images/works/DesTech_bento_images/span3-sm_800x670/lazy-basket.jpg",
+    image:
+      "/images/works/DesTech_bento_images/span3-sm_800x670/lazy-basket.jpg",
   },
   {
     caption: "UAFA — veb sayt dizaynı",
@@ -1203,14 +1315,62 @@ export const aiCreatorDetails = {
     "Marketoloqlar, biznes analitiklər, sahibkarlar, müəllimlər, HR mütəxəssisləri, mühasiblər, dizaynerlər — işini AI ilə sürətləndirmək istəyən hər kəs. Claude artıq hər peşədə lazım olan yeni bacarıqdır.",
   programLabel: "Proqram",
   modules: [
-    { number: "01", role: "Başlanğıc", title: "AI ilə 0-dan tanışlıq", description: "Claude ilə işləmək, düzgün tapşırıq (prompt) yazmaq, NotebookLM ilə araşdırma və brief hazırlamaq" },
-    { number: "02", role: "Fotoqraf", title: "Şəkil yaratmaq", description: "Text-to-image və image-to-image, referansla işləmək, kadr və işıq seçimi, şəkli redaktə etmək" },
-    { number: "03", role: "Poster dizayneri", title: "Poster və sosial media vizualları", description: "Yaratdığın vizualdan afişa, banner və karusel yığmaq, brend rənglərini qorumaq" },
-    { number: "04", role: "Video operator", title: "Video yaratmaq", description: "Image-to-video, ssenari və storyboard, kamera hərəkəti, kliplər arasında tutarlılıq" },
-    { number: "05", role: "Səs rejissoru", title: "Səsləndirmə", description: "AI səs və dublaj, videoya səs, musiqi və effekt əlavə etmək" },
-    { number: "06", role: "Montajçı", title: "AI ilə montaj", description: "Kəsim, ritm, subtitr, kinetik tipoqrafiya, 15 və 30 saniyəlik reklam çarxı" },
-    { number: "07", role: "Developer", title: "Öz app-ın və landing-in", description: "Claude ilə kod bilmədən landing səhifəsi və sadə app qurmaq, onu internetə çıxarmaq" },
-    { number: "08", role: "Avtomatlaşdırıcı", title: "Claude ilə avtomatlaşdırma", description: "Təkrarlanan işləri Claude-a həvalə etmək: hesabat, yazışma, sənəd və məlumat emalı" },
+    {
+      number: "01",
+      role: "Başlanğıc",
+      title: "AI ilə 0-dan tanışlıq",
+      description:
+        "Claude ilə işləmək, düzgün tapşırıq (prompt) yazmaq, NotebookLM ilə araşdırma və brief hazırlamaq",
+    },
+    {
+      number: "02",
+      role: "Fotoqraf",
+      title: "Şəkil yaratmaq",
+      description:
+        "Text-to-image və image-to-image, referansla işləmək, kadr və işıq seçimi, şəkli redaktə etmək",
+    },
+    {
+      number: "03",
+      role: "Poster dizayneri",
+      title: "Poster və sosial media vizualları",
+      description:
+        "Yaratdığın vizualdan afişa, banner və karusel yığmaq, brend rənglərini qorumaq",
+    },
+    {
+      number: "04",
+      role: "Video operator",
+      title: "Video yaratmaq",
+      description:
+        "Image-to-video, ssenari və storyboard, kamera hərəkəti, kliplər arasında tutarlılıq",
+    },
+    {
+      number: "05",
+      role: "Səs rejissoru",
+      title: "Səsləndirmə",
+      description:
+        "AI səs və dublaj, videoya səs, musiqi və effekt əlavə etmək",
+    },
+    {
+      number: "06",
+      role: "Montajçı",
+      title: "AI ilə montaj",
+      description:
+        "Kəsim, ritm, subtitr, kinetik tipoqrafiya, 15 və 30 saniyəlik reklam çarxı",
+    },
+    {
+      number: "07",
+      role: "Developer",
+      title: "Öz app-ın və landing-in",
+      description:
+        "Claude ilə kod bilmədən landing səhifəsi və sadə app qurmaq, onu internetə çıxarmaq",
+    },
+    {
+      number: "08",
+      role: "Avtomatlaşdırıcı",
+      title: "Claude ilə avtomatlaşdırma",
+      description:
+        "Təkrarlanan işləri Claude-a həvalə etmək: hesabat, yazışma, sənəd və məlumat emalı",
+    },
   ],
   footerNote: "Claude abunəliyi bizdən hədiyyə",
   footerCta: "Qeydiyyata keç",
