@@ -89,14 +89,20 @@ export function Hero() {
             {hero.nextGroup.program}
           </h2>
 
-          <div aria-hidden="true" className="h-px bg-ink/14" />
+          {hero.nextGroup.startDate && (
+            <>
+              <div aria-hidden="true" className="h-px bg-ink/14" />
 
-          <div className="flex items-baseline justify-between">
-            <span className="text-web-label">{hero.nextGroup.startLabel}</span>
-            <span className="font-display text-xl font-semibold tracking-[-0.02em]">
-              {hero.nextGroup.startDate}
-            </span>
-          </div>
+              <div className="flex items-baseline justify-between">
+                <span className="text-web-label">
+                  {hero.nextGroup.startLabel}
+                </span>
+                <span className="font-display text-xl font-semibold tracking-[-0.02em]">
+                  {hero.nextGroup.startDate}
+                </span>
+              </div>
+            </>
+          )}
 
           <Button
             href={hero.nextGroup.cta.href}

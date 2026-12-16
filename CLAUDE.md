@@ -1,12 +1,21 @@
-# DesTech — landing (MVP1)
+# DesTech — sayt
 
-DesTech Academy (Bakı) üçün tək səhifəlik marketing saytı. Məqsəd: proqramları göstərmək və müraciət toplamaq.
+DesTech Academy (Bakı) üçün marketing saytı: landing və kurs səhifələri. Məqsəd: proqramları göstərmək və müraciət toplamaq.
 
-## Əhatə (MVP1)
-- YALNIZ bir səhifə: `/`. Başqa route, blog, proqram səhifəsi YOXDUR (2-ci faza).
-- Bölmələr (ardıcıllıqla, anchor-larla): Hero `#top` → Bəyanat + loqolar → AI Creator banneri `#ai-creator` → Proqramlar `#proqramlar` → Necə oxuyursan `#haqqimizda` → Tələbə işləri `#isler` → Müəllimlər `#muellimler` → Rəylər `#reyler` → Community `#community` → FAQ `#faq` → Müraciət `#muraciet` → Footer.
-- Proqram kartında "Ətraflı" → eyni səhifədə sağdan açılan panel (drawer). URL dəyişmir.
-- AI Creator banner-ində "Ətraflı və qeydiyyat" → eyni səhifədə modal (native `<dialog>`, iki tab: proqram + qeydiyyat). URL dəyişmir, amma `#ai-creator` və `#ai-creator-qeydiyyat` hash-ləri ilə birbaşa açıla bilir.
+## Əhatə (Faza 2: kurs səhifələri)
+- Səhifələr: `/` (landing), `/qrafik-dizayn-kursu`, `/motion-dizayn-kursu`, `/ux-ui-dizayn-kursu`, `/ai-creator`, `/ai-plan`. URL-lər `src/lib/routes.ts`-dən; slug-lar `site.ts`-də (`programs[].slug`, `aiCreator.pagePath`). Hər proqramın öz statik qovluğu var (`src/app/<slug>/page.tsx` → `ProgramCoursePage`); dinamik `[program]` route-u istifadə etmə (soft 404 verir). Slug dəyişsə qovluğu da dəyiş və köhnə URL üçün redirect qoy.
+- Ana səhifə bölmələri (ardıcıllıqla, anchor-larla): Hero `#top` → Bəyanat + loqolar → AI Creator banneri `#ai-creator` → Proqramlar `#proqramlar` → Necə oxuyursan `#haqqimizda` → Tələbə işləri `#isler` → Müəllimlər `#muellimler` → Rəylər `#reyler` → Community `#community` → FAQ `#faq` → Müraciət `#muraciet` → Footer.
+- Proqram kartında "Ətraflı" → kursun öz səhifəsinə keçid (drawer yoxdur).
+- AI Creator banneri → `/ai-creator` səhifəsi; qeydiyyat formu həmin səhifədə `#qeydiyyat` bölməsindədir (modal yoxdur). Köhnə `/#ai-creator-qeydiyyat` linkləri `/ai-creator#qeydiyyat`-a yönləndirilir.
+- Naviqasiya linkləri mütləq yoldur (`/#proqramlar`), ki kurs səhifələrində də işləsin.
+- Hər kurs səhifəsində: öz `metadata`-sı (title, description, canonical), Course + BreadcrumbList + FAQPage JSON-LD (`src/lib/structuredData.ts`). Yeni səhifə → `sitemap.ts` (`coursePaths`) və `src/app/llms.txt/route.ts`.
+
+## Bələdçi (Faza 3)
+- Müəllim səhifələri: `/muellimler/solmaz-rzayeva`, `/muellimler/resad-ehmed` (statik qovluqlar `src/app/muellimler/<slug>/page.tsx` → `TeacherPage`; index yoxdur, siyahı ana səhifədə `#muellimler`, breadcrumb "Müəllimlər" → `/#muellimler`). URL `routes.ts` → `teacherPath`. Müəllim → kurs əlaqəsi `site.ts` → `teachers[].programs` (`slug`, `bio` də orada): kurs səhifələrində Teachers bloku yalnız həmin proqramın müəllimlərini göstərir, Course JSON-LD `hasCourseInstance.instructor` buradan gəlir; AI Creator-da müəllim göstərilmir. Yeni müəllim → `site.ts` + yeni qovluq + `llms.txt` sətri (sitemap avtomatik). "#" sosial linklər yeni səhifələrdə göstərilmir və `sameAs`-a düşmür.
+- Yazılar `src/content/guides.ts`-dədir (`Guide` tipi; komponentə yazma). Route-lar: `/beledci` (index) və `/beledci/<slug>` (`src/app/beledci/[slug]/page.tsx`, `generateStaticParams` ilə tam statik). URL-lər `routes.ts` (`guidesPath`, `guidePath`); etiketlər `site.ts` → `guidesPage`; komponentlər `src/components/guides/*`.
+- Naməlum slug HTTP 404 qaytarmalıdır: `cacheComponents` ilə `dynamicParams = false` build-i sındırır, `notFound()` isə soft 404 (200) verir. Həll: `src/proxy.ts` `/beledci/*` üçün slug-ı `guides.ts` siyahısına baxır, tanınmayanı mövcud olmayan yola rewrite edir → Next 404 statusu ilə 404 səhifəsini göstərir. Yeni yazı əlavə etmək üçün yalnız `guides.ts`-ə yaz (proxy, sitemap, llms.txt, "Faydalı yazılar" avtomatik götürür).
+- `/llms.txt` indi route handler-dir (`src/app/llms.txt/route.ts`, statik): köhnə mətn orada saxlanılır, "## Bələdçi" bölməsi `guides.ts`-dən yığılır. `public/llms.txt` YOXDUR (konflikt etməsin). Proqram/FAQ faktları dəyişəndə həmin faylı əl ilə yenilə.
+- Hər yazıda Article + BreadcrumbList (3 pillə) + FAQPage (faq varsa) JSON-LD; kurs səhifələrində və `/ai-creator`-da `relatedCourses`-a görə "Faydalı yazılar" bloku (yazı yoxdursa görünmür).
 
 ## Stack
 - Next.js (App Router) + TypeScript + Tailwind CSS
@@ -48,4 +57,4 @@ DesTech Academy (Bakı) üçün tək səhifəlik marketing saytı. Məqsəd: pro
 - Tələbə işləri şəkilləri (gələcək) — hələlik plitələr placeholder.
 - Rəylər nümunədir ("Nümunə mətn" nişanı) — launch-dan əvvəl real rəylərlə əvəz olunmalıdır.
 - Şirkət loqoları (SVG) — hələlik mətn.
-- Motion və UX/UI növbəti qrup tarixləri.
+- Başlama və qeydiyyat tarixləri `site.ts`-də könüllü sahələrdir (`hero.nextGroup.startDate`, `programs[].next`, `apply.statusPill`); yalnız doldurulanda saytda görünür.
