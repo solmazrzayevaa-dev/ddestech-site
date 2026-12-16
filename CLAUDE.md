@@ -3,7 +3,7 @@
 DesTech Academy (Bakı) üçün marketing saytı: landing və kurs səhifələri. Məqsəd: proqramları göstərmək və müraciət toplamaq.
 
 ## Əhatə (Faza 2: kurs səhifələri)
-- Səhifələr: `/` (landing), `/qrafik-dizayn-kursu`, `/motion-dizayn-kursu`, `/ux-ui-dizayn-kursu`, `/ai-creator`, `/ai-plan`. URL-lər `src/lib/routes.ts`-dən; slug-lar `site.ts`-də (`programs[].slug`, `aiCreator.pagePath`). Slug dəyişsə köhnə URL üçün redirect qoy.
+- Səhifələr: `/` (landing), `/qrafik-dizayn-kursu`, `/motion-dizayn-kursu`, `/ux-ui-dizayn-kursu`, `/ai-creator`, `/ai-plan`. URL-lər `src/lib/routes.ts`-dən; slug-lar `site.ts`-də (`programs[].slug`, `aiCreator.pagePath`). Hər proqramın öz statik qovluğu var (`src/app/<slug>/page.tsx` → `ProgramCoursePage`); dinamik `[program]` route-u istifadə etmə (soft 404 verir). Slug dəyişsə qovluğu da dəyiş və köhnə URL üçün redirect qoy.
 - Ana səhifə bölmələri (ardıcıllıqla, anchor-larla): Hero `#top` → Bəyanat + loqolar → AI Creator banneri `#ai-creator` → Proqramlar `#proqramlar` → Necə oxuyursan `#haqqimizda` → Tələbə işləri `#isler` → Müəllimlər `#muellimler` → Rəylər `#reyler` → Community `#community` → FAQ `#faq` → Müraciət `#muraciet` → Footer.
 - Proqram kartında "Ətraflı" → kursun öz səhifəsinə keçid (drawer yoxdur).
 - AI Creator banneri → `/ai-creator` səhifəsi; qeydiyyat formu həmin səhifədə `#qeydiyyat` bölməsindədir (modal yoxdur). Köhnə `/#ai-creator-qeydiyyat` linkləri `/ai-creator#qeydiyyat`-a yönləndirilir.

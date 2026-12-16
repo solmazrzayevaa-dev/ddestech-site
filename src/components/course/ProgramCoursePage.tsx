@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Breadcrumb } from "@/components/course/Breadcrumb";
@@ -13,11 +12,11 @@ import {
   courseFaq,
   courseFaqSection,
   hero,
+  type ProgramId,
   programPage,
-  programs,
   site,
 } from "@/content/site";
-import { programBySlug, programPath } from "@/lib/routes";
+import { programById, programPath } from "@/lib/routes";
 import {
   breadcrumbSchema,
   courseSchema,
@@ -26,19 +25,14 @@ import {
 } from "@/lib/structuredData";
 
 /**
- * Yalnız site.ts-dəki proqramlar əvvəlcədən qurulur. `dynamicParams` burada işləmir
- * (cacheComponents ilə uyğun deyil); naməlum slug `notFound()` ilə 404 verir.
+ * Proqram kurs səhifəsi (Faza 2). Hər proqramın öz statik route qovluğu var:
+ * src/app/qrafik-dizayn-kursu, motion-dizayn-kursu, ux-ui-dizayn-kursu.
+ * Dinamik `[program]` route-u qəsdən yoxdur: cacheComponents ilə `dynamicParams = false`
+ * işləmir və naməlum slug 404 əvəzinə 200 qaytarırdı (soft 404).
  */
-export function generateStaticParams() {
-  return programs.map((p) => ({ program: p.slug }));
-}
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[program]">): Promise<Metadata> {
-  const { program: slug } = await params;
-  const program = programBySlug(slug);
-  if (!program) return {};
+export function programCourseMetadata(id: ProgramId): Metadata {
+  const program = programById(id);
 
   const title = programPage.metaTitle(program);
   const description = programPage.metaDescription(program);
@@ -66,10 +60,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProgramPage({ params }: PageProps<"/[program]">) {
-  const { program: slug } = await params;
-  const program = programBySlug(slug);
-  if (!program) notFound();
+export function ProgramCoursePage({ id }: { id: ProgramId }) {
+  const program = programById(id);
 
   const path = programPath(program);
   const faqItems = courseFaq(program);

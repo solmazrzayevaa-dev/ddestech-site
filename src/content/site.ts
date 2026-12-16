@@ -51,7 +51,10 @@ export interface ProgramModule {
 
 export interface Program {
   id: ProgramId;
-  /** Kurs səhifəsinin URL-i: `/${slug}` (Faza 2). Dəyişsə köhnə URL üçün redirect lazımdır. */
+  /**
+   * Kurs səhifəsinin URL-i: `/${slug}` (Faza 2). `src/app/<slug>/` qovluğunun adı ilə eyni olmalıdır.
+   * Dəyişsə qovluğu da dəyiş və köhnə URL üçün redirect qoy.
+   */
   slug: string;
   /** Kart və drawer başlığı. */
   title: string;
