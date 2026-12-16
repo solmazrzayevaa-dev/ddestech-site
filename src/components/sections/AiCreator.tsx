@@ -1,20 +1,19 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import Link from "next/link";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { aiCreator } from "@/content/site";
-import { useHashTab, type AiCreatorTab } from "@/hooks/useHashTab";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
-import { AiCreatorDrawer } from "./AiCreatorDrawer";
-import { AiCreatorModal } from "./AiCreatorModal";
+import { aiCreatorPath } from "@/lib/routes";
 import { PriceRow, StatusPill } from "./AiCreatorParts";
 
 /**
  * AI Creator banneri (v2) — mənbə: dizayn kətanı `V5`.
  * Qaranlıq → çəhrayı qradiyent, üzən peşə pilləri, nəhəng "0-dan".
  *
- * "Nələr öyrənəcəyinə bax" → ətraflı modal (hələlik köhnə proqram tabı;
- * Mərhələ 2-də `Details` panelinə keçəcək).
+ * "Nələr öyrənəcəyinə bax" → `/ai-creator` səhifəsi (modal ləğv olunub);
+ * qeydiyyat formu həmin səhifədə `#qeydiyyat` bölməsindədir.
  * Peşə input-u Enter/göndər ilə `/ai-plan?q=…` səhifəsinə keçir.
  *
  * `price` serverdə hesablanır (bax `src/app/page.tsx`).
@@ -39,10 +38,6 @@ const FLOATING_ROLES: Array<{
 ];
 
 export function AiCreator() {
-  const [openTab, setOpenTab] = useState<AiCreatorTab | null>(null);
-  const hashTab = useHashTab();
-  /** Hash ilə açılan modal bağlandıqdan sonra yenidən açılmasın. */
-  const [hashUsed, setHashUsed] = useState(false);
   const [profession, setProfession] = useState("");
   const router = useRouter();
   /** Kursorun banner daxilindəki nisbi mövqeyi (0–1) — işıq onu izləyir. */
@@ -60,18 +55,8 @@ export function AiCreator() {
     });
   };
 
-  const activeTab = openTab ?? (hashUsed ? null : hashTab);
-  const drawerOpen = activeTab === "program";
-  const modalTab = activeTab === "register" ? "register" : null;
-
-  const close = useCallback(() => {
-    setOpenTab(null);
-    setHashUsed(true);
-  }, []);
-
   return (
-    <>
-      <section
+    <section
         id={aiCreator.id}
         aria-labelledby="aiCreatorTitle"
         onMouseMove={onPointerMove}
@@ -161,13 +146,12 @@ export function AiCreator() {
             </span>
           </h2>
 
-          <button
-            type="button"
-            onClick={() => setOpenTab("program")}
+          <Link
+            href={aiCreatorPath}
             className="mt-6 inline-flex h-[60px] w-full max-w-[344px] items-center justify-center rounded-full border border-white bg-transparent text-[17px] font-extrabold text-white transition-colors duration-500 hover:bg-white/14 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             Nələr öyrənəcəyinə bax
-          </button>
+          </Link>
 
           {/* "0-dan" — nəhəng tipoqrafiya */}
           <div
@@ -238,14 +222,6 @@ export function AiCreator() {
             <PriceRow price={AI_CREATOR_PRICE_AZN} size="lg" tone="on-dark" />
           </div>
         </div>
-      </section>
-
-      <AiCreatorDrawer
-        open={drawerOpen}
-        onClose={close}
-        onRegister={() => setOpenTab("register")}
-      />
-      <AiCreatorModal tab={modalTab} onClose={close} />
-    </>
+    </section>
   );
 }

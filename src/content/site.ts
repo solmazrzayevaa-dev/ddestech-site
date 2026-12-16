@@ -11,13 +11,7 @@
 
 /** Tailwind theme-dəki rəng token adları (src/app/globals.css → @theme). */
 export type ColorToken =
-  | "pink"
-  | "yellow"
-  | "indigo"
-  | "cobalt"
-  | "lime"
-  | "ink"
-  | "paper";
+  "pink" | "yellow" | "indigo" | "cobalt" | "lime" | "ink" | "paper";
 
 export type ProgramId = "qrafik" | "motion" | "uxui";
 
@@ -57,6 +51,11 @@ export interface ProgramModule {
 
 export interface Program {
   id: ProgramId;
+  /**
+   * Kurs səhifəsinin URL-i: `/${slug}` (Faza 2). `src/app/<slug>/` qovluğunun adı ilə eyni olmalıdır.
+   * Dəyişsə qovluğu da dəyiş və köhnə URL üçün redirect qoy.
+   */
+  slug: string;
   /** Kart və drawer başlığı. */
   title: string;
   /** Kartda başlıq sətirlərə bölünür (referansda <br>). */
@@ -90,6 +89,12 @@ export interface Program {
 }
 
 export interface Teacher {
+  /** URL slug: /muellimler/<slug>. Qovluq adı da eyni olmalıdır (src/app/muellimler/<slug>). */
+  slug: string;
+  /** Dərs dediyi proqramlar (müəllim → kurs əlaqəsinin tək mənbəyi). AI Creator-da müəllim göstərilmir. */
+  programs: ProgramId[];
+  /** Müəllim səhifəsi üçün qısa bio — yalnız saytda təsdiqlənmiş faktlar. */
+  bio: string;
   name: string;
   role: string;
   /** Fotonun üstündəki chip. */
@@ -98,7 +103,6 @@ export interface Teacher {
   imageAlt: string;
   /** object-position — portretin kadrlanması. */
   imagePosition: string;
-  links: { label: string; ariaLabel: string; href: string }[];
 }
 
 export interface Testimonial {
@@ -186,14 +190,23 @@ export const contact = {
   whatsappCommunity: "[WHATSAPP_COMMUNITY_LINK]",
 } as const;
 
+/** Bütün səhifələrdə təkrarlanan kiçik mətnlər. */
+export const pageChrome = {
+  skipLink: "Əsas məzmuna keç",
+  breadcrumbAriaLabel: "Səhifə yolu",
+  breadcrumbHome: "Ana səhifə",
+  /** Qiymətin yanındakı vahid: "120 ₼ /ay". */
+  perMonth: "/ay",
+} as const;
+
 /* ────────────────────────────── Naviqasiya ────────────────────────────── */
 
 export const navLinks: NavLink[] = [
-  { label: "Proqramlar", href: "#proqramlar" },
-  { label: "Tələbə işləri", href: "#isler" },
-  { label: "Müəllimlər", href: "#muellimler" },
-  { label: "Community", href: "#community" },
-  { label: "Suallar", href: "#faq" },
+  { label: "Proqramlar", href: "/#proqramlar" },
+  { label: "Tələbə işləri", href: "/#isler" },
+  { label: "Müəllimlər", href: "/#muellimler" },
+  { label: "Community", href: "/#community" },
+  { label: "Suallar", href: "/#faq" },
 ];
 
 export const nav = {
@@ -257,9 +270,18 @@ export const statement = {
  */
 export const aiCreator = {
   id: "ai-creator",
-  /** Modal URL dəyişdirmir, amma bu hash-lərlə birbaşa açıla bilir. */
-  hashProgram: "#ai-creator",
+  /** AI Creator-un ayrıca səhifəsi (Faza 2). Qeydiyyat formu bu səhifədədir. */
+  pagePath: "/ai-creator",
+  /**
+   * KÖHNƏ qeydiyyat hash-i (reklam və Instagram bio linkləri:
+   * `/#ai-creator-qeydiyyat`). Ana səhifədə bu hash görünəndə
+   * `registerHref`-ə yönləndirilir (`AiCreatorHashRedirect`). Silmə.
+   */
   hashRegister: "#ai-creator-qeydiyyat",
+  /** Qeydiyyat bölməsinin id-si — `/ai-creator` səhifəsində. */
+  registerId: "qeydiyyat",
+  /** Banner və köhnə linklərin getdiyi ünvan. */
+  registerHref: "/ai-creator#qeydiyyat",
 
   statusOpen: "Qeydiyyat açıqdır",
   statusClosed: "Qeydiyyat bağlanıb",
@@ -267,11 +289,7 @@ export const aiCreator = {
   title: "AI Creator",
   mottoSoft: "Tək nəfərlik",
   motto: "böyük komanda.",
-  meta: [
-    "16 dərs · həftədə 2 dərs + LAB",
-    "Online / Offline",
-  ],
-  openCta: "Ətraflı və qeydiyyat",
+  meta: ["16 dərs · həftədə 2 dərs + LAB", "Online / Offline"],
 
   /**
    * Banner-dəki orbit: mərkəzdə "Sən", ətrafında 8 rol.
@@ -292,12 +310,6 @@ export const aiCreator = {
     { label: "Əməliyyat meneceri", x: -110, y: -117, rotate: -4 },
   ],
 
-  tabs: {
-    label: "Bölmələr",
-    program: "Proqram haqqında",
-    register: "Qeydiyyat",
-  },
-  close: "Bağla",
   gotoRegister: "Qeydiyyata keç",
 
   intro: {
@@ -423,7 +435,6 @@ export const aiCreator = {
     accent: "məqsəd → referans → istehsal → crit → təkmilləşdirmə → sistem",
   },
 
-
   form: {
     heading: "Qeydiyyat",
     text: "Formu doldur, komandamız səninlə əlaqə saxlayıb növbəti addımları desin.",
@@ -507,21 +518,24 @@ export const programDetailLabels = {
   howYouStudy: "(e) Necə oxuyursan",
   final: "(f) Final layihə və diplom",
   nextGroup: "Növbəti qrup",
-  apply: "Bu proqrama müraciət et",
-  close: "Bağla",
 } as const;
 
 /** "(e) Necə oxuyursan" — drawer içindəki dörd kiçik kart. */
 export const studyFormat: StatCard[] = [
   { value: "2×2", description: "Həftədə 2 canlı dərs, hər biri 2 saat" },
   { value: "REC", description: "Hər dərsin yazısı və PDF-i Classroom-da" },
-  { value: "LAB", description: "Həftəlik əlavə praktika saatı", highlight: true },
+  {
+    value: "LAB",
+    description: "Həftəlik əlavə praktika saatı",
+    highlight: true,
+  },
   { value: "1:1", description: "Dərsdənkənar mentor dəstəyi" },
 ];
 
 export const programs: Program[] = [
   {
     id: "qrafik",
+    slug: "qrafik-dizayn-kursu",
     title: "Qrafik dizayn",
     titleLines: ["Qrafik", "dizayn"],
     cardDescription:
@@ -547,7 +561,8 @@ export const programs: Program[] = [
     audience: [
       {
         title: "Sıfırdan başlayanlar",
-        description: "Dizayn təcrübəsi tələb olunmur — yalnız kompüter və maraq.",
+        description:
+          "Dizayn təcrübəsi tələb olunmur — yalnız kompüter və maraq.",
       },
       {
         title: "Karyera dəyişənlər",
@@ -630,6 +645,7 @@ export const programs: Program[] = [
 
   {
     id: "motion",
+    slug: "motion-dizayn-kursu",
     title: "Motion dizayn",
     titleLines: ["Motion", "dizayn"],
     cardDescription:
@@ -706,7 +722,8 @@ export const programs: Program[] = [
       {
         number: "06",
         title: "Sosial media üçün motion",
-        description: "Reels, story və reklam formatları; Premiere Pro-da montaj.",
+        description:
+          "Reels, story və reklam formatları; Premiere Pro-da montaj.",
       },
       {
         number: "07",
@@ -734,6 +751,7 @@ export const programs: Program[] = [
 
   {
     id: "uxui",
+    slug: "ux-ui-dizayn-kursu",
     title: "UX/UI dizayn",
     titleLines: ["UX/UI dizayn"],
     cardDescription:
@@ -759,7 +777,8 @@ export const programs: Program[] = [
     audience: [
       {
         title: "Sıfırdan başlayanlar",
-        description: "Rəsm bacarığı tələb olunmur — kurs dizayn düşüncəsi üzərindədir.",
+        description:
+          "Rəsm bacarığı tələb olunmur — kurs dizayn düşüncəsi üzərindədir.",
       },
       {
         title: "Qrafik dizaynerlər",
@@ -789,7 +808,8 @@ export const programs: Program[] = [
       {
         number: "02",
         title: "İstifadəçi araşdırması",
-        description: "Müsahibə, persona, araşdırma planı; AI ilə nəticələrin təhlili.",
+        description:
+          "Müsahibə, persona, araşdırma planı; AI ilə nəticələrin təhlili.",
       },
       {
         number: "03",
@@ -805,7 +825,8 @@ export const programs: Program[] = [
       {
         number: "05",
         title: "UI dizayn",
-        description: "İnterfeysdə tipoqrafiya, rəng, grid; veb və mobil ekranlar.",
+        description:
+          "İnterfeysdə tipoqrafiya, rəng, grid; veb və mobil ekranlar.",
       },
       {
         number: "06",
@@ -829,6 +850,122 @@ export const programs: Program[] = [
     formOption: "UX/UI dizayn — 4 ay",
   },
 ];
+
+/* ────────────────────────────── Kurs səhifələri (Faza 2) ────────────────────────────── */
+
+/** Mətnin ilk cümləsi (nöqtəyə qədər). Nöqtə yoxdursa mətn olduğu kimi qaytarılır. */
+function firstSentence(text: string): string {
+  const match = text.match(/^.*?\.(?=\s|$)/);
+  return match ? match[0] : text;
+}
+
+/** "Onlayn · Oflayn" → "onlayn və oflayn". */
+function formatInline(format: string): string {
+  return format.toLocaleLowerCase("az").replace(/\s*·\s*/g, " və ");
+}
+
+/** İlk hərfi kiçildir; ilk sözün içində böyük hərf varsa (brend, abreviatura) toxunmur. */
+function lowerFirst(text: string): string {
+  const firstWord = text.split(/\s+/)[0] ?? "";
+  // Brend adı ("DesTech") və abreviatura ("SMM") toxunulmaz qalır.
+  if (/\p{Lu}/u.test(firstWord.slice(1))) {
+    return text;
+  }
+  return text.charAt(0).toLocaleLowerCase("az") + text.slice(1);
+}
+
+/** Kurs səhifələrinin ümumi mətnləri və mətn şablonları (yalnız mövcud sahələrdən). */
+export const programPage = {
+  /** H1 / breadcrumb: "<Başlıq> kursu". */
+  titleSuffix: "kursu",
+  heroCta: "Müraciət et",
+  modulesLabel: "Tədris planı",
+  /** Hero-dan dərhal sonra: AI köməkçilərin sitat gətirə biləcəyi qısa fakt bloku. */
+  answerBlock(program: Program): string {
+    // Cümlə ortasında kiçik hərflə ("Sıfırdan başlayanlar" → "sıfırdan başlayanlar"),
+    // abreviaturalar ("SMM") toxunulmaz qalır.
+    const audience = program.audience
+      .map((a) => lowerFirst(a.title))
+      .join(", ");
+    return [
+      `${program.title} kursu ${site.name}-də ${program.duration} davam edir və ${program.moduleCount} əhatə edir.`,
+      firstSentence(program.summary),
+      `Kimlər üçündür: ${audience}. Dərslər ${formatInline(program.format)} keçirilir, ödəniş ${program.payment}, ünvan: ${contact.address}.`,
+    ].join(" ");
+  },
+  /** <title>: "Qrafik dizayn kursu Bakıda — 4 ay, sıfırdan | DesTech" (≤ 60 simvol). */
+  metaTitle(program: Program): string {
+    const beginner = program.cardChips.includes("Sıfırdan") ? ", sıfırdan" : "";
+    return `${program.title} kursu Bakıda — ${program.duration}${beginner} | ${site.name}`;
+  },
+  /** meta description (≤ 160 simvol): fakt sətri + xülasənin ilk cümləsi + ünvan; sığmasa sadələşir. */
+  metaDescription(program: Program): string {
+    const facts = `${program.title} kursu Bakıda: ${program.duration}, ${formatInline(program.format)}, ${program.payment}.`;
+    const summary = firstSentence(program.summary);
+    const candidates = [
+      `${facts} ${summary} ${contact.address}.`,
+      `${facts} ${summary}`,
+      `${facts} ${program.cardDescription}`,
+      `${facts} ${contact.address}.`,
+    ];
+    return candidates.find((c) => c.length <= 160) ?? facts;
+  },
+};
+
+/** Kurs səhifəsindəki "Digər proqramlar" bölməsi. */
+export const otherProgramsSection = {
+  label: "Digər proqramlar",
+  heading: "Digər istiqamətlərə də bax",
+  linkSuffix: "kursu",
+} as const;
+
+/** Kurs FAQ-ının bölmə başlığı. */
+export const courseFaqSection = {
+  label: "Suallar",
+  headingSoft: "Kurs haqqında",
+  heading: "tez-tez verilən suallar",
+} as const;
+
+/**
+ * 5 sual-cavab: müddət, qiymət, format (global FAQ 01), sıfırdan başlamaq (proqramın çipinə görə),
+ * final layihə və diplom (proqramın `final` sahəsi). Həm görünən FAQ, həm FAQPage schema üçün.
+ */
+const beginnersQuestion = "Sıfırdan başlaya bilərəmmi?";
+
+/** "Sıfırdan" çipi olan proqram üçün "bəli", digərləri üçün kimlər üçün olduğunu deyən cavab. */
+function beginnersAnswer(program: Program): string {
+  if (program.cardChips.includes("Sıfırdan")) {
+    const first = program.audience[0];
+    return `Bəli. ${program.title} kursu sıfırdan başlayanlar üçündür. ${first.description}`;
+  }
+  const audience = program.audience.map((a) => lowerFirst(a.title)).join(", ");
+  return `Xeyr. ${program.title} kursu sıfırdan başlayanlar üçün deyil: ${audience} üçündür.`;
+}
+
+export function courseFaq(program: Program): FaqItem[] {
+  const byNumber = (n: string) => faq.find((item) => item.number === n);
+  const format = byNumber("01");
+  const items: Omit<FaqItem, "number">[] = [
+    {
+      question: `${program.title} kursu nə qədər davam edir?`,
+      answer: `Kurs ${program.duration} davam edir və ${program.moduleCount} əhatə edir. Dərslər həftədə 2 dəfə, hər biri 2 saat keçirilir.`,
+    },
+    {
+      question: `${program.title} kursunun qiyməti nə qədərdir?`,
+      answer: `Ödəniş aylıqdır: ayda ${program.payment.replace(/\s*\/\s*ay\s*$/, "")}. Kurs ${program.duration} davam edir.`,
+    },
+    ...(format ? [{ question: format.question, answer: format.answer }] : []),
+    { question: beginnersQuestion, answer: beginnersAnswer(program) },
+    {
+      question: `${program.title} kursunun sonunda nə verilir?`,
+      answer: program.final,
+    },
+  ];
+  return items.map((item, i) => ({
+    number: String(i + 1).padStart(2, "0"),
+    ...item,
+  }));
+}
 
 /* ────────────────────────────── Necə oxuyursan (bento) ────────────────────────────── */
 
@@ -901,7 +1038,8 @@ export const workTiles: WorkTile[] = [
     span: 7,
     size: "lg",
     captionGlass: "dark",
-    image: "/images/works/DesTech_bento_images/span7-lg_1626x864/capital-828.jpg",
+    image:
+      "/images/works/DesTech_bento_images/span7-lg_1626x864/capital-828.jpg",
   },
   {
     caption: "Kampus.az — veb sayt dizaynı",
@@ -919,7 +1057,8 @@ export const workTiles: WorkTile[] = [
     span: 6,
     size: "sm",
     captionGlass: "dark",
-    image: "/images/works/DesTech_bento_images/span6-sm_1400x579/redesign-luxury.jpg",
+    image:
+      "/images/works/DesTech_bento_images/span6-sm_1400x579/redesign-luxury.jpg",
   },
   {
     caption: "Televago — brend identika",
@@ -937,7 +1076,8 @@ export const workTiles: WorkTile[] = [
     span: 3,
     size: "sm",
     captionGlass: "light",
-    image: "/images/works/DesTech_bento_images/span3-sm_800x670/zenith-wellness.jpg",
+    image:
+      "/images/works/DesTech_bento_images/span3-sm_800x670/zenith-wellness.jpg",
   },
   {
     caption: "Lazy Basket — qablaşdırma dizaynı",
@@ -945,7 +1085,8 @@ export const workTiles: WorkTile[] = [
     span: 3,
     size: "sm",
     captionGlass: "light",
-    image: "/images/works/DesTech_bento_images/span3-sm_800x670/lazy-basket.jpg",
+    image:
+      "/images/works/DesTech_bento_images/span3-sm_800x670/lazy-basket.jpg",
   },
   {
     caption: "UAFA — veb sayt dizaynı",
@@ -981,31 +1122,45 @@ export const teachersSection = {
   nextLabel: "Növbəti müəllim",
 } as const;
 
+/** Müəllim səhifələri (/muellimler/<slug>) üçün mətnlər. */
+export const teacherPage = {
+  breadcrumbLabel: "Müəllimlər",
+  coursesHeading: "Dərs dediyi kurslar",
+  ctaLabel: "Müraciət et",
+  detailsLabel: "Ətraflı",
+  /** <title>: "<Ad Soyad> — <rol> | DesTech" (≤ 60 simvol; sığmasa şəkilçi düşür). */
+  metaTitle(teacher: Teacher): string {
+    const full = `${teacher.name} — ${teacher.role} | ${site.name}`;
+    return full.length <= 60 ? full : `${teacher.name} — ${teacher.role}`;
+  },
+  /** meta description (≤ 160 simvol): site.ts-dəki rol və proqramlar. */
+  metaDescription(teacher: Teacher, courseTitles: string[]): string {
+    return `${teacher.name} — ${teacher.role}. ${site.name} müəllimi, dərs dediyi kurslar: ${courseTitles.join(", ")}. Bakı, Cəfərov Qardaşları 16.`;
+  },
+} as const;
+
 export const teachers: Teacher[] = [
   {
+    slug: "solmaz-rzayeva",
+    programs: ["qrafik", "uxui"],
+    bio: "Solmaz Rzayeva DesTech-in qurucusudur, 10 ildir qrafik və UX/UI dizayn sahəsində işləyir. Fəlsəfəsi: «Adobe proqramlarını bilən insan yox — kompozisiyanı, tipoqrafiyanı və rəngi əsaslandıra bilən, brief-i oxuyan, problemi həll edən designer yetişdiririk.»",
     name: "Solmaz Rzayeva",
     role: "Qrafik və UX/UI dizayner",
     badge: "Qurucu",
     image: "/images/teacher-solmaz.jpg",
     imageAlt: "Solmaz Rzayeva — qrafik və UX/UI dizayner",
     imagePosition: "50% 22%",
-    /** TODO: real profil linkləri gələndə "#" əvəz olunmalıdır. */
-    links: [
-      { label: "Bē", ariaLabel: "Behance", href: "#" },
-      { label: "Instagram", ariaLabel: "Instagram", href: "#" },
-    ],
   },
   {
+    slug: "resad-ehmed",
+    programs: ["motion"],
+    bio: "Rəşad Əhməd motion dizaynerdir, 10 illik təcrübəsi var. DesTech-də motion dizayn proqramında dərs deyir.",
     name: "Rəşad Əhməd",
     role: "Motion dizayner · 10 il",
     badge: "Motion dizayn",
     image: "/images/teacher-reshad.jpg",
     imageAlt: "Rəşad Əhməd — motion dizayner",
     imagePosition: "50% 30%",
-    links: [
-      { label: "Bē", ariaLabel: "Behance", href: "#" },
-      { label: "Instagram", ariaLabel: "Instagram", href: "#" },
-    ],
   },
 ];
 
@@ -1093,7 +1248,7 @@ export const faqSection = {
   helpCta: { label: "Bizə yaz", href: "#muraciet" },
 } as const;
 
-/** Dəyişəndə `public/llms.txt`-dəki suallar bölməsini də yenilə (əl ilə saxlanılır). */
+/** Dəyişəndə `src/app/llms.txt/route.ts`-dəki suallar bölməsini də yenilə (əl ilə saxlanılır). */
 export const faq: FaqItem[] = [
   {
     number: "01",
@@ -1161,15 +1316,82 @@ export const apply = {
   programOptions: programs.map((p) => ({ id: p.id, label: p.formOption })),
 } as const;
 
+/* ────────────────────────────── Bələdçi (Faza 3) ────────────────────────────── */
+
+/** /beledci və /beledci/<slug> səhifələrinin etiketləri. Yazıların özü `guides.ts`-dədir. */
+export const guidesPage = {
+  /** Breadcrumb və naviqasiyada qısa ad. */
+  breadcrumbLabel: "Bələdçi",
+  metaTitle: "Dizayn və AI bələdçisi | DesTech",
+  metaDescription:
+    "Qrafik dizayn və UX/UI üzrə qısa, praktik bələdçi yazıları: sıfırdan haradan başlamalı, kursu necə seçməli, hansı istiqaməti seçməli. DesTech-dən.",
+  h1: "Dizayn və AI bələdçisi",
+  intro:
+    "Dizayn və süni intellekt öyrənmək istəyənlər üçün qısa və praktik yazılar: haradan başlamalı, hansı istiqaməti seçməli, nəyi necə öyrənməli.",
+  listLabel: "Bütün yazılar",
+  emptyText: "Yazılar tezliklə əlavə olunacaq.",
+  readMore: "Oxu",
+  readingTime: (minutes: number) => `${minutes} dəq oxu`,
+  /** Meta sətirdəki müəllif/nəşriyyat adı. */
+  byline: "DesTech",
+  /** Məqalədəki bloklar. */
+  coursesSection: {
+    label: "Kurslar",
+    heading: "Bu mövzuda DesTech kursları",
+  },
+  otherGuidesSection: {
+    label: "Digər yazılar",
+    heading: "Bunlar da maraqlı ola bilər",
+  },
+  faqSection: {
+    label: "Suallar",
+    headingSoft: "Tez-tez verilən",
+    heading: "suallar",
+  },
+  cta: {
+    text: "Hansı istiqamətin sənə uyğun olduğuna əmin deyilsən? Müraciət et, birlikdə seçək.",
+    label: "Müraciət et",
+    /** Əlaqəli kurs yoxdursa ana səhifədəki forma. */
+    fallbackHref: "/#muraciet",
+  },
+  /** Kurs səhifələrindəki "Faydalı yazılar" bloku. */
+  relatedGuidesSection: {
+    label: "Faydalı yazılar",
+    heading: "Bu mövzuda oxu",
+  },
+  /** Tarix: "16 dekabr 2026". Intl locale datasından asılı deyil. */
+  months: [
+    "yanvar",
+    "fevral",
+    "mart",
+    "aprel",
+    "may",
+    "iyun",
+    "iyul",
+    "avqust",
+    "sentyabr",
+    "oktyabr",
+    "noyabr",
+    "dekabr",
+  ],
+} as const;
+
 /* ────────────────────────────── Footer ────────────────────────────── */
 
 export const footer = {
   tagline: "Designer yetişdirən, designerləri birləşdirən dizayn akademiyası.",
   pageLabel: "(Səhifə)",
   pageLinks: [
-    { label: "Proqramlar", href: "#proqramlar" },
-    { label: "Community", href: "#community" },
-    { label: "Müraciət", href: "#muraciet" },
+    { label: "Proqramlar", href: "/#proqramlar" },
+    ...programs.map((p) => ({
+      label: `${p.title} ${programPage.titleSuffix}`,
+      href: `/${p.slug}`,
+    })),
+    { label: aiCreator.title, href: aiCreator.pagePath },
+    // href routes.ts-dəki `guidesPath` ilə eynidir (routes.ts site.ts-i import edir → dövrəvi asılılıq olmasın deyə literal).
+    { label: guidesPage.breadcrumbLabel, href: "/beledci" },
+    { label: "Community", href: "/#community" },
+    { label: "Müraciət", href: "/#muraciet" },
   ] satisfies NavLink[],
   contactLabel: "(Əlaqə)",
   contactLinks: [
@@ -1196,15 +1418,118 @@ export const aiCreatorDetails = {
     "Marketoloqlar, biznes analitiklər, sahibkarlar, müəllimlər, HR mütəxəssisləri, mühasiblər, dizaynerlər — işini AI ilə sürətləndirmək istəyən hər kəs. Claude artıq hər peşədə lazım olan yeni bacarıqdır.",
   programLabel: "Proqram",
   modules: [
-    { number: "01", role: "Başlanğıc", title: "AI ilə 0-dan tanışlıq", description: "Claude ilə işləmək, düzgün tapşırıq (prompt) yazmaq, NotebookLM ilə araşdırma və brief hazırlamaq" },
-    { number: "02", role: "Fotoqraf", title: "Şəkil yaratmaq", description: "Text-to-image və image-to-image, referansla işləmək, kadr və işıq seçimi, şəkli redaktə etmək" },
-    { number: "03", role: "Poster dizayneri", title: "Poster və sosial media vizualları", description: "Yaratdığın vizualdan afişa, banner və karusel yığmaq, brend rənglərini qorumaq" },
-    { number: "04", role: "Video operator", title: "Video yaratmaq", description: "Image-to-video, ssenari və storyboard, kamera hərəkəti, kliplər arasında tutarlılıq" },
-    { number: "05", role: "Səs rejissoru", title: "Səsləndirmə", description: "AI səs və dublaj, videoya səs, musiqi və effekt əlavə etmək" },
-    { number: "06", role: "Montajçı", title: "AI ilə montaj", description: "Kəsim, ritm, subtitr, kinetik tipoqrafiya, 15 və 30 saniyəlik reklam çarxı" },
-    { number: "07", role: "Developer", title: "Öz app-ın və landing-in", description: "Claude ilə kod bilmədən landing səhifəsi və sadə app qurmaq, onu internetə çıxarmaq" },
-    { number: "08", role: "Avtomatlaşdırıcı", title: "Claude ilə avtomatlaşdırma", description: "Təkrarlanan işləri Claude-a həvalə etmək: hesabat, yazışma, sənəd və məlumat emalı" },
+    {
+      number: "01",
+      role: "Başlanğıc",
+      title: "AI ilə 0-dan tanışlıq",
+      description:
+        "Claude ilə işləmək, düzgün tapşırıq (prompt) yazmaq, NotebookLM ilə araşdırma və brief hazırlamaq",
+    },
+    {
+      number: "02",
+      role: "Fotoqraf",
+      title: "Şəkil yaratmaq",
+      description:
+        "Text-to-image və image-to-image, referansla işləmək, kadr və işıq seçimi, şəkli redaktə etmək",
+    },
+    {
+      number: "03",
+      role: "Poster dizayneri",
+      title: "Poster və sosial media vizualları",
+      description:
+        "Yaratdığın vizualdan afişa, banner və karusel yığmaq, brend rənglərini qorumaq",
+    },
+    {
+      number: "04",
+      role: "Video operator",
+      title: "Video yaratmaq",
+      description:
+        "Image-to-video, ssenari və storyboard, kamera hərəkəti, kliplər arasında tutarlılıq",
+    },
+    {
+      number: "05",
+      role: "Səs rejissoru",
+      title: "Səsləndirmə",
+      description:
+        "AI səs və dublaj, videoya səs, musiqi və effekt əlavə etmək",
+    },
+    {
+      number: "06",
+      role: "Montajçı",
+      title: "AI ilə montaj",
+      description:
+        "Kəsim, ritm, subtitr, kinetik tipoqrafiya, 15 və 30 saniyəlik reklam çarxı",
+    },
+    {
+      number: "07",
+      role: "Developer",
+      title: "Öz app-ın və landing-in",
+      description:
+        "Claude ilə kod bilmədən landing səhifəsi və sadə app qurmaq, onu internetə çıxarmaq",
+    },
+    {
+      number: "08",
+      role: "Avtomatlaşdırıcı",
+      title: "Claude ilə avtomatlaşdırma",
+      description:
+        "Təkrarlanan işləri Claude-a həvalə etmək: hesabat, yazışma, sənəd və məlumat emalı",
+    },
   ],
   footerNote: "Claude abunəliyi bizdən hədiyyə",
   footerCta: "Qeydiyyata keç",
+} as const;
+
+/**
+ * `/ai-creator` səhifəsinin mətnləri. Faktlar yuxarıdakı `aiCreator`,
+ * `aiCreatorDetails` və `contact`-dan gəlir — burada yeni fakt yoxdur.
+ * `{price}` → `AI_CREATOR_PRICE_AZN`, `{address}` → `contact.address`.
+ */
+export const aiCreatorPage = {
+  metaTitle: "AI Creator — süni intellekt kursu Bakıda, 2 ay | DesTech",
+  metaDescription:
+    "AI Creator: 2 ay, 16 dərs + 8 LAB, online və offline. Kod, dizayn və AI təcrübəsi lazım deyil. Ayda {price} ₼. Bakı, Cəfərov Qardaşları 16.",
+  h1: "AI Creator — süni intellekt kursu",
+  heroCta: "Qeydiyyata keç",
+  /** Hero meta sətri: `aiCreator.summary.durationValue` + `aiCreator.meta`. */
+  metaLabel: "Kursun məlumatları",
+  answerLabel: "Qısa cavab",
+  /** Hərfi faktlar: müddət, format, kimlər üçün, qiymət, ünvan. */
+  answerText:
+    "AI Creator — Bakıda keçirilən 2 aylıq süni intellekt kursudur: 16 dərs və 8 LAB, online və ya offline formatda (ünvan: {address}). Kursda Claude və AI alətləri ilə şəkil, video, səs, poster, sayt və avtomatlaşdırma yaratmağı öyrənirsən; kurs hər kəs üçündür, kod, dizayn və ya AI təcrübəsi lazım deyil. Qiymət ayda {price} ₼-dır, ödəniş hər ay ayrıca edilir.",
+  modulesHeading: "8 modul, 8 rol",
+  priceLabel: "Aylıq qiymət",
+  aiPlan: {
+    heading: "Peşən üçün AI planı",
+    text: "Hazırda nə işlə məşğul olduğunu yaz — Claude ilə hansı işləri avtomatlaşdıra biləcəyini gör.",
+    cta: "AI planını yoxla",
+    href: "/ai-plan",
+  },
+  faqHeading: "AI Creator haqqında suallar",
+  faq: [
+    {
+      question: "AI Creator kursu neçə ay davam edir?",
+      answer:
+        "Kurs 2 ay (8 həftə) davam edir: 16 dərs və 8 LAB. Dərslər həftədə 2 dəfə keçirilir və hər həftə bir LAB var.",
+    },
+    {
+      question: "AI Creator kursunun qiyməti nə qədərdir?",
+      answer: "Qiymət ayda {price} ₼-dır. Ödəniş hər ay ayrıca edilir.",
+    },
+    {
+      question: "AI Creator dərsləri online, yoxsa offline keçir?",
+      answer:
+        "Online və offline formatda keçir. Offline ünvan: {address}.",
+    },
+    {
+      question: "AI Creator üçün kod, dizayn və ya AI təcrübəsi lazımdırmı?",
+      answer:
+        "Xeyr. Kurs 0-dan öyrədir: kod, dizayn və ya AI təcrübəsi lazım deyil. Marketoloqlar, sahibkarlar, müəllimlər, mühasiblər, dizaynerlər — işini AI ilə sürətləndirmək istəyən hər kəs qatıla bilər.",
+    },
+    {
+      question: "AI Creator kursuna Claude abunəliyi daxildirmi?",
+      answer: "Claude abunəliyi bizdən hədiyyədir.",
+    },
+  ],
+  registerLabel: "Qeydiyyat",
+  homeLink: "Ana səhifəyə qayıt",
 } as const;

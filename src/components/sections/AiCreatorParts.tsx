@@ -1,4 +1,4 @@
-import { aiCreator } from "@/content/site";
+import { aiCreator, pageChrome } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 /**
@@ -9,19 +9,6 @@ import { cn } from "@/lib/cn";
  * Breakpoint-lər referansdakı kimi 960px və 860px-dir (Tailwind-in 768/1024
  * default-ları deyil) — dizayn dəyişməsin deyə `min-[960px]:` şəklində yazılır.
  */
-
-/** Küncdəki lime ulduz. */
-export function Spark({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 100 100"
-      className={cn("fill-lime pointer-events-none absolute", className)}
-    >
-      <path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" />
-    </svg>
-  );
-}
 
 /** "● Qeydiyyat açıqdır" */
 export function StatusPill({ children }: { children: string }) {
@@ -101,7 +88,7 @@ export function PriceRow({ price, size, tone }: PriceProps) {
           dark ? "text-white/80" : "text-web-text-muted",
         )}
       >
-        /ay
+        {pageChrome.perMonth}
       </small>
     </div>
   );

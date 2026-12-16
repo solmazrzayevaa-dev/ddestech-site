@@ -1,21 +1,21 @@
-"use client";
-
-import { useState } from "react";
-import { Button, Container, Panel, Pill, SectionLabel } from "@/components/ui";
-import { programs, programsSection, type Program } from "@/content/site";
+import Link from "next/link";
+import { Container, Icons, Panel, Pill, SectionLabel } from "@/components/ui";
+import { programs, programsSection } from "@/content/site";
 import { cn } from "@/lib/cn";
-import { ProgramDrawer } from "./ProgramDrawer";
+import { programPath } from "@/lib/routes";
 import { ProgramVisual, tileBackground } from "./ProgramVisual";
 import { bgClass, textClass } from "./programColors";
 
 /**
  * Proqramlar bölməsi — 3 kart, hər birində 3D + şüşə vizual.
- * "Ətraflı" düyməsi eyni səhifədə sağdan drawer açır (URL dəyişmir).
+ * "Ətraflı" linki kursun öz səhifəsinə aparır (Faza 2).
  * Referans: design/landing-reference.html → `<section id="proqramlar">`.
  */
-export function Programs() {
-  const [active, setActive] = useState<Program | null>(null);
+/** Button (glass, sm, arrow) ilə eyni görünüş — next/link üçün. */
+const buttonClasses =
+  "group glass text-ink rounded-pill inline-flex h-11 items-center gap-3 pr-1.5 pl-4 text-web-small font-semibold whitespace-nowrap no-underline transition-colors";
 
+export function Programs() {
   return (
     <>
       <Panel
@@ -83,17 +83,22 @@ export function Programs() {
                 >
                   <ProgramVisual id={program.id} />
 
-                  <Button
-                    variant="glass"
-                    size="sm"
-                    arrow
-                    onClick={() => setActive(program)}
-                    aria-haspopup="dialog"
-                    className="absolute bottom-2.5 left-2.5 z-3"
+                  <Link
+                    href={programPath(program)}
+                    className={cn(
+                      buttonClasses,
+                      "absolute bottom-2.5 left-2.5 z-3",
+                    )}
                   >
                     <span className="sr-only">{program.title} — </span>
                     {programsSection.detailsLabel}
-                  </Button>
+                    <span
+                      aria-hidden="true"
+                      className="bg-ink text-paper rounded-pill inline-flex size-8 items-center justify-center transition-transform duration-300 group-hover:-rotate-45"
+                    >
+                      <Icons.ArrowRight size={14} />
+                    </span>
+                  </Link>
 
                   <Pill
                     variant={program.id === "uxui" ? "surface" : "ink"}
@@ -107,8 +112,6 @@ export function Programs() {
           </div>
         </Container>
       </Panel>
-
-      <ProgramDrawer program={active} onClose={() => setActive(null)} />
     </>
   );
 }
