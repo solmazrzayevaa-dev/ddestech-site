@@ -245,17 +245,21 @@ export function ProgramDrawer({ program, onClose }: Props) {
 
         {/* ── Sticky altlıq ── */}
         <div className="border-web-border sticky bottom-0 mt-auto flex flex-wrap items-center justify-between gap-3 border-t bg-[rgba(244,242,238,0.9)] px-[clamp(16px,3vw,28px)] py-3.5 backdrop-blur-[14px]">
-          <div>
-            <div className="text-web-text-muted text-xs font-semibold">
-              {L.nextGroup}
+          {program.next && (
+            <div>
+              <div className="text-web-text-muted text-xs font-semibold">
+                {L.nextGroup}
+              </div>
+              <div className="font-display text-lg font-semibold">
+                {program.next}
+              </div>
             </div>
-            <div className="font-display text-lg font-semibold">
-              {program.next}
-            </div>
+          )}
+          <div className="ml-auto">
+            <Button onClick={applyToProgram} arrow>
+              {L.apply}
+            </Button>
           </div>
-          <Button onClick={applyToProgram} arrow>
-            {L.apply}
-          </Button>
         </div>
       </div>
     </div>

@@ -3,7 +3,7 @@
  * Mənbə: design/landing-reference.html. Mətnlər dəyişdirilməyib.
  *
  * Komponentlərə mətn yazma — hər şey buradan oxunur (CLAUDE.md → Kod qaydaları).
- * Köşəli mötərizədəki yerlər ([TARİX], [Saat] · [Məkan], [Tələbə adı], …)
+ * Köşəli mötərizədəki yerlər ([Saat] · [Məkan], [Tələbə adı], …)
  * referansdakı doldurulmamış sahələrdir — launch-dan əvvəl əvəz olunmalıdır.
  */
 
@@ -78,8 +78,8 @@ export interface Program {
   payment: string;
   /** "8 modul" — tədris planı başlığının sağında. */
   moduleCount: string;
-  /** Növbəti qrupun başlama tarixi (sticky altlıqda). */
-  next: string;
+  /** Növbəti qrupun başlama tarixi (sticky altlıqda). Könüllü — boşdursa göstərilmir. */
+  next?: string;
   audience: ProgramAudience[];
   outcomes: string[];
   modules: ProgramModule[];
@@ -220,7 +220,8 @@ export const hero = {
     badge: "4 ay",
     program: "Qrafik dizayn",
     startLabel: "Başlanğıc",
-    startDate: "01 noyabr",
+    /** Könüllü: tarix yazılanda Başlanğıc sətri görünür. */
+    startDate: undefined as string | undefined,
     cta: { label: "Yerini ayır", href: "#muraciet" },
   },
 } as const;
@@ -317,7 +318,6 @@ export const aiCreator = {
       description: "Bakı, Cəfərov Qardaşları 16",
       numeric: false,
     },
-    { value: "20.11", description: "Son qeydiyyat tarixi", numeric: true },
   ],
 
   audienceLabel: "(01) Kimlər üçündür",
@@ -544,7 +544,6 @@ export const programs: Program[] = [
     format: "Onlayn · Oflayn",
     payment: "250 ₼ / ay",
     moduleCount: "8 modul",
-    next: "01 noyabr",
     audience: [
       {
         title: "Sıfırdan başlayanlar",
@@ -653,8 +652,6 @@ export const programs: Program[] = [
     format: "Onlayn · Oflayn",
     payment: "250 ₼ / ay",
     moduleCount: "8 modul",
-    /** TODO: tarix təsdiqlənəndə əvəz et. */
-    next: "[TARİX]",
     audience: [
       {
         title: "Qrafik dizaynerlər",
@@ -759,8 +756,6 @@ export const programs: Program[] = [
     format: "Onlayn · Oflayn",
     payment: "250 ₼ / ay",
     moduleCount: "8 modul",
-    /** TODO: tarix təsdiqlənəndə əvəz et. */
-    next: "[TARİX]",
     audience: [
       {
         title: "Sıfırdan başlayanlar",
@@ -1145,7 +1140,8 @@ export const apply = {
   label: "(09) Müraciət",
   headingSoft: "Növbəti qrupda",
   heading: "yerini ayır",
-  statusPill: "Qrafik dizayn · 01 noyabr",
+  /** Könüllü: dəyər yazılanda status pill görünür (məs. "Qrafik dizayn · <tarix>"). */
+  statusPill: undefined as string | undefined,
   text: "Formu doldur — proqram, cədvəl və format barədə səninlə əlaqə saxlayaq.",
   whatsappCta: { label: "WhatsApp", href: contact.whatsapp },
   instagramCta: { label: "Instagram", href: contact.instagram },

@@ -119,9 +119,11 @@ export function Apply() {
             {apply.heading}
           </h2>
 
-          <Pill variant="translucent" dot className="self-start">
-            {apply.statusPill}
-          </Pill>
+          {apply.statusPill && (
+            <Pill variant="translucent" dot className="self-start">
+              {apply.statusPill}
+            </Pill>
+          )}
 
           <p className="m-0 max-w-[420px] text-[clamp(17px,1.4vw,19px)] leading-[1.55] font-medium">
             {apply.text}

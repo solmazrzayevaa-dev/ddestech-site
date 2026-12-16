@@ -48,4 +48,4 @@ DesTech Academy (Bakı) üçün tək səhifəlik marketing saytı. Məqsəd: pro
 - Tələbə işləri şəkilləri (gələcək) — hələlik plitələr placeholder.
 - Rəylər nümunədir ("Nümunə mətn" nişanı) — launch-dan əvvəl real rəylərlə əvəz olunmalıdır.
 - Şirkət loqoları (SVG) — hələlik mətn.
-- Motion və UX/UI növbəti qrup tarixləri.
+- Başlama və qeydiyyat tarixləri `site.ts`-də könüllü sahələrdir (`hero.nextGroup.startDate`, `programs[].next`, `apply.statusPill`); yalnız doldurulanda saytda görünür.
