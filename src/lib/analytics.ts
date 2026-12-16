@@ -30,12 +30,13 @@ export function contactChannelFromHref(href: string): ContactChannel | null {
 }
 
 /** Müraciət uğurla göndəriləndə — GA4 `generate_lead` + Meta `Lead`. */
-export function trackLead(program?: string): void {
+export function trackLead(program?: string, heardFrom?: string): void {
   if (typeof window === "undefined") return;
 
   window.gtag?.("event", "generate_lead", {
     form_name: "muraciet",
     program: program || undefined,
+    heard_from: heardFrom || undefined,
   });
 
   window.fbq?.("track", "Lead", {

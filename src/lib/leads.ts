@@ -1,4 +1,9 @@
 import { programs } from "@/content/site";
+import {
+  normalizeHeardFrom,
+  normalizeLandingPath,
+  normalizeReferrerHost,
+} from "@/lib/leadSource";
 
 /**
  * Müraciət formunun validasiyası və normallaşdırması.
@@ -14,6 +19,10 @@ export type LeadInput = {
   utm_source: string;
   utm_medium: string;
   utm_campaign: string;
+  /** Yeni sütunlar (0003_lead_source.sql) — SQL işləməyibsə insert-dən çıxarılır. */
+  heard_from: string;
+  referrer_host: string;
+  landing_path: string;
 };
 
 export type FieldErrors = Partial<Record<"name" | "phone" | "email", string>>;
@@ -21,7 +30,7 @@ export type FieldErrors = Partial<Record<"name" | "phone" | "email", string>>;
 /** Formun geri qaytarılan dəyərləri — bax: `FormState.values`. */
 export type LeadValues = Pick<
   LeadInput,
-  "name" | "phone" | "email" | "program" | "message"
+  "name" | "phone" | "email" | "program" | "message" | "heard_from"
 >;
 
 export const emptyValues: LeadValues = {
@@ -30,6 +39,7 @@ export const emptyValues: LeadValues = {
   email: "",
   program: "",
   message: "",
+  heard_from: "",
 };
 
 /** Server Action-ın forma qaytardığı nəticə. */
@@ -115,6 +125,9 @@ export function validateLead(formData: FormData): {
       utm_source: read("utm_source").slice(0, 120),
       utm_medium: read("utm_medium").slice(0, 120),
       utm_campaign: read("utm_campaign").slice(0, 120),
+      heard_from: normalizeHeardFrom(read("heard_from")),
+      referrer_host: normalizeReferrerHost(read("referrer_host")),
+      landing_path: normalizeLandingPath(read("landing_path")),
     },
   };
 }

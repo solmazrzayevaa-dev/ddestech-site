@@ -358,4 +358,241 @@ export const guides: Guide[] = [
     ],
     relatedCourses: ["uxui", "qrafik", "motion"],
   },
+  {
+    slug: "suni-intellekti-iste-istifade-etmek",
+    title: "Süni intellekt işdə: haradan başlamalı?",
+    description:
+      "Süni intellekt işdə necə istifadə olunur? Hansı tapşırıqdan başlamaq, aydın prompt yazmaq, nəticəni yoxlamaq və məlumatı qorumaq — praktik bələdçi.",
+    lead:
+      "Süni intellekt işdə ən çox kiçik, təkrarlanan tapşırıqlarda kömək edir: məktub qaralaması, sənədin xülasəsi, ideya siyahısı, cədvəldəki rəqəmlərin izahı. Belə bir tapşırıq seç, AI-a kontekst, məqsəd və istədiyin formatı aydın yaz, nəticəni həmişə özün yoxla və məxfi məlumatı ona vermə. Bunun üçün kod və ya dizayn bilmək lazım deyil.",
+    datePublished: "2026-12-16",
+    dateModified: "2026-12-16",
+    readingMinutes: 6,
+    sections: [
+      {
+        heading: "Birinci addım: təkrarlanan tapşırıqları tapmaq",
+        paragraphs: [
+          "AI-dan istifadəyə «hər şeyi avtomatlaşdıracağam» fikri ilə başlamaq adətən yorğunluqla bitir. Daha yaxşı yol bir həftə öz işinə kənardan baxmaqdır: hansı tapşırıqlar hər dəfə eyni qaydada təkrarlanır, hansılar çox vaxt aparır, amma az düşünmə tələb edir? Ən yaxşı namizədlər məhz bunlardır.",
+          "Siyahıdan bir-iki tapşırıq seç və yalnız onlarla başla. Peşədən asılı olaraq nümunələr belə ola bilər:",
+        ],
+        list: [
+          "Marketoloq — kampaniya ideyaları, post mətnlərinin variantları, müştəri rəylərinin mövzulara görə qruplaşdırılması.",
+          "Analitik — hesabatın ilk qaralaması, nəticələrin sadə dillə izahı, cədvəl düsturlarının və sorğuların izahı.",
+          "Biznes sahibi — müştəri suallarına cavab şablonları, təklif mətni, iclas qeydlərindən tapşırıq siyahısı.",
+          "Müəllim — dərs planının qaralaması, tapşırıq variantları, mövzunun müxtəlif səviyyələr üçün sadələşdirilməsi.",
+          "HR mütəxəssisi — vakansiya mətni, müsahibə sualları, daxili elan və təlimat qaralamaları.",
+          "Mühasib — məktub və izahat mətnləri, prosedurların təsviri, cədvəldə hesablamanın necə qurulacağına dair izah.",
+        ],
+      },
+      {
+        heading: "Aydın prompt yazmaq: kontekst, məqsəd, format, nümunə",
+        paragraphs: [
+          "Prompt AI-a verdiyin tapşırıqdır və nəticənin keyfiyyəti çox vaxt onun aydınlığından asılıdır. «Mənə məktub yaz» qısa tapşırıqdır, amma AI kimə yazdığını, hansı tonda yazmalı olduğunu və mətnin nə qədər uzun olmalı olduğunu bilmir. Boşluqları isə təxminlə doldurur.",
+          "Müqayisə et: «Kiçik bir kafenin sahibiyəm. Daimi müştərilərə iş saatlarının dəyişdiyini bildirən qısa mesaj lazımdır. Ton səmimi olsun, üç cümlədən uzun olmasın, yeni saatlar sonda ayrıca sətirdə yazılsın.» İlk cavab tam uyğun deyilsə, yenidən başlama: nəyi dəyişmək lazım olduğunu yaz və söhbəti davam etdir.",
+          "Yaxşı prompt yeni işçiyə tapşırıq izah etməyə bənzəyir. Onda adətən dörd hissə olur:",
+        ],
+        list: [
+          "Kontekst — sən kimsən, kimin üçün yazırsan, vəziyyət nədir.",
+          "Məqsəd — nəticə nə etməlidir: məlumat vermək, razı salmaq, qərar üçün variantları müqayisə etmək.",
+          "Format — uzunluq, struktur və ton: üç bənd, bir abzas, cədvəl, rəsmi və ya səmimi dil.",
+          "Nümunə — bəyəndiyin mətn və ya əvvəlki işin. Bir nümunə uzun izahdan daha tez başa salır.",
+        ],
+        listOrdered: true,
+      },
+      {
+        heading: "Araşdırma və xülasə: öz mənbənlə işləmək",
+        paragraphs: [
+          "AI uzun sənədi qısaltmaqda, mürəkkəb mövzunu sadə dillə izah etməkdə və bir neçə mətni müqayisə etməkdə faydalıdır. Ən etibarlı nəticəni AI-a öz mənbəni verəndə alırsan: hesabatı, təlimatı, iclas qeydini. Bu halda ondan yalnız həmin sənədə əsaslanmasını və vacib fikirlərin sənədin hansı hissəsindən gəldiyini göstərməsini istə.",
+          "Araşdırma üçün ayrıca alətlər də var, məsələn, NotebookLM. Amma iş prinsipi eynidir: mənbəni sən seçirsən, nəticəni sən yoxlayırsan.",
+          "AI-ın mənbəsiz, «yaddaşdan» verdiyi cavablar köhnəlmiş və ya səhv ola bilər. Tarixlər, rəqəmlər, qanun və qaydalar, adlar və sitatlar üzərində xüsusilə diqqətli ol. AI səhv fikri də inamlı tonda deyə bilər, ona görə inamlı ton doğruluq əlaməti deyil.",
+        ],
+      },
+      {
+        heading: "Mətn və vizual qaralamaları: ilk variant AI-dan, son söz səndən",
+        paragraphs: [
+          "AI boş vərəq problemini yaxşı həll edir. Elan, məktub, təqdimat planı, sosial media postu, vakansiya mətni — ilk qaralamanı bir neçə dəqiqəyə almaq olar. Amma qaralama hazır mətn deyil. Onu öz üslubuna uyğunlaşdır, artıq sözləri at, faktları yoxla və mətnin həqiqətən sənin fikrini ifadə etdiyinə əmin ol.",
+          "Bir yox, bir neçə variant istə: fərqli ton, fərqli uzunluq, fərqli giriş. Variantları müqayisə etdikcə nə istədiyini daha aydın görürsən.",
+          "Vizuallarda da eyni qayda işləyir. Təqdimat üçün illüstrasiya, post üçün şəkil və ya sadə poster qaralaması yarada bilərsən. Burada iki məqama diqqət et. Birincisi, yaradılan şəkildə başqasının loqosu, tanınan personaj və ya real insanın üzü olmamalıdır. İkincisi, vizualın oxunaqlı və brendə uyğun olub-olmadığına insan qərar verir. Şəkil yaratmaq asandır, yaxşı kompozisiya və tipoqrafiya isə dizayn biliyi tələb edir.",
+        ],
+      },
+      {
+        heading: "Sadə avtomatlaşdırma: təkrarı şablona çevirmək",
+        paragraphs: [
+          "Bir tapşırığı AI ilə bir neçə dəfə uğurla edəndən sonra onu şablona çevir. İşləyən promptu yadda saxla, dəyişən hissələrini (ad, tarix, mövzu) mötərizədə qeyd et və növbəti dəfə yalnız onları dəyiş. Bu, ən sadə və ən faydalı avtomatlaşdırmadır.",
+          "Növbəti pillə addımları birləşdirməkdir: iclas qeydindən xülasə, xülasədən tapşırıq siyahısı, siyahıdan komandaya məktub. Daha irəli getmək istəyəndə AI ilə sadə skript və ya iş axını da qurmaq olar. Hansı səviyyədə olsan da, kiçik başla və bu qaydalara əməl et:",
+        ],
+        list: [
+          "Avtomatlaşdırmanı tam etibar etməzdən əvvəl bir neçə dəfə əl ilə yoxla.",
+          "Kənara gedən hər şeydən əvvəl (müştəriyə məktub, rəsmi sənəd, ödənişlə bağlı iş) insan yoxlaması saxla.",
+          "Nəyin avtomatik işlədiyini yaz ki, komandada hamı bilsin.",
+          "Prosesi artıq heç kim başa düşmürsə, onu sadələşdir.",
+        ],
+      },
+      {
+        heading: "Nəticəni yoxlamaq və məlumatı qorumaq",
+        paragraphs: [
+          "AI-ın verdiyi nəticəyə görə məsuliyyəti yenə sən daşıyırsan. Ona görə hər cavabı yeni işçinin qaralaması kimi oxu: faydalıdır, amma yoxlanılmalıdır.",
+          "Məlumat məsələsi ayrıca diqqət tələb edir. AI alətinə yazdığın mətn adətən sənin kompüterində qalmır, alətin serverlərinə göndərilir. Şirkətin hansı alətlərə icazə verdiyini və hansı məlumatı paylaşmağa icazə olduğunu əvvəlcədən öyrən. Gündəlik iş üçün bu qaydalar kifayətdir:",
+        ],
+        list: [
+          "Rəqəmləri, tarixləri, adları və sitatları ilkin mənbə ilə tutuşdur.",
+          "Hesablamaları ayrıca yoxla, xüsusilə maliyyə və hesabat işlərində.",
+          "Müştərilərin, işçilərin və tələbələrin şəxsi məlumatlarını, müqavilələri, parolları və məxfi sənədləri AI-a yazma.",
+          "Nümunə lazımdırsa, adları və rəqəmləri şərti məlumatla əvəz et.",
+          "Rəsmi və ya ictimai materialda AI-ın rolu oxucu üçün önəmlidirsə, bunu açıq bildir.",
+        ],
+      },
+      {
+        heading: "Vərdiş qurmaq və növbəti addım",
+        link: { label: "AI Creator: 2 ay, təcrübə tələb olunmur", course: "ai-creator" },
+        paragraphs: [
+          "AI ilə işləmək bir dəfə öyrənilib bitən bilik deyil, vərdişdir. Alətlər tez dəyişir, amma əsas bacarıqlar qalır: tapşırığı aydın izah etmək, nəticəni tənqidi oxumaq və harada AI-a ehtiyac olmadığını bilmək. İnsan mühakiməsi isə heç bir mərhələdə kənarda qalmır.",
+          "Vərdiş üçün sadə qayda: hər gün bir kiçik tapşırığı AI ilə et və nəticəni öz əlinlə etdiyin işlə müqayisə et. Həftənin sonunda nəyin vaxt qazandırdığını, nəyin isə əlavə yoxlama tələb etdiyini qeyd et. Uğurlu promptları bir sənəddə topla: bir neçə həftədən sonra bu sənəd sənin şəxsi prompt kitabxanana çevriləcək.",
+          "Strukturlu yol istəyirsənsə, DesTech-in AI Creator proqramı məhz bunun üçündür: 2 ay, 16 dərs və 8 LAB, kod, dizayn və ya AI təcrübəsi tələb olunmur. 8 modul Claude, prompt və NotebookLM ilə araşdırmadan başlayır, şəkil, poster və sosial media vizualları, video, səsləndirmə və montajdan keçib Claude ilə landing səhifə, sadə tətbiq və avtomatlaşdırmaya qədər gedir. Dərslər həftədə 2 dəfə, hər biri 2 saat, onlayn və ya əyani keçir, ödəniş ayda 120 ₼-dir, Claude abunəliyi isə hədiyyə verilir. Hansı tapşırıqdan başlayacağını hələ bilmirsənsə, saytdakı «Peşən üçün AI planı» səhifəsinə də bax.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Süni intellektdən işdə istifadə etmək üçün texniki bilik lazımdır?",
+        answer:
+          "Yox. Gündəlik istifadə üçün kod və ya xüsusi texniki bilik lazım deyil. Əsas bacarıq tapşırığı aydın yazmaq və nəticəni tənqidi yoxlamaqdır.",
+      },
+      {
+        question: "İş sənədlərini AI alətinə vermək təhlükəsizdirmi?",
+        answer:
+          "Bu, alətdən və şirkətinin qaydalarından asılıdır. Ümumi qayda: şəxsi məlumatları, müştəri məlumatlarını, müqavilələri və məxfi sənədləri yazma. Lazım olanda adları və rəqəmləri şərti məlumatla əvəz et və yalnız şirkətin icazə verdiyi alətlərdən istifadə et.",
+      },
+      {
+        question: "AI-ın cavabına nə qədər etibar etmək olar?",
+        answer:
+          "Qaralama və ideya üçün çox faydalıdır, amma son mənbə kimi yox. AI səhv faktı da inamlı tonda deyə bilər. Rəqəmləri, tarixləri, adları və sitatları həmişə ilkin mənbədən yoxla.",
+      },
+      {
+        question: "Hansı AI alətindən başlamaq lazımdır?",
+        answer:
+          "Başlamaq üçün bir ümumi köməkçi alət, məsələn, Claude kifayətdir. Alətləri tez-tez dəyişməkdən daha vacibi birində tapşırıq vermək və nəticəni yoxlamaq vərdişi qurmaqdır; bu bacarıq başqa alətlərə də keçir.",
+      },
+    ],
+    relatedCourses: ["ai-creator"],
+  },
+  {
+    slug: "ai-ile-sosial-media-vizuali",
+    title: "AI ilə sosial media vizualı: addım-addım",
+    description:
+      "AI ilə sosial media vizualı necə hazırlanır? Brif, referans, şəkil yaratmaq, tipoqrafiya, kompozisiya, formatlar və son yoxlama — addım-addım.",
+    lead:
+      "AI ilə sosial media vizualı hazırlamaq şəkil yaratmaqdan yox, brifdən başlayır: vizual kimə, nəyi və hansı məqsədlə deməlidir. Sonra referans topla, şəkli aydın təsvirlə yarat, ən uyğun variantı seç, mətni, kompozisiyanı və brend rənglərini isə özün qur. Nəticənin keyfiyyətini AI yox, dizayn əsasları və son yoxlama həll edir.",
+    datePublished: "2026-12-16",
+    dateModified: "2026-12-16",
+    readingMinutes: 6,
+    sections: [
+      {
+        heading: "Brif: vizual nə etməlidir?",
+        paragraphs: [
+          "Gözəl şəkil hələ işləyən post deyil. İnsan lentdə vizuala bir anlıq baxır və həmin an vizual bir fikri çatdırmalıdır. Ona görə AI alətini açmazdan əvvəl qısa brif yaz, özün üçün olsa belə.",
+          "Brif bir neçə sətir ola bilər, amma bu suallara cavab verməlidir:",
+        ],
+        list: [
+          "Məqsəd: elan, satış, maarifləndirmə, tədbirə dəvət, yoxsa brendin tanınması?",
+          "Auditoriya: kim baxacaq və onu nə maraqlandırır?",
+          "Əsas mesaj: bir cümlə ilə nə demək istəyirsən?",
+          "Hərəkət: izləyici nə etməlidir — yazmaq, qeydiyyatdan keçmək, postu saxlamaq?",
+          "Format: lent postu, story, karusel; tək vizual, yoxsa seriya?",
+          "Məhdudiyyətlər: brend rəngləri, şriftlər, loqo, vizualda mütləq yer almalı olan mətn.",
+        ],
+      },
+      {
+        heading: "Referanslar və vizual istiqamət",
+        paragraphs: [
+          "Referans həm sənə, həm də AI-a istiqamət verir. Bəyəndiyin postları, fotoları, rəng birləşmələrini və tipoqrafiya nümunələrini bir yerə topla, sonra hər birində nəyi bəyəndiyini konkret yaz: işıq, rəng, çəkiliş bucağı, boş sahə, mətnin yeri. «Bu xoşuma gəlir» yox, «yumşaq gün işığı, sakit bej fon, obyekt mərkəzdə yox, solda» — belə qeydlər sonra təsvir yazmağı xeyli asanlaşdırır.",
+          "Referans kopyalamaq üçün deyil. Başqasının işini, tanınan personajı, real brendin üslubunu və ya konkret rəssamın manerasını təkrarlamağa çalışma: bu həm etik deyil, həm də müəllif hüququ baxımından risklidir. Referansdan ideyanı və prinsipi götür, nəticəni öz brendinin dilində qur.",
+          "Brendin varsa, onun əsas elementlərini əvvəlcədən hazırla: rəng kodları, şriftlər, loqonun düzgün versiyası. Bunlar AI-ın yox, sənin nəzarətində qalmalıdır.",
+        ],
+      },
+      {
+        heading: "Şəkil yaratmaq və variant seçmək",
+        paragraphs: [
+          "Şəkil üçün prompt da mətn promptu kimi işləyir: nə qədər konkret olsa, nəticəni bir o qədər idarə edə bilirsən. «Gözəl kofe şəkli» əvəzinə səhnəni təsvir et: «açıq bej fonda ağ keramik fincanda kofe, yumşaq səhər işığı, bir az yuxarıdan çəkiliş, kadrın sağ yarısı boş, sakit, minimalist əhval». Yaxşı təsvirdə adətən mövzu, mühit və fon, işıq və əhval, kompozisiya (bucaq, plan, boş sahənin yeri), rəng palitrası və üslub (foto, illüstrasiya, 3D) olur.",
+          "Bir mühüm qayda: mətn üçün yeri əvvəlcədən planla, amma mətni şəklin içinə AI ilə yazdırma. Başlığı və digər yazıları sonra dizayn proqramında özün əlavə et. Belə olanda şrift, ölçü və hərflər tam sənin nəzarətində olur, mətni dəyişmək də asan olur.",
+          "Bir dəfəyə mükəmməl nəticə gözləmə: bir neçə variant yarat, ən uyğununu seç və redaktə etməyə hazır ol. Kadrı formata uyğun kəs, rəngləri brend palitrasına yaxınlaşdır, artıq detalları təmizlə. Uğurlu promptları yadda saxla: seriya hazırlayanda onlara qayıdacaqsan. Variantları «vay» effektinə görə yox, brifə görə qiymətləndir:",
+        ],
+        list: [
+          "Şəkil əsas mesajı dəstəkləyirmi?",
+          "Mətn üçün kifayət qədər sakit sahə qalıbmı?",
+          "Rənglər brendin rəngləri ilə uyğun gəlirmi?",
+          "Telefonda, kiçik ölçüdə də aydın görünürmü?",
+        ],
+      },
+      {
+        heading: "Tipoqrafiya və kompozisiya: keyfiyyəti əsaslar həll edir",
+        paragraphs: [
+          "AI ilə hazırlanan vizual ən çox bu mərhələdə zəifləyir: şəkil təsirlidir, amma mətn təsadüfi yerləşdirilib, şriftlər qarışıb, mesaj itib. Halbuki postun oxunub-oxunmaması əsasən tipoqrafiya və kompozisiyadan asılıdır. Bu qərarları AI-a buraxma, onları şüurlu ver:",
+        ],
+        list: [
+          "İyerarxiya — bir əsas mesaj seç və onu ən böyük et. Hər şey vacibdirsə, heç nə vacib görünmür.",
+          "Şriftlər — bir, ən çoxu iki şrift ailəsi. Başlıqla mətn arasında ölçü fərqi aydın olsun.",
+          "Kontrast — mətn fonda itməməlidir. Şəkil qarışıqdırsa, mətni boş sahəyə qoy və ya altına sadə rəng bloku əlavə et.",
+          "Grid və kənar boşluqları — elementləri ortaq xətlərə düzlə, kənarlardan bərabər məsafə saxla.",
+          "Rəng — brend rənglərini ardıcıl işlət, vurğu rəngini yalnız ən vacib yerdə istifadə et.",
+          "Boş sahə — vizualı doldurmağa çalışma. Boşluq gözə nəfəs verir və əsas mesajı önə çıxarır.",
+        ],
+      },
+      {
+        heading: "Platforma formatları və seriyada ardıcıllıq",
+        paragraphs: [
+          "Sosial media formatlarını ümumi şəkildə iki qrupa bölmək olar: lent üçün kvadrat və ya bir az şaquli vizuallar, story və qısa videolar üçün isə tam ekran şaquli vizuallar. Dəqiq ölçülər platformadan platformaya fərqlənir və vaxtaşırı dəyişir, ona görə dərc etməzdən əvvəl platformanın aktual tövsiyələrinə bax.",
+          "Şaquli formatda ekranın yuxarı və aşağı hissəsini interfeys elementləri örtə bilər, lentdə isə vizual əvvəlcə kiçik önizləmədə görünə bilər. Ona görə əsas mətni və loqonu kənarlardan uzaq saxla. Vizualı başqa formata keçirəndə sadəcə uzatma və ya kəsmə: kompozisiyanı yeni formata görə yenidən qur.",
+          "Seriya hazırlayırsansa, ardıcıllıq vacibdir: bir neçə post yan-yana görünəndə eyni brendə aid olduqları hiss olunmalıdır. Bunun üçün sadə şablon qur: eyni grid, eyni şriftlər, eyni rəng sistemi, mətn üçün sabit yer və bənzər üslubda şəkillər. Şəkil promptunda isə üslubu təsvir edən hissəni sabit saxla və yalnız mövzunu dəyiş.",
+        ],
+      },
+      {
+        heading: "Dərc etməzdən əvvəl son yoxlama",
+        paragraphs: [
+          "Vizualı hazır saymazdan əvvəl bir az ara ver və ona təzə gözlə bax. AI ilə yaradılmış şəkillərdəki xırda qüsurlar ilk baxışda görünməyə bilər, amma izləyici onları tez tutur.",
+          "Hüquqi tərəfi də unutma. İstifadə etdiyin alətin şərtləri yaradılan şəkillərin kommersiya məqsədilə istifadəsinə icazə verirmi? Vizual real insan, məkan və ya hadisə kimi görünürsə və izləyicini çaşdıra bilərsə, onun AI ilə hazırlandığını açıq bildir; bəzi platformaların qaydaları da bunu tələb edə bilər. Yoxlama üçün bu siyahıdan istifadə et:",
+        ],
+        list: [
+          "Mətn: orfoqrafiya, ə, ı, ş, ç, ğ, ö, ü, İ hərfləri, tarix, saat, qiymət və əlaqə məlumatları.",
+          "Şəkil: əllər, barmaqlar, üzlər, gözlər, arxa fondakı anlaşılmaz yazılar və əyilmiş xətlər.",
+          "Məntiq: kölgələr, əks olunmalar və obyektlərin ölçüləri bir-birinə uyğundurmu?",
+          "Brend: rənglər, şriftlər və loqo düzgün versiyadadırmı?",
+          "Hüquq: şəkildə başqasının loqosu, tanınan personaj və ya real insanın üzü varmı?",
+          "Oxunaqlılıq: vizualı telefonda aç və əsas mesajın bir baxışda oxunduğunu yoxla.",
+        ],
+        listOrdered: true,
+      },
+      {
+        heading: "Növbəti addım: AI və dizayn əsasları birlikdə",
+        link: { label: "AI Creator: 2 ay, 16 dərs + 8 LAB", course: "ai-creator" },
+        paragraphs: [
+          "AI vizual hazırlamağın vaxt aparan hissələrindən birini — ilkin şəkli tapmağı və ya çəkməyi — sürətləndirir. Amma brifi aydınlaşdırmaq, variant seçmək, mətni yerləşdirmək və seriyanı ardıcıl saxlamaq dizayn qərarlarıdır. Bu qərarları nə qədər şüurlu versən, AI ilə hazırladığın vizual da bir o qədər peşəkar görünəcək.",
+          "Bu yolu strukturlu öyrənmək istəyirsənsə, DesTech-in AI Creator proqramında şəkil yaratmaq, poster və sosial media vizualları ayrıca modullardır. Proqram 2 ay davam edir, 16 dərs və 8 LAB-dan ibarətdir, kod, dizayn və ya AI təcrübəsi tələb olunmur. Kompozisiya, tipoqrafiya və rəngə daha dərindən girmək üçün isə 4 aylıq qrafik dizayn kursu var, o da sıfırdan başlayır.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "AI ilə yaradılmış şəkli reklamda istifadə etmək olar?",
+        answer:
+          "Bu, istifadə etdiyin alətin şərtlərindən asılıdır, ona görə əvvəlcə kommersiya istifadəsinə icazə verilib-verilmədiyini yoxla. Şəkildə real insanın üzü, başqa brendin loqosu və ya tanınan personaj olmamalıdır. Böyük kampaniyalarda hüquqi tərəfi ayrıca dəqiqləşdir.",
+      },
+      {
+        question: "Dizayn bilmədən AI ilə yaxşı vizual hazırlamaq olar?",
+        answer:
+          "Təsirli şəkil almaq olar, amma yaxşı post yalnız şəkildən ibarət deyil. Mətnin yeri, iyerarxiya, şrift və rəng seçimi nəticəni həll edir. Bu əsaslar öyrənilir və AI ilə işini xeyli gücləndirir.",
+      },
+      {
+        question: "Vizualın AI ilə hazırlandığını bildirmək lazımdır?",
+        answer:
+          "Vizual real insan, məkan və ya hadisə kimi görünürsə və izləyicini çaşdıra bilərsə, bəli. Bəzi platformaların bu barədə öz qaydaları da ola bilər, dərc etməzdən əvvəl onları yoxla. Açıqlıq brendə olan etibarı qoruyur.",
+      },
+      {
+        question: "Sosial media vizualı hansı ölçüdə olmalıdır?",
+        answer:
+          "Ümumi qayda: lent üçün kvadrat və ya bir az şaquli, story və qısa videolar üçün tam ekran şaquli format. Dəqiq ölçülər platformaya görə fərqlənir və dəyişə bilər, ona görə platformanın aktual tövsiyələrinə bax.",
+      },
+    ],
+    relatedCourses: ["ai-creator", "qrafik"],
+  },
 ];

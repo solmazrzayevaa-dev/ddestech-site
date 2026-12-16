@@ -7,6 +7,10 @@ import {
   type LeadInput,
   type LeadValues,
 } from "@/lib/leads";
+import {
+  isMissingColumnError,
+  withoutLeadSourceFields,
+} from "@/lib/leadSource";
 
 /**
  * Müraciət formunun Server Action-ı — lead-i Supabase-dəki
@@ -28,11 +32,11 @@ import {
  * Bildiriş göndərilmir: müraciətlər platformdan izlənilir.
  */
 
-async function postLead(
+async function postRow(
   url: string,
   key: string,
-  lead: LeadInput,
-): Promise<void> {
+  row: Record<string, unknown>,
+): Promise<{ ok: boolean; status: number; detail: string }> {
   const response = await fetch(`${url}/rest/v1/website_leads`, {
     method: "POST",
     headers: {
@@ -41,13 +45,39 @@ async function postLead(
       "Content-Type": "application/json",
       Prefer: "return=minimal",
     },
-    body: JSON.stringify(lead),
+    body: JSON.stringify(row),
     cache: "no-store",
   });
 
-  if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`Supabase ${response.status}: ${detail}`);
+  return {
+    ok: response.ok,
+    status: response.status,
+    detail: response.ok ? "" : await response.text(),
+  };
+}
+
+/**
+ * Hər baza ayrıca fallback edir: `heard_from`, `referrer_host`, `landing_path`
+ * sütunları hələ əlavə olunmayıbsa (PGRST204 / 42703) lead həmin 3 sahəsiz
+ * BİR DƏFƏ təkrar yazılır — müraciət heç vaxt itmir.
+ */
+async function postLead(
+  url: string,
+  key: string,
+  lead: LeadInput,
+): Promise<void> {
+  let result = await postRow(url, key, lead);
+
+  if (!result.ok && isMissingColumnError(result.status, result.detail)) {
+    console.warn(
+      "[submitLead] lead mənbəyi sütunları bazada yoxdur (0003_lead_source.sql işə salınmayıb) — sahələrsiz təkrar yazılır:",
+      result.detail,
+    );
+    result = await postRow(url, key, withoutLeadSourceFields(lead));
+  }
+
+  if (!result.ok) {
+    throw new Error(`Supabase ${result.status}: ${result.detail}`);
   }
 }
 
@@ -101,6 +131,7 @@ export async function submitLead(
     email: lead.email,
     program: lead.program,
     message: lead.message,
+    heard_from: lead.heard_from,
   };
 
   if (Object.keys(errors).length > 0) {

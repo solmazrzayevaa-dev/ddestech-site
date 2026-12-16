@@ -5,11 +5,17 @@ import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui";
 import { Check } from "@/components/ui/icons";
 import { PriceRow } from "@/components/sections/AiCreatorParts";
-import { aiCreator, aiCreatorPage, contact } from "@/content/site";
+import { aiCreator, aiCreatorPage, contact, leadSource } from "@/content/site";
 import { trackLead } from "@/lib/analytics";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
 import { cn } from "@/lib/cn";
 import { supabasePublishableKey, supabaseUrl } from "@/lib/env";
+import {
+  getAttribution,
+  isMissingColumnError,
+  normalizeHeardFrom,
+  withoutLeadSourceFields,
+} from "@/lib/leadSource";
 import { homePath } from "@/lib/routes";
 
 /**
@@ -37,6 +43,7 @@ const emptyForm = {
   fin: "",
   email: "",
   consent: false,
+  heardFrom: "",
 };
 
 export function AiCreatorRegistration() {
@@ -109,18 +116,48 @@ export function AiCreatorRegistration() {
       consent: true,
     };
 
+    // Lead mənbəyi — boş olanlar göndərilmir. Sütunlar bazada hələ yoxdursa
+    // aşağıda sahələrsiz təkrar yazılır (bax: isMissingColumnError).
+    const attribution = getAttribution();
+    const source: Record<string, string> = {
+      heard_from: normalizeHeardFrom(form.heardFrom),
+      ...attribution,
+    };
+    const row: Record<string, unknown> = { ...payload };
+    for (const [key, value] of Object.entries(source)) {
+      if (value) row[key] = value;
+    }
+
     setSubmitting(true);
     try {
-      const response = await fetch(`${supabaseUrl}/rest/v1/${TABLE}`, {
-        method: "POST",
-        headers: {
-          apikey: supabasePublishableKey,
-          Authorization: `Bearer ${supabasePublishableKey}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify(payload),
-      });
+      const send = (body: Record<string, unknown>) =>
+        fetch(`${supabaseUrl}/rest/v1/${TABLE}`, {
+          method: "POST",
+          headers: {
+            apikey: supabasePublishableKey,
+            Authorization: `Bearer ${supabasePublishableKey}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify(body),
+        });
+
+      let response = await send(row);
+
+      // SQL (0003_lead_source.sql) hələ işə salınmayıbsa yeni sütunlar yoxdur
+      // və ya anon-a grant verilməyib — qeydiyyat itməsin deyə sahələrsiz
+      // BİR DƏFƏ təkrar göndəririk. İstifadəçiyə heç nə göstərilmir.
+      if (
+        !response.ok &&
+        Object.keys(row).length > Object.keys(payload).length &&
+        isMissingColumnError(response.status, await response.clone().text())
+      ) {
+        response = await send(withoutLeadSourceFields(row, [
+          "utm_source",
+          "utm_medium",
+          "utm_campaign",
+        ]));
+      }
 
       if (!response.ok) {
         const E = aiCreator.errors;
@@ -134,7 +171,7 @@ export function AiCreatorRegistration() {
       }
 
       setDone({ name: payload.full_name, phone: payload.phone });
-      trackLead(aiCreator.title);
+      trackLead(aiCreator.title, normalizeHeardFrom(form.heardFrom));
     } catch (error) {
       // `fetch` şəbəkə səviyyəsində sınanda `TypeError: Load failed` (Safari)
       // və ya `Failed to fetch` (Chrome) atır. Əvvəl bu mesaj olduğu kimi
@@ -293,6 +330,31 @@ export function AiCreatorRegistration() {
                     error={errors.email}
                     onChange={(value) => update("email", value)}
                   />
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="aiCreatorHeard" className="text-sm font-semibold">
+                    {leadSource.label}{" "}
+                    <span className="text-web-text-muted font-medium">
+                      {leadSource.optional}
+                    </span>
+                  </label>
+                  <select
+                    id="aiCreatorHeard"
+                    name="heard_from"
+                    value={form.heardFrom}
+                    onChange={(event) =>
+                      setForm((prev) => ({ ...prev, heardFrom: event.target.value }))
+                    }
+                    className="rounded-sm text-ink border-web-border-strong h-[52px] w-full border-[1.5px] bg-white px-4 text-base focus:outline-2 focus:outline-offset-2 focus:outline-ink"
+                  >
+                    <option value="">{leadSource.placeholder}</option>
+                    {leadSource.options.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 <div className="flex flex-col gap-1.5">
