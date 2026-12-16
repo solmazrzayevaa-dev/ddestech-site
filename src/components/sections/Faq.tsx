@@ -21,6 +21,8 @@ type FaqProps = {
   label?: string;
   /** Bölmənin id-si (kurs səhifəsində "faq"). */
   id?: string;
+  /** "Bizə yaz" düyməsinin ünvanı (verilməsə ana səhifənin `#muraciet`-i). */
+  helpHref?: string;
 };
 
 export function Faq({
@@ -30,6 +32,7 @@ export function Faq({
   labelNumber = "08",
   label = "Suallar",
   id = faqSection.id,
+  helpHref = faqSection.helpCta.href,
 }: FaqProps = {}) {
   const [open, setOpen] = useState<number | null>(0);
   const baseId = useId();
@@ -52,7 +55,7 @@ export function Faq({
               {faqSection.helpText}
             </span>
             <Button
-              href={faqSection.helpCta.href}
+              href={helpHref}
               variant="dark"
               size="sm"
               className="h-10"

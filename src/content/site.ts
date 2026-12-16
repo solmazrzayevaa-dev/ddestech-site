@@ -1305,7 +1305,7 @@ export const guidesPage = {
   breadcrumbLabel: "Bələdçi",
   metaTitle: "Dizayn və AI bələdçisi | DesTech",
   metaDescription:
-    "DesTech-dən qrafik dizayn, motion, UX/UI və süni intellekt üzrə qısa, praktik bələdçi yazıları: haradan başlamalı, nə öyrənməli, necə seçməli.",
+    "Qrafik dizayn və UX/UI üzrə qısa, praktik bələdçi yazıları: sıfırdan haradan başlamalı, kursu necə seçməli, hansı istiqaməti seçməli. DesTech-dən.",
   h1: "Dizayn və AI bələdçisi",
   intro:
     "Dizayn və süni intellekt öyrənmək istəyənlər üçün qısa və praktik yazılar: haradan başlamalı, hansı istiqaməti seçməli, nəyi necə öyrənməli.",
@@ -1369,7 +1369,8 @@ export const footer = {
       href: `/${p.slug}`,
     })),
     { label: aiCreator.title, href: aiCreator.pagePath },
-    { label: "Bələdçi", href: "/beledci" },
+    // href routes.ts-dəki `guidesPath` ilə eynidir (routes.ts site.ts-i import edir → dövrəvi asılılıq olmasın deyə literal).
+    { label: guidesPage.breadcrumbLabel, href: "/beledci" },
     { label: "Community", href: "/#community" },
     { label: "Müraciət", href: "/#muraciet" },
   ] satisfies NavLink[],

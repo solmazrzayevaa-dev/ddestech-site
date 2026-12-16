@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { linkCardClass } from "@/components/guides/linkCardClass";
 import { Container, Panel, SectionLabel } from "@/components/ui";
 import { guidesPage } from "@/content/site";
 import { guidesForCourse, type CourseRef } from "@/lib/guides";
@@ -21,10 +22,7 @@ export function RelatedGuides({ course }: { course: CourseRef }) {
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3 p-0">
           {items.map((g) => (
             <li key={g.slug}>
-              <Link
-                href={guidePath(g)}
-                className="bg-paper shadow-card hover:shadow-float rounded-mosaic text-ink flex items-center justify-between gap-3 p-4 text-[17px] font-semibold no-underline transition-shadow"
-              >
+              <Link href={guidePath(g)} className={linkCardClass}>
                 <span>{g.title}</span>
                 <span aria-hidden="true">→</span>
               </Link>

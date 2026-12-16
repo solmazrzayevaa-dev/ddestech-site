@@ -3,11 +3,12 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { GuideMeta } from "@/components/guides/GuideMeta";
 import { GuidesBreadcrumb } from "@/components/guides/GuidesBreadcrumb";
+import { linkCardClass } from "@/components/guides/linkCardClass";
 import { Faq } from "@/components/sections/Faq";
 import { Button, Container, Panel, SectionLabel } from "@/components/ui";
 import type { Guide } from "@/content/guides";
 import { guidesPage, pageChrome } from "@/content/site";
-import { courseRefLink, otherGuides } from "@/lib/guides";
+import { courseApplyHref, courseRefLink, otherGuides } from "@/lib/guides";
 import { guidePath, guidesPath } from "@/lib/routes";
 import {
   articleSchema,
@@ -16,9 +17,6 @@ import {
   toJsonLd,
 } from "@/lib/structuredData";
 
-const linkCardClass =
-  "bg-paper shadow-card hover:shadow-float rounded-mosaic text-ink flex items-center justify-between gap-3 p-4 text-[17px] font-semibold no-underline transition-shadow";
-
 export function GuideArticlePage({ guide }: { guide: Guide }) {
   const others = otherGuides(guide);
   const courseLinks = guide.relatedCourses.map(courseRefLink);
@@ -26,7 +24,8 @@ export function GuideArticlePage({ guide }: { guide: Guide }) {
     number: String(i + 1).padStart(2, "0"),
     ...item,
   }));
-  const ctaHref = courseLinks[0]?.href ?? guidesPage.cta.fallbackHref;
+  const firstCourse = guide.relatedCourses[0];
+  const ctaHref = firstCourse ? courseApplyHref(firstCourse) : guidesPage.cta.fallbackHref;
 
   const schemas = [
     articleSchema(guide),
@@ -56,7 +55,7 @@ export function GuideArticlePage({ guide }: { guide: Guide }) {
             <article className="max-w-web-prose mx-auto flex flex-col gap-10">
               <header className="flex flex-col gap-5">
                 <GuideMeta guide={guide} />
-                <h1 className="text-web-display-m lg:text-web-h2 m-0 text-[clamp(32px,5vw,52px)]">
+                <h1 className="text-web-display-m lg:text-web-h2 m-0">
                   {guide.title}
                 </h1>
                 {/* Birbaşa cavab bloku: AI köməkçilərin sitat gətirəcəyi yer. */}
@@ -89,6 +88,16 @@ export function GuideArticlePage({ guide }: { guide: Guide }) {
                         ))}
                       </ul>
                     ))}
+                  {section.link && (
+                    <p className="m-0 text-[18px] font-semibold">
+                      <Link
+                        href={courseRefLink(section.link.course).href}
+                        className="text-ink underline underline-offset-4 hover:no-underline"
+                      >
+                        {section.link.label} <span aria-hidden="true">→</span>
+                      </Link>
+                    </p>
+                  )}
                 </section>
               ))}
             </article>
@@ -103,6 +112,7 @@ export function GuideArticlePage({ guide }: { guide: Guide }) {
             labelNumber=""
             headingSoft={guidesPage.faqSection.headingSoft}
             heading={guidesPage.faqSection.heading}
+            helpHref="/#muraciet"
           />
         )}
 

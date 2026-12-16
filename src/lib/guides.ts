@@ -1,8 +1,22 @@
 import { guides, type Guide } from "@/content/guides";
+import { guideSlugs } from "@/content/guideSlugs";
 import { aiCreator, guidesPage, programPage, type ProgramId } from "@/content/site";
 import { aiCreatorPath, programById, programPath } from "@/lib/routes";
 
 /** Bələdçi yazıları üçün kiçik köməkçilər (məzmun `src/content/guides.ts`-dədir). */
+
+/**
+ * `guideSlugs.ts` (proxy üçün yüngül siyahı) `guides.ts` ilə eyni olmalıdır.
+ * Fərq olsa modul yüklənəndə (build/dev) xəta atılır.
+ */
+if (
+  guideSlugs.length !== guides.length ||
+  guides.some((g) => !guideSlugs.includes(g.slug))
+) {
+  throw new Error(
+    "src/content/guideSlugs.ts guides.ts ilə uyğun gəlmir: yeni yazının slug-ını hər iki faylda yenilə.",
+  );
+}
 
 export type CourseRef = Guide["relatedCourses"][number];
 
@@ -10,7 +24,7 @@ export function getGuide(slug: string): Guide | undefined {
   return guides.find((g) => g.slug === slug);
 }
 
-/** Ən yenisi birinci (dateModified → datePublished). */
+/** Ən yenisi birinci (yalnız datePublished-ə görə; eyni tarixdə massivdəki sıra qalır). */
 export function sortedGuides(): Guide[] {
   return [...guides].sort((a, b) =>
     b.datePublished.localeCompare(a.datePublished),
@@ -33,6 +47,12 @@ export function courseRefLink(id: CourseRef): { label: string; href: string } {
     label: `${program.title} ${programPage.titleSuffix}`,
     href: programPath(program),
   };
+}
+
+/** Kursun öz formuna keçid: proqram səhifələrində `#muraciet`, AI Creator-da qeydiyyat. */
+export function courseApplyHref(id: CourseRef): string {
+  if (id === aiCreator.id) return aiCreator.registerHref;
+  return `${programPath(programById(id as ProgramId))}#muraciet`;
 }
 
 /** Bütün yazıların ən yeni dəyişiklik tarixi (index üçün). */

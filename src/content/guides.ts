@@ -14,6 +14,8 @@ export interface GuideSection {
   list?: string[];
   /** true → nömrəli siyahı. */
   listOrdered?: boolean;
+  /** Bölmənin sonunda kurs səhifəsinə qısa mətn linki (könüllü). */
+  link?: { label: string; course: ProgramId | "ai-creator" };
 }
 
 export interface Guide {
@@ -62,7 +64,7 @@ export const guides: Guide[] = [
         ],
         list: [
           "Kompozisiya — elementlərin səhifədə yerləşməsi, vizual iyerarxiya, balans, kontrast və boş sahə. Gözün hara baxdığını və hansı ardıcıllıqla oxuduğunu idarə etməyi öyrənirsən.",
-          "Tipoqrafiya — şrift seçimi, ölçü, sətir və hərf aralığı, başlıqla mətn arasındakı fərq. Dizaynın böyük hissəsi mətndir, ona görə tipoqrafiya ən çox işinə yarayacaq bacarıqdır.",
+          "Tipoqrafiya — şrift seçimi, ölçü, sətir və hərf aralığı, başlıqla mətn arasındakı fərq. Dizaynın çox hissəsində mətn var, ona görə tipoqrafiya ən vacib bacarıqlardan biridir.",
           "Rəng — rəng çarxı, harmoniya, kontrast, rənglərin bir-birinə təsiri və oxunaqlılıq. Rəngi zövqə görə yox, məqsədə görə seçməyi öyrənirsən.",
           "Grid — səhifəni sütunlara və ritmə bölən görünməz quruluş. Grid elementləri təsadüfi yox, sistemli yerləşdirməyə kömək edir.",
         ],
@@ -79,7 +81,7 @@ export const guides: Guide[] = [
         heading: "Üçüncü mərhələ: real brif üzərində təcrübə",
         paragraphs: [
           "Brif layihənin tələblərini təsvir edən qısa sənəddir: məqsəd, auditoriya, mesaj, format və məhdudiyyətlər. Sərbəst tapşırıqla real brif arasındakı fərq böyükdür. Real brifdə sərbəstlik azdır, amma məhz bu məhdudiyyət səni düşünməyə məcbur edir.",
-          "Real müştərin yoxdursa, brifi özün yaz və ya tanıdığın kiçik bizneslər üçün şərti layihə hazırla. Əsas odur ki, hər layihədə bu ardıcıllığı keçəsən:",
+          "Real müştərin yoxdursa, brifi özün yaz və ya tanıdığın kiçik bizneslər üçün şərti layihə hazırla. Əsas odur ki, hər layihədə bu addımları ardıcıl keçəsən:",
         ],
         list: [
           "Brifi oxu və layihənin məqsədini bir cümlə ilə yaz.",
@@ -93,15 +95,15 @@ export const guides: Guide[] = [
       {
         heading: "Dördüncü mərhələ: rəyi vərdişə çevirmək",
         paragraphs: [
-          "Tək öyrənəndə ən çətini öz səhvini görməkdir. Göz öz işinə öyrəşir və problemləri gizlədir. Ona görə işini mütəmadi olaraq başqalarına göstər: müəllimə, mentora, təcrübəli dizaynerə və ya digər tələbələrə.",
-          "Rəyi şəxsi qəbul etmə. Yaxşı tənqid işə yönəlir, sənə yox. Rəy alanda özünü müdafiə etmək əvəzinə sual ver: bu hissə niyə işləmir, oxucu harada çaşır? Sonra düzəliş et və yeni variantı əvvəlki ilə müqayisə et. Bu dövrə nə qədər çox təkrarlansa, gözün bir o qədər tez inkişaf edir.",
+          "Tək öyrənəndə ən çətini öz səhvini görməkdir. Göz öz işinə öyrəşir və problemləri görməməyə başlayır. Ona görə işini mütəmadi olaraq başqalarına göstər: müəllimə, mentora, təcrübəli dizaynerə və ya digər tələbələrə.",
+          "Tənqidi özünə qarşı yönəlmiş kimi qəbul etmə. Yaxşı tənqid işə yönəlir, sənə yox. Rəy alanda özünü müdafiə etmək əvəzinə sual ver: bu hissə niyə işləmir, oxucu harada çaşır? Sonra düzəliş et və yeni variantı əvvəlki ilə müqayisə et. Bu dövrə nə qədər çox təkrarlansa, gözün bir o qədər tez inkişaf edir.",
           "Başqalarının işinə rəy vermək də öyrədir. Başqasının işində problemi adlandırmağı bacaranda, onu öz işində də tez görməyə başlayırsan.",
         ],
       },
       {
         heading: "Beşinci mərhələ: işlərindən portfolio qurmaq",
         paragraphs: [
-          "Portfolio dizaynerin əsas təqdimatıdır. Diplom və sertifikat faydalıdır, amma müştəri və ya işəgötürən ilk növbədə işlərinə baxır.",
+          "Portfolio dizaynerin əsas təqdimatıdır. Diplom və sertifikat faydalıdır, amma işəgötürən də, müştəri də əvvəlcə göstərdiyin nümunələrə baxır.",
           "Çox iş yığmaq yox, yaxşı seçmək vacibdir. Bir neçə güclü və bir-birindən fərqli layihə zəif işlərlə dolu böyük qovluqdan daha təsirlidir. Portfolionu PDF şəklində, onlayn platformada və ya öz saytında saxlaya bilərsən; əsas odur ki, asan açılsın və səliqəli olsun. Hər layihədə yalnız son nəticəni yox, prosesi də göstər:",
         ],
         list: [
@@ -113,10 +115,11 @@ export const guides: Guide[] = [
       },
       {
         heading: "Real gözləntilər və öyrənmə formatı",
+        link: { label: "Qrafik dizayn kursu: 4 ay, sıfırdan", course: "qrafik" },
         paragraphs: [
-          "Qrafik dizaynı bir neçə həftəyə öyrənmək mümkün deyil. Əsasları anlamaq, alətlərdə rahat olmaq və ilk ciddi portfolionu yığmaq ardıcıl iş tələb edir. Sürət ayırdığın vaxtdan, nə qədər təcrübə etdiyindən və nə qədər tez-tez rəy aldığından asılıdır. Öyrənmə isə dizayner kimi işləməyə başlayandan sonra da davam edir.",
+          "Qrafik dizaynı bir neçə həftəyə öyrənmək mümkün deyil. Əsasları anlamaq, alətlərdə rahat olmaq və ilk ciddi portfolionu yığmaq ardıcıl iş tələb edir. Sürət ayırdığın vaxtdan, nə qədər praktika etdiyindən və nə qədər tez-tez rəy aldığından asılıdır. Öyrənmə isə dizayner kimi işləməyə başlayandan sonra da davam edir.",
           "Özün də öyrənə bilərsən: kitablar, onlayn materiallar və çoxlu təcrübə ilə. Bu yolda ən çox çatışmayan iki şey struktur və müntəzəm rəydir. Strukturlu kurs bu boşluğu doldurur: mövzular düzgün ardıcıllıqla gəlir və hər tapşırığa rəy alırsan.",
-          "Məsələn, DesTech-in qrafik dizayn proqramı sıfırdan başlayanlar üçündür və 4 ay davam edir: kompozisiya, tipoqrafiya, rəng və konsepsiyadan brend identikasına qədər 8 modul, sonda final layihə və diplom. Hansı yolu seçsən də, prinsip eynidir: əvvəl əsaslar, sonra alət, sonra çoxlu təcrübə və rəy.",
+          "Məsələn, DesTech-də qrafik dizayn proqramı 4 aydır və sıfırdan başlayanlar üçün nəzərdə tutulub. 8 modul kompozisiya, tipoqrafiya, rəng və konsepsiyadan brend identikasına qədər gedir, sonda final layihə və diplom var. Hansı yolu seçsən də, prinsip eynidir: əvvəl əsaslar, sonra alət, sonra çoxlu təcrübə və rəy.",
         ],
       },
     ],
@@ -183,7 +186,7 @@ export const guides: Guide[] = [
         heading: "Real layihələr və sonda portfolio",
         paragraphs: [
           "Dizayn praktika ilə öyrənilir. Soruş: kursda hansı tapşırıqlar var və onlar real işə nə qədər yaxındır? Ən faydalı tapşırıqlar real brif üzərində qurulur: məqsəd, auditoriya və məhdudiyyətlər bəllidir, sən isə qərarlarını əsaslandırmalı olursan.",
-          "Kursun sonunda nə ilə çıxacağını da öyrən. Final layihə varmı? Kurs bitəndə portfoliona qoya biləcəyin bir neçə bitmiş işin olacaqmı? Portfolio dizaynerin əsas təqdimatıdır, ona görə əlində yalnız sertifikat yox, göstərə biləcəyin işlər də olmalıdır.",
+          "Kursun sonunda nə ilə çıxacağını da öyrən. Final layihə varmı? Kurs bitəndə portfoliona qoya biləcəyin bir neçə bitmiş işin olacaqmı? Portfolio dizaynerin əsas təqdimatıdır, ona görə kursdan yalnız sertifikatla yox, göstərə biləcəyin işlərlə çıxmalısan.",
           "Mümkünsə, əvvəlki tələbələrin işlərinə bax. Onlar kursun real səviyyəsini reklam mətnindən daha yaxşı göstərir.",
         ],
       },
@@ -199,7 +202,7 @@ export const guides: Guide[] = [
         heading: "Format, dərs yazıları və ödəniş şərtləri",
         paragraphs: [
           "Onlayn və əyani formatın hər birinin üstünlüyü var. Əyani dərsdə müəllimlə və qrupla birbaşa ünsiyyət qurmaq daha asandır. Onlayn dərs isə vaxta və yola qənaət edir. Bəzi kurslar hər ikisini təklif edir və sən özünə uyğun olanı seçə bilirsən. Seçəndə yalnız rahatlığı yox, öz intizamını da nəzərə al: onlayn formatda diqqəti saxlamaq bəzən daha çətin olur.",
-          "Qiyməti müqayisə edəndə yalnız ümumi məbləğə baxma. Aylıq ödəniş başlamağı asanlaşdırır, çünki bütün məbləği birdən ödəmək lazım gəlmir. Hansı modeli seçsən də, şərtləri yazılı şəkildə öyrən və anlamadığın məqamları qeydiyyatdan əvvəl soruş. Bu suallar işinə yarayacaq:",
+          "Qiyməti müqayisə edəndə yalnız ümumi məbləğə baxma. Qiyməti müqayisə edəndə yalnız ümumi məbləğə yox, qiymətə nələrin daxil olduğuna və ödənişin birdəfəlik, yoxsa aylıq olduğuna da bax. Hansı modeli seçsən də, şərtləri yazılı şəkildə öyrən və anlamadığın məqamları qeydiyyatdan əvvəl soruş. Bu suallar işinə yarayacaq:",
         ],
         list: [
           "Dərslər canlıdır, yoxsa əvvəlcədən yazılmış videolardır?",
@@ -227,8 +230,9 @@ export const guides: Guide[] = [
       },
       {
         heading: "Nümunə: sualları konkret kursa tətbiq etmək",
+        link: { label: "Qrafik dizayn proqramı: 8 modul, 4 ay", course: "qrafik" },
         paragraphs: [
-          "Bu sualları istənilən kursa tətbiq edə bilərsən. Nümunə kimi DesTech-in qrafik dizayn proqramına baxaq. Proqram sıfırdan başlayanlar üçündür, 4 ay davam edir və kompozisiya, tipoqrafiya, rəng və konsepsiyadan brend identikasına qədər 8 moduldan ibarətdir. Sonda final layihə və diplom var.",
+          "Bu sualları istənilən kursa tətbiq edə bilərsən. Nümunə kimi öz proqramımıza — DesTech-in qrafik dizayn proqramına baxaq. Proqram sıfırdan başlayanlar üçündür, 4 ay davam edir və kompozisiya, tipoqrafiya, rəng və konsepsiyadan brend identikasına qədər 8 moduldan ibarətdir. Sonda final layihə və diplom var.",
           "Dərslər canlıdır: həftədə 2 dəfə, hər biri 2 saat, onlayn və ya əyani. Hər dərsin yazısı və PDF-i Classroom-da qalır, həftəlik LAB saatı və 1:1 mentor dəstəyi var. Ödəniş aylıqdır — ayda 250 ₼.",
           "Hansı kursu seçsən də, qərarı reklam mətninə görə yox, bu suallara aldığın cavablara görə ver. Mümkünsə, qeydiyyatdan əvvəl müəllimlə danış və tələbə işlərinə bax.",
         ],
@@ -238,7 +242,7 @@ export const guides: Guide[] = [
       {
         question: "Qrafik dizayn kursu onlayn, yoxsa əyani daha yaxşıdır?",
         answer:
-          "Hər ikisi işləyir; əsas odur ki, dərslər canlı keçsin və rəy alasan. Əyani format ünsiyyəti asanlaşdırır, onlayn format vaxta qənaət edir. Dərslərin yazısı qalırsa, buraxdığın mövzunu sonra izləyə bilərsən.",
+          "Hər ikisi effektiv ola bilər; əsas odur ki, dərslər canlı keçsin və rəy alasan. Əyani format ünsiyyəti asanlaşdırır, onlayn format vaxta qənaət edir. Dərslərin yazısı qalırsa, buraxdığın mövzunu sonra izləyə bilərsən.",
       },
       {
         question: "Qrafik dizayn kursuna başlamaq üçün təcrübə lazımdır?",
@@ -260,11 +264,11 @@ export const guides: Guide[] = [
   },
   {
     slug: "ux-ui-yoxsa-qrafik-dizayn",
-    title: "UX/UI yoxsa qrafik dizayn: hansından başlamalı?",
+    title: "UX/UI, yoxsa qrafik dizayn: hansından başlamalı?",
     description:
       "UX/UI və qrafik dizayn fərqi: gündəlik iş, lazım olan bacarıqlar, ortaq nöqtələr və sıfırdan başlayan üçün hansını seçmək daha məntiqlidir.",
     lead:
-      "Qrafik dizayn vizual ünsiyyətlə məşğuldur (loqo, afişa, brend identikası, sosial media vizualları), UX/UI dizayn isə sayt və tətbiq kimi rəqəmsal məhsulun istifadəçi üçün rahat və aydın olmasını qurur. Forma, rəng və brend səni daha çox cəlb edirsə, qrafik dizaynla başla; istifadəçi davranışı, məntiq və problem həll etmək maraqlıdırsa, UX/UI dizaynla. Hər ikisinə sıfırdan başlamaq olar.",
+      "Qrafik dizayn vizual ünsiyyətlə məşğuldur (loqo, afişa, brend identikası, sosial media vizualları), UX/UI dizayn isə sayt və tətbiq kimi rəqəmsal məhsulları istifadəçi üçün rahat və aydın edir. Forma, rəng və brend səni daha çox cəlb edirsə, qrafik dizaynla başla; istifadəçi davranışı, məntiq və problem həll etmək maraqlıdırsa, UX/UI dizaynla. Hər ikisinə sıfırdan başlamaq olar.",
     datePublished: "2026-12-16",
     dateModified: "2026-12-16",
     readingMinutes: 5,
@@ -280,7 +284,7 @@ export const guides: Guide[] = [
       {
         heading: "UX/UI dizayn: rəqəmsal məhsulun istifadə təcrübəsi",
         paragraphs: [
-          "UX (user experience — istifadəçi təcrübəsi) istifadəçinin məhsulla bütün təcrübəsidir: nəyi axtarır, hansı addımları atır, harada çaşır. UI (user interface — istifadəçi interfeysi) isə bu təcrübənin ekrandakı görünüşüdür: düymələr, formalar, menyular, rənglər, şriftlər.",
+          "UX (user experience — istifadəçi təcrübəsi) istifadəçinin məhsulla qarşılaşdığı bütün prosesdir: nəyi axtarır, hansı addımları atır, harada çaşır. UI (user interface — istifadəçi interfeysi) isə bu təcrübənin ekrandakı görünüşüdür: düymələr, formalar, menyular, rənglər, şriftlər.",
           "UX/UI dizayner istifadəçilərlə danışır, tədqiqat aparır, istifadəçi axınlarını qurur, wireframe çəkir, interfeysi dizayn edir və klik edilə bilən prototip hazırlayır. Sonra prototipi istifadəçilərlə yoxlayır və nəticəyə görə dəyişir. Məhsul menecerləri və proqramçılarla sıx işləyir. Əsas alət adətən Figma-dır. UX hissəsi daha çox araşdırma və məntiqlə, UI hissəsi isə vizual dizaynla bağlıdır; bəzi komandalarda bu işləri ayrı-ayrı insanlar görür.",
           "Bu sahədə uğur istifadəçinin məqsədinə nə qədər asan çatmasından asılıdır: qeydiyyatdan keçə bildimi, axtardığını tapdımı, harada dayanıb geri qayıtdı?",
         ],
@@ -302,7 +306,7 @@ export const guides: Guide[] = [
         heading: "Ortaq təməl: vizual dizayn əsasları",
         paragraphs: [
           "İki sahə bir-birindən ayrı deyil. İnterfeys də vizual dizayndır: ekranda kompozisiya, iyerarxiya, tipoqrafiya, rəng və grid eyni qaydalarla işləyir. Düymənin rəngi, başlıqla mətn arasındakı ölçü fərqi, elementlər arasındakı boşluq — bunların hamısı qrafik dizayn biliyidir.",
-          "Ona görə vizual əsasları bilən biri UI işində daha inamlı olur. Vizual əsasları zəif olan interfeys məntiq baxımından düzgün qurulsa da, qarışıq və etibarsız görünə bilər. Əksinə, UX düşüncəsi — istifadəçini və onun məqsədini düşünmək — qrafik dizaynerə də kömək edir, məsələn, oxunaqlı afişa və ya aydın qablaşdırma hazırlayanda.",
+          "Ona görə vizual əsasları bilən biri UI işində daha inamlı olur. Vizual cəhətdən zəif interfeys məntiq baxımından düzgün qurulsa da, qarışıq və etibarsız görünə bilər. Əksinə, UX düşüncəsi — istifadəçini və onun məqsədini düşünmək — qrafik dizaynerə də kömək edir, məsələn, oxunaqlı afişa və ya aydın qablaşdırma hazırlayanda.",
           "Hər iki sahədə eyni yanaşma işləyir: proqramı yox, dizayn qərarı verməyi öyrənirsən. Alətlər dəyişir, qərar vermə bacarığı isə qalır.",
         ],
       },
@@ -322,6 +326,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "Başlanğıc yolu və növbəti addım",
+        link: { label: "UX/UI dizayn kursu: 4 ay, sıfırdan", course: "uxui" },
         paragraphs: [
           "Hər iki sahəyə sıfırdan başlamaq olar: nə qrafik dizayn, nə də UX/UI dizayn əvvəlcədən təcrübə tələb edir. Hər ikisi maraqlıdırsa və vizual əsasların hələ zəifdirsə, qrafik dizaynla başlamaq məntiqlidir, çünki bu bilik sonra interfeys işində də işinə yarayacaq. Birbaşa rəqəmsal məhsula keçmək istəyirsənsə, UX/UI dizaynla başla, amma tipoqrafiya, rəng və kompozisiyaya ayrıca diqqət ayır.",
           "Qrafik dizayndan sonra təbii növbəti addımlardan biri motion dizayndır: loqo animasiyası, sosial media üçün hərəkətli vizuallar, video qrafikası. Motion dizayn qrafik dizayn biliyi üzərində qurulur, ona görə əvvəlcə statik kompozisiya və tipoqrafiyanı öyrənmək lazımdır. Bu sahədə əsas alət adətən After Effects-dir.",
