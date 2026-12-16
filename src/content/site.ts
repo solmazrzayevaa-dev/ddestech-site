@@ -89,6 +89,12 @@ export interface Program {
 }
 
 export interface Teacher {
+  /** URL slug: /muellimler/<slug>. Qovluq adı da eyni olmalıdır (src/app/muellimler/<slug>). */
+  slug: string;
+  /** Dərs dediyi proqramlar (müəllim → kurs əlaqəsinin tək mənbəyi). AI Creator-da müəllim göstərilmir. */
+  programs: ProgramId[];
+  /** Müəllim səhifəsi üçün qısa bio — yalnız saytda təsdiqlənmiş faktlar. */
+  bio: string;
   name: string;
   role: string;
   /** Fotonun üstündəki chip. */
@@ -1117,8 +1123,28 @@ export const teachersSection = {
   nextLabel: "Növbəti müəllim",
 } as const;
 
+/** Müəllim səhifələri (/muellimler/<slug>) üçün mətnlər. */
+export const teacherPage = {
+  breadcrumbLabel: "Müəllimlər",
+  coursesHeading: "Dərs dediyi kurslar",
+  ctaLabel: "Müraciət et",
+  detailsLabel: "Ətraflı",
+  /** <title>: "<Ad Soyad> — <rol> | DesTech" (≤ 60 simvol; sığmasa şəkilçi düşür). */
+  metaTitle(teacher: Teacher): string {
+    const full = `${teacher.name} — ${teacher.role} | ${site.name}`;
+    return full.length <= 60 ? full : `${teacher.name} — ${teacher.role}`;
+  },
+  /** meta description (≤ 160 simvol): site.ts-dəki rol və proqramlar. */
+  metaDescription(teacher: Teacher, courseTitles: string[]): string {
+    return `${teacher.name} — ${teacher.role}. ${site.name} müəllimi, dərs dediyi kurslar: ${courseTitles.join(", ")}. Bakı, Cəfərov Qardaşları 16.`;
+  },
+} as const;
+
 export const teachers: Teacher[] = [
   {
+    slug: "solmaz-rzayeva",
+    programs: ["qrafik", "uxui"],
+    bio: "Solmaz Rzayeva DesTech-in qurucusudur, 10 ildir qrafik və UX/UI dizayn sahəsində işləyir. Fəlsəfəsi: «Adobe proqramlarını bilən insan yox — kompozisiyanı, tipoqrafiyanı və rəngi əsaslandıra bilən, brief-i oxuyan, problemi həll edən designer yetişdiririk.»",
     name: "Solmaz Rzayeva",
     role: "Qrafik və UX/UI dizayner",
     badge: "Qurucu",
@@ -1132,6 +1158,9 @@ export const teachers: Teacher[] = [
     ],
   },
   {
+    slug: "resad-ehmed",
+    programs: ["motion"],
+    bio: "Rəşad Əhməd motion dizaynerdir, 10 illik təcrübəsi var. DesTech-də motion dizayn proqramında dərs deyir.",
     name: "Rəşad Əhməd",
     role: "Motion dizayner · 10 il",
     badge: "Motion dizayn",

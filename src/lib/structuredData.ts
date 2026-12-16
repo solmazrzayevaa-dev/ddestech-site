@@ -6,11 +6,13 @@ import {
   pageChrome,
   programs,
   site,
+  teachers,
   type ProgramId,
+  type Teacher,
 } from "@/content/site";
 import { siteUrl } from "@/lib/env";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
-import { aiCreatorPath, guidePath, programPath } from "@/lib/routes";
+import { aiCreatorPath, guidePath, programById, programPath, teacherPath } from "@/lib/routes";
 import type { Guide } from "@/content/guides";
 
 /**
@@ -52,9 +54,11 @@ interface CourseInput {
   url: string;
   price: string | undefined;
   duration: string;
+  /** Bu kursda dərs deyən müəllimlər (site.ts → teachers[].programs). */
+  instructors?: Teacher[];
 }
 
-function course({ id, name, description, url, price, duration }: CourseInput) {
+function course({ id, name, description, url, price, duration, instructors = [] }: CourseInput) {
   const timeRequired = monthsToIso(duration);
   return {
     "@type": "Course",
@@ -88,6 +92,13 @@ function course({ id, name, description, url, price, duration }: CourseInput) {
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: ["online", "onsite"],
+      ...(instructors.length > 0 && {
+        instructor: instructors.map((t) => ({
+          "@type": "Person",
+          name: t.name,
+          url: `${siteUrl}${teacherPath(t)}`,
+        })),
+      }),
       location: {
         "@type": "Place",
         name: site.name,
@@ -106,6 +117,7 @@ const courses = [
       url: `${siteUrl}${programPath(p)}`,
       price: priceFromLabel(p.payment),
       duration: p.duration,
+      instructors: teachers.filter((t) => t.programs.includes(p.id)),
     }),
   ),
   course({
@@ -189,6 +201,23 @@ export function breadcrumbSchema(
       name: crumb.name,
       item: `${siteUrl}${crumb.path}`,
     })),
+  };
+}
+
+/** Müəllim səhifəsi üçün Person schema; yalnız site.ts faktları, "#" sosial linklər sameAs-a düşmür. */
+export function personSchema(teacher: Teacher) {
+  const url = `${siteUrl}${teacherPath(teacher)}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${url}#person`,
+    name: teacher.name,
+    jobTitle: teacher.role,
+    description: teacher.bio,
+    image: `${siteUrl}${teacher.image}`,
+    url,
+    worksFor: { "@id": orgId },
+    knowsAbout: teacher.programs.map((id) => programById(id).title),
   };
 }
 

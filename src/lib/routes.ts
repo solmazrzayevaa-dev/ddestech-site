@@ -1,4 +1,4 @@
-import { aiCreator, programs, type Program, type ProgramId } from "@/content/site";
+import { aiCreator, programs, type Program, type ProgramId, type Teacher } from "@/content/site";
 import type { Guide } from "@/content/guides";
 
 /**
@@ -31,4 +31,11 @@ export const guidesPath = "/beledci";
 
 export function guidePath(guide: Pick<Guide, "slug">): string {
   return `${guidesPath}/${guide.slug}`;
+}
+
+/** Müəllim səhifələri (Faza 3): /muellimler/<slug>. Index yoxdur; siyahı ana səhifədə #muellimler. */
+export const teachersAnchorPath = "/#muellimler";
+
+export function teacherPath(teacher: Pick<Teacher, "slug">): string {
+  return `/muellimler/${teacher.slug}`;
 }

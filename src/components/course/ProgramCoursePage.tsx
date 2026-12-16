@@ -89,7 +89,7 @@ export function ProgramCoursePage({ id }: { id: ProgramId }) {
         <CourseHero program={program} />
         <AnswerBlock program={program} />
         <CourseDetails program={program} />
-        <Teachers />
+        <Teachers program={program.id} />
         <Faq
           id="faq"
           items={faqItems}

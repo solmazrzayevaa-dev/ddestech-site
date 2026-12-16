@@ -22,8 +22,8 @@ const HEAD = `# DesTech — Bakıda qrafik dizayn, UX/UI, motion və AI kurslar�
 - Instagram: https://instagram.com/destechcom
 - Format: canlı dərslər həftədə 2 dəfə × 2 saat, onlayn və ya əyani
 - Dəstək: dərs yazıları və PDF materiallar Google Classroom-da, həftəlik LAB saatı, dərsdənkənar 1:1 mentor görüşləri
-- Qurucu: Solmaz Rzayeva — qrafik və UX/UI dizayner, 10 il təcrübə
-- Motion dizayn müəllimi: Rəşad Əhməd — motion dizayner, 10 il təcrübə
+- Qurucu: Solmaz Rzayeva — qrafik və UX/UI dizayner, 10 il təcrübə (https://www.destechedu.co/muellimler/solmaz-rzayeva)
+- Motion dizayn müəllimi: Rəşad Əhməd — motion dizayner, 10 il təcrübə (https://www.destechedu.co/muellimler/resad-ehmed)
 
 ## Proqramlar
 
