@@ -1,21 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, Close } from "@/components/ui/icons";
-import { aiCreator, contact } from "@/content/site";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { Container } from "@/components/ui";
+import { Check } from "@/components/ui/icons";
+import { PriceRow } from "@/components/sections/AiCreatorParts";
+import { aiCreator, aiCreatorPage, contact } from "@/content/site";
 import { trackLead } from "@/lib/analytics";
 import { AI_CREATOR_PRICE_AZN } from "@/lib/aiCreatorPrice";
 import { cn } from "@/lib/cn";
 import { supabasePublishableKey, supabaseUrl } from "@/lib/env";
-import { Motto, PriceRow, Spark, StatusPill } from "./AiCreatorParts";
+import { homePath } from "@/lib/routes";
 
 /**
- * AI Creator modalı — "Proqram haqqında" və "Qeydiyyat" tabları.
- * Mənbə: `ai-creator-banner.html` → `.ac-modal`.
- *
- * `ProgramDrawer`-dən fərqli olaraq native `<dialog>` işlədilir: dizaynın
- * bulanıq `::backdrop` effekti buna bağlıdır, həmçinin Esc ilə bağlanma və
- * fokus tələsi brauzerin özündən gəlir (CLAUDE.md → Əlçatanlıq).
+ * AI Creator qeydiyyat bölməsi (`#qeydiyyat`) — əvvəllər modalın "Qeydiyyat"
+ * tabı idi. Davranış eynidir: eyni sahələr, yoxlama, brauzerdən birbaşa
+ * Supabase `ai_creator_registrations` (anon açar + RLS, yalnız insert),
+ * uğur/xəta halları və analitika.
  */
 
 const TABLE = "ai_creator_registrations";
@@ -30,11 +31,6 @@ class FormError extends Error {}
 type Field = "name" | "phone" | "fin" | "email" | "consent";
 type Errors = Partial<Record<Field, string>>;
 
-type Props = {
-  tab: "program" | "register" | null;
-  onClose: () => void;
-};
-
 const emptyForm = {
   name: "",
   phone: "",
@@ -43,8 +39,7 @@ const emptyForm = {
   consent: false,
 };
 
-export function AiCreatorModal({ tab, onClose }: Props) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+export function AiCreatorRegistration() {
   const successRef = useRef<HTMLHeadingElement>(null);
 
 
@@ -55,52 +50,6 @@ export function AiCreatorModal({ tab, onClose }: Props) {
   const [done, setDone] = useState<{ name: string; phone: string } | null>(
     null,
   );
-
-  /**
-   * Bağlanmanın YEGANƏ yolu: React state-i sıfırla, DOM-u aşağıdakı effekt
-   * sinxronlaşdırsın. `<dialog>`-un `close` hadisəsinə güvənmirik — bəzi
-   * brauzerlər onu göndərmir (yalnız `toggle`), o zaman modal bağlanıb
-   * görünsə də React hələ "açıq" sayır və bir daha açılmır.
-   */
-  const close = useCallback(() => {
-    onClose();
-  }, [onClose]);
-
-  // Açılma / bağlanma — `tab` prop-u idarə edir.
-  useEffect(() => {
-    const el = dialogRef.current;
-    if (!el) return;
-
-    if (tab) {
-      if (!el.open) el.showModal();
-    } else if (el.open) {
-      el.close();
-    }
-  }, [tab]);
-
-  // Esc: brauzer dialoqu özü bağlayardı, amma biz qarşısını alıb bağlanmanı
-  // React-ə həvalə edirik ki, state ilə DOM həmişə eyni olsun.
-  useEffect(() => {
-    const el = dialogRef.current;
-    if (!el) return;
-
-    const handleCancel = (event: Event) => {
-      event.preventDefault();
-      close();
-    };
-    el.addEventListener("cancel", handleCancel);
-    return () => el.removeEventListener("cancel", handleCancel);
-  }, [close]);
-
-  // Modal açıq olanda arxa səhifə scroll olunmur.
-  useEffect(() => {
-    if (!tab) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [tab]);
 
   // Uğur ekranı açılanda ekran oxuyucu üçün fokus başlığa keçir.
   useEffect(() => {
@@ -199,56 +148,18 @@ export function AiCreatorModal({ tab, onClose }: Props) {
     }
   }
 
+
   const F = aiCreator.form;
   const S = aiCreator.summary;
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby="aiCreatorModalTitle"
-      onClick={(event) => {
-        if (event.target === dialogRef.current) close();
-      }}
-      className="rounded-md backdrop:bg-ink/60 backdrop:backdrop-blur-[6px] max-[859px]:h-dvh max-[859px]:max-h-dvh max-[859px]:w-screen max-[859px]:max-w-screen max-[859px]:rounded-none m-auto h-[min(820px,calc(100dvh-32px))] max-h-[min(820px,calc(100dvh-32px))] w-[min(980px,calc(100vw-32px))] overflow-hidden border-0 bg-white p-0 text-ink shadow-[0_32px_80px_-16px_rgba(21,18,40,0.45)] open:flex open:flex-col"
+    <section
+      id={aiCreator.registerId}
+      aria-labelledby="aiCreatorRegisterTitle"
+      className="bg-web-bg-alt rounded-xl-m md:rounded-xl scroll-mt-[90px] py-[clamp(48px,7vw,96px)]"
     >
-      {/* ── Başlıq ── */}
-      <header className="on-dark relative max-[859px]:px-5 flex-none overflow-hidden bg-[radial-gradient(circle_at_88%_0%,var(--color-cobalt-glow)_0,var(--color-cobalt)_50%,var(--color-cobalt-deep)_100%)] px-10 pt-7 pb-5 text-white">
-        <Spark className="top-[-30px] right-[90px] size-24" />
-        <div className="relative flex items-start justify-between gap-6">
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <StatusPill>
-                {aiCreator.statusOpen}
-              </StatusPill>
-            </div>
-            <h2
-              id="aiCreatorModalTitle"
-              className="mt-3.5 mb-0 text-[clamp(36px,5vw,52px)] leading-none font-semibold tracking-[-0.055em]"
-            >
-              {aiCreator.title}
-            </h2>
-            <Motto className="!mt-1.5 text-[22px]" />
-          </div>
-          <button
-            type="button"
-            onClick={close}
-            aria-label={aiCreator.close}
-            className="grid size-11 flex-none place-items-center rounded-full border-0 bg-white/15 text-white"
-          >
-            <Close size={20} />
-          </button>
-        </div>
-
-      </header>
-
-      {/* ── Məzmun ── */}
-      <div className="max-[859px]:px-5 min-h-0 flex-1 overflow-y-auto px-10 pt-8 pb-10">
-        {/* Qeydiyyat */}
-        <div
-          role="tabpanel"
-          id="aiCreatorPanel-register"
-          aria-labelledby="aiCreatorTab-register"
-        >
+      <Container>
+        <div>
           {done ? (
             <div className="flex min-h-[420px] flex-col items-center justify-center gap-4 text-center">
               <span
@@ -257,13 +168,14 @@ export function AiCreatorModal({ tab, onClose }: Props) {
               >
                 <Check size={40} />
               </span>
-              <h3
+              <h2
+                id="aiCreatorRegisterTitle"
                 ref={successRef}
                 tabIndex={-1}
                 className="mt-2 mb-0 text-[34px] leading-[1.15] font-semibold tracking-[-0.04em]"
               >
                 {aiCreator.success.heading}
-              </h3>
+              </h2>
               <p className="text-web-text-muted m-0 max-w-[480px] text-base leading-[1.6]">
                 {aiCreator.success.text
                   .replace("{name}", done.name.split(/\s+/)[0])
@@ -272,13 +184,12 @@ export function AiCreatorModal({ tab, onClose }: Props) {
               <p className="text-ink m-0 font-semibold">
                 {aiCreator.success.priceLabel} {AI_CREATOR_PRICE_AZN} ₼ / ay
               </p>
-              <button
-                type="button"
-                onClick={close}
-                className="rounded-pill border-web-border-strong text-ink h-12 border-[1.5px] bg-white px-[22px] text-[15px] font-semibold"
+              <Link
+                href={homePath}
+                className="rounded-pill border-web-border-strong text-ink inline-flex h-12 items-center border-[1.5px] bg-white px-[22px] text-[15px] font-semibold no-underline"
               >
-                {aiCreator.close}
-              </button>
+                {aiCreatorPage.homeLink}
+              </Link>
             </div>
           ) : (
             <div className="max-[859px]:grid-cols-1 grid grid-cols-[minmax(0,1fr)_320px] items-start gap-8">
@@ -288,9 +199,11 @@ export function AiCreatorModal({ tab, onClose }: Props) {
                 className="flex flex-col gap-[18px]"
               >
                 <div>
-                  <h3 className="m-0 text-[28px] leading-[1.15] font-semibold tracking-[-0.04em]">
+                  <h2
+                    id="aiCreatorRegisterTitle"
+                    className="m-0 text-[28px] leading-[1.15] font-semibold tracking-[-0.04em]">
                     {F.heading}
-                  </h3>
+                  </h2>
                   <p className="text-web-text-muted mt-1.5 mb-0 text-[15px] leading-[1.5]">
                     {F.text}
                   </p>
@@ -457,9 +370,8 @@ export function AiCreatorModal({ tab, onClose }: Props) {
             </div>
           )}
         </div>
-      </div>
-
-    </dialog>
+      </Container>
+    </section>
   );
 }
 

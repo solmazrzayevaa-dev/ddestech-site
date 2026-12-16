@@ -1,5 +1,6 @@
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { AiCreatorHashRedirect } from "@/components/ai-creator-page/AiCreatorHashRedirect";
 import { About } from "@/components/sections/About";
 import { AiCreator } from "@/components/sections/AiCreator";
 import { Apply } from "@/components/sections/Apply";
@@ -30,6 +31,7 @@ export default async function Home() {
       </a>
 
       <Header />
+      <AiCreatorHashRedirect />
 
       <main id="main" className="gap-web-frame flex flex-col">
         <Hero />

@@ -261,9 +261,21 @@ export const aiCreator = {
   id: "ai-creator",
   /** AI Creator-un ayrıca səhifəsi (Faza 2). Qeydiyyat formu bu səhifədədir. */
   pagePath: "/ai-creator",
-  /** Modal URL dəyişdirmir, amma bu hash-lərlə birbaşa açıla bilir. */
+  /**
+   * `#ai-creator` — ana səhifədəki banner anchor-udur (yönləndirmə YOXDUR).
+   * Modal ləğv olunub; bu hash artıq heç nə açmır.
+   */
   hashProgram: "#ai-creator",
+  /**
+   * KÖHNƏ qeydiyyat hash-i (reklam və Instagram bio linkləri:
+   * `/#ai-creator-qeydiyyat`). Ana səhifədə bu hash görünəndə
+   * `registerHref`-ə yönləndirilir (`AiCreatorHashRedirect`). Silmə.
+   */
   hashRegister: "#ai-creator-qeydiyyat",
+  /** Qeydiyyat bölməsinin id-si — `/ai-creator` səhifəsində. */
+  registerId: "qeydiyyat",
+  /** Banner və köhnə linklərin getdiyi ünvan. */
+  registerHref: "/ai-creator#qeydiyyat",
 
   statusOpen: "Qeydiyyat açıqdır",
   statusClosed: "Qeydiyyat bağlanıb",
@@ -1214,4 +1226,61 @@ export const aiCreatorDetails = {
   ],
   footerNote: "Claude abunəliyi bizdən hədiyyə",
   footerCta: "Qeydiyyata keç",
+} as const;
+
+/**
+ * `/ai-creator` səhifəsinin mətnləri. Faktlar yuxarıdakı `aiCreator`,
+ * `aiCreatorDetails` və `contact`-dan gəlir — burada yeni fakt yoxdur.
+ * `{price}` → `AI_CREATOR_PRICE_AZN`, `{address}` → `contact.address`.
+ */
+export const aiCreatorPage = {
+  metaTitle: "AI Creator — süni intellekt kursu Bakıda, 2 ay | DesTech",
+  metaDescription:
+    "AI Creator: 2 ay, 16 dərs + 8 LAB, online və offline. Kod, dizayn və AI təcrübəsi lazım deyil. Ayda {price} ₼. Bakı, Cəfərov Qardaşları 16.",
+  breadcrumbLabel: "Naviqasiya yolu",
+  breadcrumbHome: "Ana səhifə",
+  h1: "AI Creator — süni intellekt kursu",
+  heroCta: "Qeydiyyata keç",
+  /** Hero meta sətri: `aiCreator.summary.durationValue` + `aiCreator.meta`. */
+  metaLabel: "Kursun məlumatları",
+  answerLabel: "Qısa cavab",
+  /** Hərfi faktlar: müddət, format, kimlər üçün, qiymət, ünvan. */
+  answerText:
+    "AI Creator — {address} ünvanında keçirilən 2 aylıq süni intellekt kursudur: 16 dərs və 8 LAB, online və ya offline formatda. Kursda Claude və AI alətləri ilə şəkil, video, səs, poster, sayt və avtomatlaşdırma yaratmağı öyrənirsən; kurs hər kəs üçündür, kod, dizayn və ya AI təcrübəsi lazım deyil. Qiymət ayda {price} ₼-dır, ödəniş hər ay ayrıca edilir.",
+  modulesHeading: "8 modul, 8 rol",
+  priceLabel: "Aylıq qiymət",
+  aiPlan: {
+    heading: "Peşən üçün AI planı",
+    text: "Hazırda nə işlə məşğul olduğunu yaz — Claude ilə hansı işləri avtomatlaşdıra biləcəyini gör.",
+    cta: "AI planını yoxla",
+    href: "/ai-plan",
+  },
+  faqHeading: "AI Creator haqqında suallar",
+  faq: [
+    {
+      question: "AI Creator kursu neçə ay davam edir?",
+      answer:
+        "Kurs 2 ay (8 həftə) davam edir: 16 dərs və 8 LAB. Dərslər həftədə 2 dəfə keçirilir və hər həftə bir LAB var.",
+    },
+    {
+      question: "AI Creator kursunun qiyməti nə qədərdir?",
+      answer: "Qiymət ayda {price} ₼-dır. Ödəniş hər ay ayrıca edilir.",
+    },
+    {
+      question: "AI Creator dərsləri online, yoxsa offline keçir?",
+      answer:
+        "Online və offline formatda keçir. Offline ünvan: {address}.",
+    },
+    {
+      question: "AI Creator üçün kod, dizayn və ya AI təcrübəsi lazımdırmı?",
+      answer:
+        "Xeyr. Kurs 0-dan öyrədir: kod, dizayn və ya AI təcrübəsi lazım deyil. Marketoloqlar, sahibkarlar, müəllimlər, mühasiblər, dizaynerlər — işini AI ilə sürətləndirmək istəyən hər kəs qatıla bilər.",
+    },
+    {
+      question: "AI Creator kursunda Claude abunəliyi necədir?",
+      answer: "Claude abunəliyi bizdən hədiyyədir.",
+    },
+  ],
+  registerLabel: "Qeydiyyat",
+  homeLink: "Ana səhifəyə qayıt",
 } as const;
